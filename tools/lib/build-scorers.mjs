@@ -1,4 +1,4 @@
-import { clubSeasonTitle } from './wikitext.mjs';
+import { clubSeasonTitle, parseWikitables, plainText, sectionRanges } from './wikitext.mjs';
 import { dateInSeason, leagueFootballBoxes, parseGoalSide, parseMatchDate, resolveBoxClub } from './scorers.mjs';
 import { normalizeTitle, resolveClub } from './core-data.mjs';
 
@@ -65,6 +65,63 @@ function targetScore(match) {
   return [match.homeGoals, match.awayGoals];
 }
 
+const VILLA_DATE_TABLES = Object.freeze({
+  'en-2008': '2008–09 Aston Villa F.C. season',
+  'en-2010': '2010–11 Aston Villa F.C. season',
+});
+
+/** Strict, two-page-only date fallback for Aston Villa's league wikitables. */
+export function villaTableDates(articleText, { season, metadata }) {
+  if (!VILLA_DATE_TABLES[season.id]) return { ok: false, reason: 'season is not allowlisted', dates: new Map() };
+  const sections = sectionRanges(articleText).filter((section) => plainText(section.title).trim() === 'Premier League');
+  const tables = sections.flatMap((section) => parseWikitables(section.content)).filter((table) => {
+    const headers = (table[0] ?? []).map((cell) => plainText(cell).trim().toLowerCase());
+    return headers.includes('date') && headers.some((header) => /^opponents?$/.test(header)) && headers.includes('result');
+  });
+  if (tables.length !== 1) return { ok: false, reason: `expected one Premier League match table, found ${tables.length}`, dates: new Map() };
+  const table = tables[0];
+  const headers = table[0].map((cell) => plainText(cell).trim().toLowerCase());
+  const dateIndex = headers.indexOf('date');
+  const opponentIndex = headers.findIndex((header) => /^opponents?$/.test(header));
+  const venueIndex = headers.findIndex((header) => /^(?:h\/a|venue)$/.test(header));
+  const resultIndex = headers.indexOf('result');
+  const villa = 'Q18711';
+  const dates = new Map();
+  try {
+    if ([dateIndex, opponentIndex, venueIndex, resultIndex].some((index) => index < 0)) throw new Error('match table is missing a required column');
+    for (const row of table.slice(1).filter((cells) => cells.some((cell) => plainText(cell).trim()))) {
+      if (Math.max(dateIndex, opponentIndex, venueIndex, resultIndex) >= row.length) throw new Error('match row has missing cells');
+      const opponent = resolveBoxClub(row[opponentIndex], { metadata, season, resolveClub, normalizeTitle });
+      if (!opponent || opponent === villa) throw new Error(`unresolved opponent ${JSON.stringify(plainText(row[opponentIndex]).trim())}`);
+      const venue = plainText(row[venueIndex]).trim().toUpperCase();
+      if (venue !== 'H' && venue !== 'A') throw new Error(`invalid venue ${JSON.stringify(venue)}`);
+      const home = venue === 'H' ? villa : opponent;
+      const away = venue === 'H' ? opponent : villa;
+      const match = season.matches.find((item) => item.key === `${season.id}-${home}-${away}`);
+      if (!match) throw new Error(`fixture ${home}-${away} does not exist`);
+      const resultText = plainText(row[resultIndex]).trim();
+      if (/^P\s*[–—−-]\s*P$/i.test(resultText)) continue;
+      const score = resultText.match(/(\d{1,2})\s*[–—−-]\s*(\d{1,2})/);
+      if (!score) throw new Error(`fixture ${match.key} has no score`);
+      const villaGoals = Number(score[1]); const opponentGoals = Number(score[2]);
+      const expectedVilla = venue === 'H' ? match.homeGoals : match.awayGoals;
+      const expectedOpponent = venue === 'H' ? match.awayGoals : match.homeGoals;
+      if (villaGoals !== expectedVilla || opponentGoals !== expectedOpponent) throw new Error(`fixture ${match.key} score does not match official score`);
+      const date = parseMatchDate(row[dateIndex], season.year);
+      if (!date || !dateInSeason(date, season.year)) throw new Error(`fixture ${match.key} has invalid date`);
+      if (dates.has(match.key)) throw new Error(`fixture ${match.key} appears more than once`);
+      dates.set(match.key, date);
+    }
+    const villaFixtures = season.matches.filter((match) => match.home === villa || match.away === villa);
+    if (villaFixtures.length !== 38 || dates.size !== 38 || villaFixtures.some((match) => !dates.has(match.key))) {
+      throw new Error(`expected every one of 38 fixtures exactly once; found ${dates.size}`);
+    }
+    return { ok: true, reason: null, dates };
+  } catch (error) {
+    return { ok: false, reason: error.message, dates: new Map() };
+  }
+}
+
 /** Resolve a scorer event's link target to a Wikidata id up front, so two
  * readings of the same goal (one saying "Mohamed Salah", the other "Mo
  * Salah") compare as the same player rather than a false conflict. */
@@ -92,6 +149,7 @@ export async function attachScorers({ season, lock, metadata, readCached, cacheR
   // club articles (the home club's and the away club's own season page).
   const readings = new Map();
   const dateReadings = new Map();
+  let villaDateFallback = null;
   let ambiguousBoxes = 0;
   let droppedDates = 0;
   const unresolvedCounter = { count: 0 };
@@ -101,6 +159,9 @@ export async function attachScorers({ season, lock, metadata, readCached, cacheR
     const lockEntry = lock.enwiki[title];
     if (!lockEntry || lockEntry.missing) continue;
     const article = await readCached(cacheRoot, 'enwiki', title);
+    if (row.club === 'Q18711' && title === VILLA_DATE_TABLES[season.id]) {
+      villaDateFallback = villaTableDates(article.content, { season, metadata });
+    }
     const boxes = leagueFootballBoxes(article.content, season.league);
     for (const box of boxes) {
       const home = resolveBoxClub(box.params.team1 ?? '', { metadata, season, resolveClub, normalizeTitle });
@@ -120,16 +181,18 @@ export async function attachScorers({ season, lock, metadata, readCached, cacheR
       const target = targetScore(match);
       if (!target) { ambiguousBoxes += 1; continue; }
       const [targetHome, targetAway] = target;
-      const homeEvents = parseGoalSide(box.params.goals1 ?? '').map((event) => resolveEvent(event, metadata));
-      const awayEvents = parseGoalSide(box.params.goals2 ?? '').map((event) => resolveEvent(event, metadata));
+      const parsedHome = parseGoalSide(box.params.goals1 ?? '');
+      const parsedAway = parseGoalSide(box.params.goals2 ?? '');
+      const homeEvents = parsedHome.some((event) => event.unattributed) ? null : parsedHome.map((event) => resolveEvent(event, metadata));
+      const awayEvents = parsedAway.some((event) => event.unattributed) ? null : parsedAway.map((event) => resolveEvent(event, metadata));
       const entry = readings.get(match.key) ?? { home: [], away: [] };
-      if (homeEvents.length === targetHome) entry.home.push({ source: row.club, events: homeEvents });
-      if (awayEvents.length === targetAway) entry.away.push({ source: row.club, events: awayEvents });
+      if (homeEvents && homeEvents.length === targetHome) entry.home.push({ source: row.club, events: homeEvents });
+      if (awayEvents && awayEvents.length === targetAway) entry.away.push({ source: row.club, events: awayEvents });
       readings.set(match.key, entry);
     }
   }
 
-  const coverage = { matches: season.matches.length, wikipedia: 0, confirmedByBoth: 0, ambiguousBoxes, conflicts: 0, dateWikipedia: 0, dateDisagreements: 0, droppedDates };
+  const coverage = { matches: season.matches.length, wikipedia: 0, confirmedByBoth: 0, ambiguousBoxes, conflicts: 0, dateWikipedia: 0, dateDisagreements: 0, droppedDates, villaDateFallback: villaDateFallback ? (villaDateFallback.ok ? 'used' : `failed: ${villaDateFallback.reason}`) : null };
   for (const [key, list] of dateReadings) {
     const match = matchByKey.get(key);
     if (!match) continue;
@@ -138,6 +201,10 @@ export async function attachScorers({ season, lock, metadata, readCached, cacheR
     if (homeDate && awayDate && homeDate !== awayDate) coverage.dateDisagreements += 1;
     match.date = homeDate ?? awayDate ?? list[0].date;
     coverage.dateWikipedia += 1;
+  }
+  if (villaDateFallback?.ok) for (const [key, date] of villaDateFallback.dates) {
+    const match = matchByKey.get(key);
+    if (match && !match.date) { match.date = date; coverage.dateWikipedia += 1; }
   }
   const conflictMatches = new Set();
   for (const [key, entry] of readings) {

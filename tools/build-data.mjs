@@ -436,7 +436,7 @@ export async function build() {
   await writeFile(join(REPORTS, 'date-coverage.txt'), `${scorerCoverage.map((row) => {
     const openLiga = row.dateOpenLiga ?? 0;
     const total = row.dateWikipedia + openLiga;
-    return `${row.id}: ${total}/${row.matches} (${(100 * total / row.matches).toFixed(1)}%); Wikipedia ${row.dateWikipedia}, OpenLigaDB ${openLiga}, home/away disagreements ${row.dateDisagreements}, dropped ${row.droppedDates}`;
+    return `${row.id}: ${total}/${row.matches} (${(100 * total / row.matches).toFixed(1)}%); Wikipedia ${row.dateWikipedia}, OpenLigaDB ${openLiga}, home/away disagreements ${row.dateDisagreements}, dropped ${row.droppedDates}${row.villaDateFallback ? `; Villa table fallback ${row.villaDateFallback}` : ''}`;
   }).join('\n')}\n\nHome/away disagreements: ${scorerCoverage.reduce((sum, row) => sum + row.dateDisagreements, 0)}\nDropped out-of-season or unparseable dates: ${scorerCoverage.reduce((sum, row) => sum + row.droppedDates, 0)}\n`);
 
   await rm(OUTPUT, { recursive: true, force: true });

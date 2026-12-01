@@ -1320,5 +1320,27 @@
     "reviewedBy": "Claude, 2026-09-23",
     "season": "it-1993",
     "status": "reviewed"
+  },
+  {
+    "actions": [
+      {
+        "evidence": "Kept order as published in v1.1.1; source template order was swapped at revision 1385085691 without an edit summary (previous revision 1257949208); head-to-head Spezia 4 points, Verona 1; FIGC communique 304/A (30 June 2022) says the play-off decides who stays up and does not say it assigns 17th place; RSSSF (cross-check only) lists Spezia 17th; a search extract of another site lists Verona 17th; no official final table was found, so this order is a reviewed choice and is not officially confirmed.",
+        "order": [
+          "Q8615",
+          "Q8639"
+        ],
+        "sourceOrder": [
+          "Q8639",
+          "Q8615"
+        ],
+        "type": "keep-tied-order"
+      }
+    ],
+    "changes": [],
+    "differences": [],
+    "reason": "Preserve the reviewed order of two tied clubs after the source template changed.",
+    "reviewedBy": "reviewed decision",
+    "season": "it-2022",
+    "status": "reviewed"
   }
 ]

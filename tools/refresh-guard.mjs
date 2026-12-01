@@ -5,6 +5,9 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
+import { dateInSeason, parseMatchDate } from './lib/scorers.mjs';
+import { safeName } from './lib/source-api.mjs';
+import { findTemplates } from './lib/wikitext.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const DATA_PREFIX = 'public/data/';
@@ -64,6 +67,97 @@ function seasonMap(dataset) {
   return new Map([...dataset].filter(([name]) => /^s\/[^/]+\.json$/.test(name)).map(([, value]) => [value.id, value]));
 }
 
+function seasonFacts(dataset) {
+  const facts = new Map();
+  for (const [id, season] of seasonMap(dataset)) {
+    const byMatch = new Map((season.matches ?? []).map((match) => [match.key, {
+      date: match.date ?? null, dateSource: match.date != null ? 's' : null,
+      scorers: match.scorers ?? null, scorerSource: match.scorers != null ? 's' : null,
+    }]));
+    const open = dataset.get(`o/${id}.json`);
+    for (const [match, date] of Object.entries(open?.dates ?? {})) {
+      const fact = byMatch.get(match);
+      if (fact && fact.date == null) { fact.date = date; fact.dateSource = 'o'; }
+    }
+    for (const [match, scorers] of Object.entries(open?.matches ?? {})) {
+      const fact = byMatch.get(match);
+      if (fact && fact.scorers == null) { fact.scorers = scorers; fact.scorerSource = 'o'; }
+    }
+    facts.set(id, byMatch);
+  }
+  return facts;
+}
+
+function scorerFacts(value) {
+  if (value == null) return null;
+  return ['home', 'away'].flatMap((side) => (value[side] ?? []).map((event) => ({
+    side, player: event.player ?? null, display: event.display ?? event.name ?? null, minute: event.minute ?? null,
+    penalty: Boolean(event.penalty), ownGoal: Boolean(event.ownGoal),
+  })));
+}
+
+function foldedDisplay(value) {
+  return String(value ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/gu, '').replace(/[^\p{L}\p{N}]/gu, '');
+}
+
+function scorerChange(from, to) {
+  const a = scorerFacts(from); const b = scorerFacts(to);
+  if (a == null || b == null || a.length !== b.length) return 'changed';
+  const structural = ({ side, minute, penalty, ownGoal }) => ({ side, minute, penalty, ownGoal });
+  const keys = new Set([...a, ...b].map((event) => json(structural(event))));
+  let gainedId = false;
+  for (const key of keys) {
+    const left = a.filter((event) => json(structural(event)) === key);
+    const right = b.filter((event) => json(structural(event)) === key);
+    if (left.length !== right.length) return 'changed';
+    const remaining = [...right];
+    const oldIds = new Set(left.filter((event) => event.player).map((event) => event.player));
+    for (const event of left.filter((item) => item.player)) {
+      const index = remaining.findIndex((item) => item.player === event.player);
+      if (index < 0) return 'changed';
+      remaining.splice(index, 1);
+    }
+    for (const event of left.filter((item) => !item.player)) {
+      const name = foldedDisplay(event.display);
+      let index = remaining.findIndex((item) => !item.player && foldedDisplay(item.display) === name);
+      if (index >= 0) { remaining.splice(index, 1); continue; }
+      index = remaining.findIndex((item) => item.player && !oldIds.has(item.player) && name && foldedDisplay(item.display) === name);
+      if (index < 0) return 'changed';
+      remaining.splice(index, 1);
+      gainedId = true;
+    }
+    if (remaining.length) return 'changed';
+  }
+  return gainedId ? 'id-gained' : 'same';
+}
+
+/** Parse every explicit full-year range and return its earliest start/latest end. */
+export function parseSeasonBounds(rawValue) {
+  const text = String(rawValue ?? '').replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<ref\b[^>]*\/\s*>/gi, '')
+    .replace(/<ref\b[^>]*>[\s\S]*?<\/ref\s*>/gi, '')
+    .replace(/&ndash;/gi, '–').replace(/&mdash;/gi, '—');
+  const infoboxes = findTemplates(text).filter((template) => /^infobox\b/i.test(template.name));
+  const fields = infoboxes.flatMap((template) => Object.entries(template.params)
+    .filter(([key]) => key.trim().toLowerCase() === 'dates').map(([, value]) => value));
+  if (infoboxes.length && !fields.length) return null;
+  if (!fields.length) {
+    const bare = `${text}\n| __bounds_end =`.match(/^\s*\|\s*dates\s*=\s*([\s\S]*?)(?=^\s*\|\s*[^|\n=]+\s*=|^\s*\}\})/mi);
+    if (!bare) return null;
+    fields.push(bare[1]);
+  }
+  const normalized = fields.join(' ')
+    .replace(/<\s*br\s*\/?\s*>/gi, ' ')
+    .replace(/\{\{\s*nowrap\s*\|([\s\S]*?)\}\}/gi, '$1');
+  const ranges = [];
+  for (const match of normalized.matchAll(/(\d{1,2}\s+[A-Za-z]+\s+\d{4})\s*[–—−-]\s*(\d{1,2}\s+[A-Za-z]+\s+\d{4})/g)) {
+    const start = parseMatchDate(match[1]); const end = parseMatchDate(match[2]);
+    if (start && end && start <= end) ranges.push({ start, end });
+  }
+  if (!ranges.length) return null;
+  return { start: ranges.map((range) => range.start).sort()[0], end: ranges.map((range) => range.end).sort().at(-1) };
+}
+
 function playerMap(dataset) {
   const players = new Map();
   for (const [name, bucket] of dataset) {
@@ -73,9 +167,10 @@ function playerMap(dataset) {
   return players;
 }
 
-function accepted(entries, season, kind, club, from, to) {
+function accepted(entries, season, kind, club, from, to, match) {
   return entries.some((entry) => entry.season === season && entry.kind === kind
     && (kind !== 'table-row' || entry.club === club)
+    && (!['match-date', 'match-scorers'].includes(kind) || entry.match === match)
     && isDeepStrictEqual(entry.from, from) && isDeepStrictEqual(entry.to, to)
     && typeof entry.reason === 'string' && entry.reason.trim()
     && typeof entry.reviewedBy === 'string' && entry.reviewedBy.trim());
@@ -90,12 +185,13 @@ function completedJapanSeasons(player, seasons) {
   });
 }
 
-export function compareDatasets(base, current, acceptedChanges = [], { syntheticHold = false, baseLabel = 'base' } = {}) {
+export function compareDatasets(base, current, acceptedChanges = [], { syntheticHold = false, baseLabel = 'base', seasonBounds = new Map(), requireBounds = false } = {}) {
   const rules = [];
   const rises = [];
   const addRule = (number, title, holds, evidence) => rules.push({ number, title, status: holds.length ? 'HOLD' : 'PASS', evidence: [...holds, ...evidence] });
   const oldSeasons = seasonMap(base);
   const newSeasons = seasonMap(current);
+  const oldFacts = seasonFacts(base); const newFacts = seasonFacts(current);
 
   {
     const holds = [];
@@ -201,6 +297,68 @@ export function compareDatasets(base, current, acceptedChanges = [], { synthetic
     addRule(6, 'Photo count drops by no more than 5', holds, [`${before} -> ${after}`]);
   }
 
+  {
+    const holds = []; const evidence = [];
+    for (const [id, beforeSeason] of oldSeasons) {
+      const before = oldFacts.get(id) ?? new Map(); const after = newFacts.get(id) ?? new Map();
+      const afterSeason = newSeasons.get(id);
+      const inProgress = beforeSeason.inProgress === true && afterSeason?.inProgress === true;
+      for (const [match, from] of before) {
+        const to = after.get(match);
+        if (!to) { holds.push(`${id} ${match}: base match missing from new data`); continue; }
+        if (from.date && !to.date) {
+          if (accepted(acceptedChanges, id, 'match-date', undefined, from.date, null, match)) evidence.push(`${id} ${match}: accepted exact date loss`);
+          else holds.push(`${id} ${match}: date lost from=${json(from.date)} to=${json(null)}`);
+        } else if (from.date && to.date && from.date !== to.date) {
+          if (inProgress) evidence.push(`${id} ${match}: in-progress date changed ${json(from.date)} -> ${json(to.date)}`);
+          else if (accepted(acceptedChanges, id, 'match-date', undefined, from.date, to.date, match)) evidence.push(`${id} ${match}: accepted exact date change ${from.date} -> ${to.date}`);
+          else holds.push(`${id} ${match}: date changed from=${json(from.date)} to=${json(to.date)}`);
+        } else if (!from.date && to.date) evidence.push(`${id} ${match}: date gained ${to.date}`);
+        if (from.scorers != null && to.scorers == null) {
+          if (accepted(acceptedChanges, id, 'match-scorers', undefined, from.scorers, null, match)) evidence.push(`${id} ${match}: accepted exact scorer-list loss`);
+          else holds.push(`${id} ${match}: scorer list lost from=${json(from.scorers)} to=${json(null)}`);
+        } else if (from.scorers != null && to.scorers != null) {
+          const change = scorerChange(from.scorers, to.scorers);
+          if (change === 'changed') {
+            if (inProgress) evidence.push(`${id} ${match}: in-progress scorer list changed`);
+            else if (accepted(acceptedChanges, id, 'match-scorers', undefined, from.scorers, to.scorers, match)) evidence.push(`${id} ${match}: accepted exact scorer-list change`);
+            else holds.push(`${id} ${match}: scorer events changed from=${json(from.scorers)} to=${json(to.scorers)}`);
+          } else if (change === 'id-gained') evidence.push(`${id} ${match}: scorer player id resolved`);
+        } else if (from.scorers == null && to.scorers != null) evidence.push(`${id} ${match}: scorer list gained`);
+        if (from.scorerSource && to.scorerSource && from.scorerSource !== to.scorerSource && scorerChange(from.scorers, to.scorers) !== 'changed') {
+          evidence.push(`${id} ${match}: scorer list moved ${from.scorerSource}/ -> ${to.scorerSource}/`);
+        }
+      }
+    }
+    addRule(7, 'Per-match dates and scorer facts are preserved', holds, evidence);
+  }
+
+  {
+    const holds = []; const evidence = [];
+    for (const [id, season] of newSeasons) {
+      const before = oldFacts.get(id) ?? new Map(); const after = newFacts.get(id) ?? new Map();
+      const bounds = seasonBounds.get(id);
+      let changedDate = false;
+      for (const [match, fact] of after) {
+        if (!fact.date) continue;
+        const oldDate = before.get(match)?.date ?? null;
+        const changed = oldDate !== fact.date;
+        changedDate ||= changed;
+        const outsideGeneric = !dateInSeason(fact.date, season.year);
+        const outsideBounds = bounds ? fact.date < bounds.start || fact.date > bounds.end : false;
+        if (outsideGeneric || outsideBounds) {
+          const detail = `${id} ${match}: date ${fact.date} outside ${outsideGeneric ? 'season year' : `article bounds ${bounds.start}..${bounds.end}`}`;
+          if (changed) holds.push(detail); else evidence.push(`${detail} (unchanged)`);
+        }
+      }
+      if (requireBounds && changedDate && !bounds) holds.push(`${id}: new or changed date has no readable season bounds`);
+    }
+    const unreadable = [...newSeasons.keys()].filter((id) => !seasonBounds.has(id));
+    evidence.push(`${seasonBounds.size} season(s) had bounds; ${unreadable.length} could not be read`);
+    if (unreadable.length) evidence.push(`unreadable bounds: ${unreadable.join(', ')}`);
+    addRule(8, 'New and changed dates fall within season bounds', holds, evidence);
+  }
+
   if (syntheticHold) rules.push({ number: 'synthetic', title: 'Forced HOLD test rule', status: 'HOLD', evidence: ['--synthetic-hold requested; data was not changed'] });
   return { hold: rules.some((rule) => rule.status === 'HOLD'), rules, rises };
 }
@@ -228,7 +386,16 @@ async function main(argv) {
   base ??= newestTag();
   const acceptedChanges = JSON.parse(await readFile(join(ROOT, 'curated/accepted-changes.json'), 'utf8'));
   if (!Array.isArray(acceptedChanges)) throw new Error('curated/accepted-changes.json must contain an array');
-  const result = compareDatasets(gitDataset(base), await directoryDataset(join(ROOT, 'public/data')), acceptedChanges, { syntheticHold, baseLabel: base });
+  const lock = JSON.parse(await readFile(join(ROOT, 'tools/sources.lock.json'), 'utf8'));
+  const seasonBounds = new Map();
+  for (const [id, record] of Object.entries(lock.seasons ?? {})) {
+    try {
+      const source = JSON.parse(await readFile(join(ROOT, '.cache/sources/enwiki', `${safeName(record.articleTitle)}.json`), 'utf8')).content;
+      const bounds = parseSeasonBounds(source);
+      if (bounds) seasonBounds.set(id, bounds);
+    } catch { /* reported by rule 8 */ }
+  }
+  const result = compareDatasets(gitDataset(base), await directoryDataset(join(ROOT, 'public/data')), acceptedChanges, { syntheticHold, baseLabel: base, seasonBounds, requireBounds: true });
   const text = renderReport(result, { base });
   await mkdir(dirname(report), { recursive: true });
   await writeFile(report, text);

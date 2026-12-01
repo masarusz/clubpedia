@@ -336,6 +336,27 @@ export function applyReviewedCorrection(season, correction, { strictExact = true
       row.points = season.pointSystem.win * row.w + season.pointSystem.draw * row.d + season.pointSystem.loss * row.l + row.adjustment;
       row.correctedFrom = correctedFrom; row.evidence = action.evidence;
       correctedRows.push(row);
+    } else if (action.type === 'keep-tied-order') {
+      if (!Array.isArray(action.order) || action.order.length !== 2 || new Set(action.order).size !== 2
+        || !Array.isArray(action.sourceOrder) || action.sourceOrder.length !== 2
+        || !action.order.every((club) => action.sourceOrder.includes(club))
+        || typeof action.evidence !== 'string' || !action.evidence.trim()) {
+        throw new Error(`${season.id}: invalid keep-tied-order action`);
+      }
+      const indexes = action.order.map((club) => season.table.findIndex((row) => row.club === club));
+      if (indexes.some((index) => index < 0) || Math.abs(indexes[0] - indexes[1]) !== 1) {
+        throw new Error(`${season.id}: keep-tied-order clubs are not adjacent`);
+      }
+      const first = Math.min(...indexes); const second = first + 1;
+      if (season.table[first].points !== season.table[second].points) throw new Error(`${season.id}: keep-tied-order clubs are not level on points`);
+      const current = [season.table[first].club, season.table[second].club];
+      if (current[0] === action.order[0] && current[1] === action.order[1]) continue;
+      if (current[0] !== action.sourceOrder[0] || current[1] !== action.sourceOrder[1]) {
+        throw new Error(`${season.id}: keep-tied-order source order changed; review again`);
+      }
+      const slots = [season.table[first], season.table[second]].map((row) => ({ position: row.position, result: row.result }));
+      [season.table[first], season.table[second]] = [season.table[second], season.table[first]];
+      for (let index = 0; index < 2; index += 1) Object.assign(season.table[first + index], slots[index]);
     } else if (action.type === 'unreconciled') {
       let clubs = action.clubs;
       if (action.match) {

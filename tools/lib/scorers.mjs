@@ -150,19 +150,156 @@ function goalEventsFromTemplates(entryText) {
 /** Plain-text fallback: "Name 12'" with no {{goal}} family template on the line. */
 function goalEventsFromPlainText(entryText) {
   if (CARD_ONLY.test(plainText(entryText).trim())) return [];
-  if (/\{\{\s*(?:yel|red|sent\s*off|sentoff|penmiss|inj|subst)/i.test(entryText)) return [];
+  if (/\{\{\s*(?:yel|red|sent\s*off|sentoff|booked|penmiss|inj|subst)/i.test(entryText)) return [];
   const found = [...entryText.matchAll(/(\d{1,3}(?:\+\d{1,2})?)\s*[′']/g)];
   if (!found.length) return [];
-  const ownGoal = /o\.?g\.?/i.test(entryText);
   const isPenalty = /\(pen\.?\)/i.test(entryText);
-  return found.map((match) => ({ minute: match[1], isPenalty, ownGoal }));
+  return found.map((match) => ({
+    minute: match[1],
+    isPenalty,
+    ownGoal: /^\s*(?:\(\s*)?o\.?g\.?(?:\s*\))?(?!\p{L})/iu.test(entryText.slice(match.index + match[0].length)),
+  }));
+}
+
+const PLAYER_LINK = /\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g;
+const SEPARATOR = /,|;|<\s*br\s*\/?\s*>|\bbr\s*>/gi;
+const BREAK_SEPARATOR = /<\s*br\s*\/?\s*>|\bbr\s*>/gi;
+const AUX_TEMPLATE = /^(?:yel|red|sent\s*off|sentoff|subst|substituted|inj|penmiss)$/i;
+
+function cleanGoalText(text) {
+  let clean = String(text ?? '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<ref\b[^>]*\/\s*>/gi, '')
+    .replace(/<ref\b[^>]*>[\s\S]*?<\/ref\s*>/gi, '')
+    .replace(/<sup\b[^>]*>[\s\S]*?<\/sup\s*>/gi, '');
+  const references = findTemplates(clean).filter((template) => /^(?:refn|#tag\s*:\s*ref)$/i.test(template.name));
+  for (const template of references.sort((a, b) => b.start - a.start)) clean = clean.slice(0, template.start) + clean.slice(template.end);
+  return clean;
+}
+
+function isMarkerPage(target) {
+  return /^(?:Penalty kick|Own goal)(?: \(association football\))?(?:#.*)?$/i.test(target.trim());
+}
+
+function isNonPlayerLink(target) {
+  return /^(?:File|Image|Flag|Category|Help|Portal|Template):/i.test(target.trim()) || isMarkerPage(target);
+}
+
+function linkParts(text) {
+  const links = [];
+  for (const match of text.matchAll(PLAYER_LINK)) {
+    const target = match[1].trim().replace(/_/g, ' ');
+    links.push({
+      start: match.index,
+      end: match.index + match[0].length,
+      target,
+      display: (match[2] ?? match[1]).trim(),
+      marker: isMarkerPage(target),
+      nonPlayer: isNonPlayerLink(target),
+    });
+  }
+  return links;
+}
+
+function hasExternalOwnGoal(text) {
+  if (/\(\s*(?:o\.?g\.?|own\s*goal)\s*\)/i.test(text)) return true;
+  return linkParts(text).some((link) => {
+    if (!/^Own goal(?: \(association football\))?(?:#.*)?$/i.test(link.target)) return false;
+    const before = text.slice(0, link.start).match(/\(\s*$/);
+    const after = text.slice(link.end).match(/^\s*\)/);
+    return Boolean(before && after) || /^\(\s*[^)]*\s*\)$/.test(link.display);
+  });
+}
+
+function outsidePlayerLinks(text) {
+  const ranges = findTemplates(text)
+    .filter((template) => /^(?:goal|pengoal|ogoal|yel|red|sent\s*off|sentoff|subst|substituted|inj)$/i.test(template.name))
+    .map((template) => [template.start, template.end]);
+  return linkParts(text).filter((link) => !ranges.some(([start, end]) => link.start >= start && link.start < end) && !link.nonPlayer);
+}
+
+function eventsForSpan(text, multiPlayer = false) {
+  const templated = goalEventsFromTemplates(text);
+  const events = templated.length ? templated : goalEventsFromPlainText(text);
+  const externalOwnGoal = hasExternalOwnGoal(text);
+  if (externalOwnGoal && events.length > 1 && events.some((event) => !event.ownGoal)) return null;
+  if (externalOwnGoal && events.length === 1) events[0].ownGoal = true;
+  if (multiPlayer && /\(pen\.?\)/i.test(text) && events.length > 1) return null;
+  return events;
 }
 
 function entryPlayer(entryText) {
-  const link = extractLinks(entryText).find((item) => !/^(?:File|Image|Flag):/i.test(item.target));
+  const outside = outsidePlayerLinks(entryText)[0];
+  if (outside) return { target: outside.target, display: outside.display };
+  const links = extractLinks(entryText);
+  const link = links.find((item) => !isNonPlayerLink(item.target));
   if (link) return { target: link.target, display: link.label };
+  if (links.length || /\[\[\s*(?:File|Image|Flag):/i.test(entryText)) return null;
   const text = plainText(entryText).replace(/\d{1,3}(?:\+\d{1,2})?\s*[′']/g, '').trim();
   return text ? { target: null, display: text } : null;
+}
+
+function outerTemplates(text) {
+  const templates = findTemplates(text);
+  return templates.filter((template) => !templates.some((other) => other.start < template.start && other.end >= template.end));
+}
+
+function plainPlayerParts(text) {
+  const ranges = [
+    ...outerTemplates(text).map(({ start, end }) => [start, end]),
+    ...linkParts(text).map(({ start, end }) => [start, end]),
+    ...[...text.matchAll(/\d{1,3}(?:\+\d{1,2})?\s*[′']/g)].map((match) => [match.index, match.index + match[0].length]),
+    ...[...text.matchAll(/\(\s*(?:p|pen\.?|o\.?g\.?|own\s*goal)\s*\)/gi)].map((match) => [match.index, match.index + match[0].length]),
+    ...[...text.matchAll(/<\s*br\s*\/?\s*>|\bbr\s*>/gi)].map((match) => [match.index, match.index + match[0].length]),
+    ...[...text.matchAll(/<\/?[a-z][^>]*>/gi)].map((match) => [match.index, match.index + match[0].length]),
+    ...[...text.matchAll(/&[a-z]+;|\bpen\.?\b/gi)].map((match) => [match.index, match.index + match[0].length]),
+  ].sort((a, b) => a[0] - b[0]);
+  const parts = [];
+  let cursor = 0;
+  for (const [start, end] of ranges) {
+    if (start > cursor) {
+      const raw = text.slice(cursor, start);
+      const display = raw.replace(/^[\s,;:()\[\]–—−-]+|[\s,;:()\[\]–—−-]+$/g, '').trim();
+      if (/\p{L}/u.test(display)) parts.push({ start: cursor, end: start, target: null, display });
+    }
+    cursor = Math.max(cursor, end);
+  }
+  if (cursor < text.length) {
+    const raw = text.slice(cursor);
+    const display = raw.replace(/^[\s,;:()\[\]–—−-]+|[\s,;:()\[\]–—−-]+$/g, '').trim();
+    if (/\p{L}/u.test(display)) parts.push({ start: cursor, end: text.length, target: null, display });
+  }
+  return parts;
+}
+
+function goalPositions(text) {
+  const templates = outerTemplates(text).filter((template) => /^(?:goal|pengoal|ogoal)$/i.test(template.name));
+  return [
+    ...templates.map((template) => template.start),
+    ...[...text.matchAll(/\d{1,3}(?:\+\d{1,2})?\s*[′']/g)].map((match) => match.index),
+  ].sort((a, b) => a - b);
+}
+
+function markerPositions(text) {
+  const positions = [...text.matchAll(/\(\s*(?:pen\.?|o\.?g\.?|own\s*goal)\s*\)/gi)].map((match) => match.index);
+  for (const link of linkParts(text)) if (link.marker) positions.push(link.start);
+  return positions.sort((a, b) => a - b);
+}
+
+function validPlayerSpan(span, hasNext) {
+  const templates = outerTemplates(span);
+  const goals = goalPositions(span);
+  if (templates.some((template) => /^booked$/i.test(template.name))) return false;
+  const hasAux = templates.some((template) => AUX_TEMPLATE.test(template.name));
+  if (!goals.length && !hasAux) return false;
+  const separators = [...span.matchAll(SEPARATOR)].map((match) => ({ start: match.index, end: match.index + match[0].length, hard: /;|br/i.test(match[0]) }));
+  for (const marker of markerPositions(span)) {
+    const last = separators.filter((separator) => separator.end <= marker).at(-1)?.end ?? 0;
+    if (!goals.some((goal) => goal >= last && goal < marker)) return false;
+  }
+  const lastHard = separators.filter((separator) => separator.hard).at(-1);
+  if (hasNext && lastHard && goals.some((goal) => goal >= lastHard.end)) return false;
+  return true;
 }
 
 /**
@@ -172,22 +309,67 @@ function entryPlayer(entryText) {
  * templates ({{yel}}, {{sent off}}, {{sentoff}}) never produce events.
  */
 export function parseGoalSide(rawValue) {
-  const value = String(rawValue ?? '');
+  const value = cleanGoalText(rawValue);
   const lines = value.split('\n').map((line) => line.trim()).filter(Boolean);
   const bulletLines = lines.filter((line) => line.startsWith('*'));
   const entries = [];
   if (bulletLines.length) {
     for (const line of bulletLines) entries.push(line.replace(/^\*+\s*/, ''));
   } else if (lines.length) {
-    for (const line of lines) for (const part of line.split(/<br\s*\/?>/i)) if (part.trim()) entries.push(part.trim());
+    for (const line of lines) {
+      const parts = line.split(BREAK_SEPARATOR).map((part) => part.trim()).filter(Boolean);
+      entries.push(...parts);
+    }
   }
   const scorers = [];
   for (const entry of entries) {
-    const templEvents = goalEventsFromTemplates(entry);
-    const events = templEvents.length ? templEvents : goalEventsFromPlainText(entry);
-    if (!events.length) continue;
-    const player = entryPlayer(entry);
-    for (const event of events) scorers.push({ ...event, player: player?.target ?? null, display: player?.display ?? null });
+    const oldEvents = goalEventsFromTemplates(entry);
+    if (!oldEvents.length) oldEvents.push(...goalEventsFromPlainText(entry));
+    if (!oldEvents.length) continue;
+    const linkedPlayers = outsidePlayerLinks(entry);
+    const linkedTargets = new Set(linkedPlayers.map((link) => link.target));
+    const plainPlayers = plainPlayerParts(entry);
+    const legacyMalformedLink = /^\s*\[\[(?:(?!\]\])[\s\S])*\[\[/.test(entry);
+    if (legacyMalformedLink) {
+      const events = eventsForSpan(entry);
+      const player = entryPlayer(entry);
+      if (!events) scorers.push({ unattributed: true });
+      else for (const event of events) scorers.push({ ...event, player: player?.target ?? null, display: player?.display ?? null });
+      continue;
+    }
+    if (linkedTargets.size <= 1) {
+      const playersByPosition = [...linkedPlayers, ...plainPlayers].sort((a, b) => a.start - b.start);
+      const plainWithGoal = plainPlayers.some((plain) => {
+        const index = playersByPosition.indexOf(plain);
+        return goalPositions(entry.slice(plain.end, playersByPosition[index + 1]?.start ?? entry.length)).length > 0;
+      });
+      if ((linkedPlayers.length === 0 && plainPlayers.length <= 1) || !plainWithGoal) {
+        const events = eventsForSpan(entry);
+        const player = entryPlayer(entry);
+        if (!events) scorers.push({ unattributed: true });
+        else for (const event of events) scorers.push({ ...event, player: player?.target ?? null, display: player?.display ?? null });
+        continue;
+      }
+    }
+    const players = [...linkedPlayers, ...plainPlayers].sort((a, b) => a.start - b.start);
+    if (plainPlayers.length) { scorers.push({ unattributed: true }); continue; }
+    if (players.some((player) => /\(\s*$/.test(entry.slice(0, player.start)) && /^\s*\)/.test(entry.slice(player.end)))) {
+      scorers.push({ unattributed: true }); continue;
+    }
+    const firstGoal = Math.min(
+      ...findTemplates(entry).filter((template) => /^(?:goal|pengoal|ogoal)$/i.test(template.name)).map((template) => template.start),
+      ...[...entry.matchAll(/\d{1,3}(?:\+\d{1,2})?\s*[′']/g)].map((match) => match.index),
+    );
+    if (Number.isFinite(firstGoal) && firstGoal < players[0].start) { scorers.push({ unattributed: true }); continue; }
+    let unattributed = false;
+    for (let index = 0; index < players.length; index += 1) {
+      const player = players[index];
+      const span = entry.slice(player.start, players[index + 1]?.start ?? entry.length);
+      const events = eventsForSpan(span, true);
+      if (!events || !validPlayerSpan(span, index + 1 < players.length)) { unattributed = true; break; }
+      for (const event of events) scorers.push({ ...event, player: player.target, display: player.display });
+    }
+    if (unattributed) return [{ unattributed: true }];
   }
   return scorers;
 }

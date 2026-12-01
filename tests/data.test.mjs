@@ -192,7 +192,7 @@ export function register(test, equal, deepEqual) {
   test('every output club id is curated and all discrepancies are explicit', async () => {
     const corrections = JSON.parse(await readFile(join(ROOT, 'curated/results-corrections.json'), 'utf8'));
     // es-2012, fr-2024, and fr-2025 now reconcile with their refreshed sources.
-    equal(corrections.length, 11);
+    equal(corrections.length, 12);
     for (const summary of index.seasons) {
       const season = JSON.parse(await readFile(join(DATA, 's', `${summary.id}.json`), 'utf8'));
       for (const row of season.table) equal(Boolean(clubs[row.club]), true, `${summary.id} ${row.club}`);
