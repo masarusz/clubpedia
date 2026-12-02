@@ -454,6 +454,18 @@ export function seasonTopScorers(articleText, metadata, season, unresolved = [])
     const headers = table[headerIndex].map((cell) => plainText(cell).toLowerCase());
     let lastRank = null; let lastGoals = null; let lastClub = null;
     for (const row of table.slice(headerIndex + 1)) {
+      const numberIn = (cell) => {
+        const text = plainText(cell).replace(/,/g, '');
+        const split = text.match(/^(\d+) \((\d+(?:\/\d+){1,2})\)$/);
+        if (split) {
+          const total = Number(split[1]);
+          const parts = split[2].split('/').map(Number);
+          if (parts.reduce((sum, value) => sum + value, 0) !== total) throw new Error(`${season.id} top scorer goals do not add up: ${text}`);
+          return total;
+        }
+        const found = text.match(/^-?\d+$/);
+        return found ? Number(found[0]) : null;
+      };
       // Rowspans omit rank/goals cells. Identify the club against this
       // season's table first; its preceding cell is then the player cell.
       let club = null; let clubIndex = -1;
@@ -477,8 +489,7 @@ export function seasonTopScorers(articleText, metadata, season, unresolved = [])
       const player = playerLink?.target ?? sortNameTarget(playerCell);
       if (!player) continue;
       if (clubIndex < 0 && row.length < headers.length && lastClub) club = lastClub;
-      if (clubIndex < 0 && playerIndex + 1 < row.length && !/^\s*-?\d+\s*$/.test(plainText(row[playerIndex + 1]))) clubIndex = playerIndex + 1;
-      const numberIn = (cell) => { const found = plainText(cell).replace(/,/g, '').match(/^-?\d+$/); return found ? Number(found[0]) : null; };
+      if (clubIndex < 0 && playerIndex + 1 < row.length && numberIn(row[playerIndex + 1]) == null) clubIndex = playerIndex + 1;
       const before = row.slice(0, playerIndex).map(numberIn).filter((value) => value != null);
       const afterIndex = clubIndex >= 0 ? clubIndex : playerIndex;
       const after = row.slice(afterIndex + 1).map(numberIn).filter((value) => value != null);

@@ -39,13 +39,47 @@ export function birthDateFromEntity(entity) {
   return { value: `${String(year).padStart(4, '0')}-${match[2]}-${match[3]}`, precision: 'day', year };
 }
 
-function correctedBirth(id, entity, corrections) {
-  const correction = corrections.find((item) => item.player === id);
+export function correctedBirth(id, entity, corrections) {
+  const matching = corrections.filter((item) => item.player === id);
+  if (matching.length > 1) throw new Error(`Duplicate birth-date correction for ${id}`);
+  const correction = matching[0];
   if (!correction) return birthDateFromEntity(entity);
   if (!correction.birthDate || !correction.source) throw new Error(`Birth-date correction ${id} needs birthDate and source`);
   const match = correction.birthDate.match(/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/);
   if (!match) throw new Error(`Invalid curated birth date for ${id}: ${correction.birthDate}`);
+  const month = match[2] == null ? null : Number(match[2]);
+  const day = match[3] == null ? null : Number(match[3]);
+  if ((month != null && (month < 1 || month > 12)) || (day != null
+    && new Date(Date.UTC(Number(match[1]), month - 1, day)).toISOString().slice(0, 10) !== correction.birthDate)) {
+    throw new Error(`Invalid curated birth date for ${id}: ${correction.birthDate}`);
+  }
+  if (correction.sourceBirthDate != null) {
+    const sourceDate = /^\d{4}-\d{2}-\d{2}$/.test(correction.sourceBirthDate) ? new Date(`${correction.sourceBirthDate}T00:00:00Z`) : null;
+    if (!sourceDate || Number.isNaN(sourceDate.valueOf()) || sourceDate.toISOString().slice(0, 10) !== correction.sourceBirthDate) {
+      throw new Error(`Invalid sourceBirthDate for ${id}: ${correction.sourceBirthDate}`);
+    }
+    const claims = (entity?.claims?.P569 ?? []).filter((claim) => claim.rank !== 'deprecated');
+    const dates = claims.map((claim) => {
+      const value = claim?.mainsnak?.datavalue?.value;
+      const date = value?.time?.match(/^\+(\d{4})-(\d{2})-(\d{2})T/)?.slice(1).join('-') ?? null;
+      return value?.precision === 11 ? date : null;
+    });
+    if (!dates.length || dates.some((date) => date == null) || new Set(dates).size !== 1
+      || ![correction.sourceBirthDate, correction.birthDate].includes(dates[0])) {
+      throw new Error(`Birth-date correction ${id}: source changed; review again`);
+    }
+  }
   return { value: correction.birthDate, precision: match[3] ? 'day' : match[2] ? 'month' : 'year', year: Number(match[1]) };
+}
+
+/** Validate every reviewed correction eagerly, including players no longer
+ * reachable from a match or a top-scorer table. */
+export async function validateBirthDateCorrections(cacheRoot, corrections) {
+  const cache = new Map();
+  for (const correction of corrections) {
+    if (!correction?.player) throw new Error('Birth-date correction needs player');
+    correctedBirth(correction.player, await loadWikidata(cacheRoot, correction.player, cache), corrections);
+  }
 }
 
 function isFootballer(entity) {

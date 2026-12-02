@@ -1,6 +1,11 @@
-import { applyReviewedCorrection } from '../tools/lib/core-data.mjs';
+import { applyReviewedCorrection, seasonTopScorers } from '../tools/lib/core-data.mjs';
+import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { parseGoalSide } from '../tools/lib/scorers.mjs';
-import { attachScorers, villaTableDates } from '../tools/lib/build-scorers.mjs';
+import { applyVillaEmptyScorers, attachScorers, villaTableDates } from '../tools/lib/build-scorers.mjs';
+import { applyMatchDateCorrections } from '../tools/lib/match-date-corrections.mjs';
+import { correctedBirth, validateBirthDateCorrections } from '../tools/lib/players.mjs';
 
 function correctionSeason(order = ['Q2', 'Q1'], points = [10, 10], adjacent = true) {
   return {
@@ -34,6 +39,24 @@ function villaFixture() {
   return { season: { id: 'en-2008', league: 'en', year: 2008, table, matches }, metadata, article, rows };
 }
 
+function villaEmptyFixture() {
+  const fixture = villaFixture();
+  const oldClub = 'Q1001'; const club = 'Q1130849';
+  fixture.season.table.find((row) => row.club === oldClub).club = club;
+  fixture.metadata.set('Club 1 F.C.', { title: 'Club 1 F.C.', wikibaseItem: club });
+  for (const match of fixture.season.matches) {
+    match.status = 'played';
+    if (match.home === oldClub) match.home = club;
+    if (match.away === oldClub) match.away = club;
+    match.key = `${fixture.season.id}-${match.home}-${match.away}`;
+  }
+  const target = fixture.season.matches.find((match) => match.home === 'Q18711' && match.away === club);
+  target.homeGoals = 0; target.awayGoals = 0;
+  fixture.rows[0] = fixture.rows[0].replace('| 2–1', '| 0–0');
+  fixture.article = fixture.article.replace('| 2–1', '| 0–0');
+  return { ...fixture, target };
+}
+
 function scorerFixture(homeGoals = 1, awayGoals = 0) {
   const season = {
     id: 'en-2020', league: 'en', year: 2020,
@@ -65,6 +88,105 @@ async function attachFixture(fixture, articles) {
 }
 
 export function register(test, equal, deepEqual) {
+  test('reviewed match dates validate every gate and change only the CC BY-SA date', () => {
+    const correction = { season: 'en-2025', match: 'en-2025-Q1-Q2', date: '2025-08-16', sourceDate: '2025-08-12', source: 'reviewed source', reviewedBy: 'reviewed decision' };
+    const fixture = (date = '2025-08-12', extra = {}) => [{ id: 'en-2025', year: 2025, matches: [{ key: correction.match, date, marker: true, ...extra }] }];
+    const changed = fixture(); applyMatchDateCorrections(changed, [correction]);
+    deepEqual(changed[0].matches[0], { key: correction.match, date: correction.date, marker: true });
+    applyMatchDateCorrections(fixture(correction.date), [correction]);
+    const cases = [
+      [[{ ...correction, extra: true }], fixture(), 'shape'],
+      [[{ ...correction, date: '2025-02-30' }], fixture(), 'date'],
+      [[correction, correction], fixture(), 'Duplicate'],
+      [[{ ...correction, season: 'en-2099' }], fixture(), 'season'],
+      [[{ ...correction, match: 'en-2025-Q2-Q1' }], fixture(), 'match'],
+      [[{ ...correction, date: '2024-06-30' }], fixture(), 'outside'],
+      [[correction], fixture(null), 'source changed; review again'],
+      [[correction], fixture(null, { openLigaDate: correction.sourceDate }), 'OpenLigaDB'],
+    ];
+    for (const [items, seasons, text] of cases) {
+      let message = ''; try { applyMatchDateCorrections(seasons, items); } catch (error) { message = error.message; }
+      equal(message.includes(text), true, `${text}: ${message}`);
+    }
+  });
+
+  test('reviewed birth dates detect changed or lower-precision Wikidata values', () => {
+    const entity = (value, precision = 11) => ({ claims: { P569: [{ mainsnak: { datavalue: { value: { time: `+${value}T00:00:00Z`, precision } } } }] } });
+    const correction = { player: 'Q1', birthDate: '1983-01-01', sourceBirthDate: '2001-09-11', source: 'reviewed source' };
+    equal(correctedBirth('Q1', entity('2001-09-11'), [correction]).value, '1983-01-01');
+    equal(correctedBirth('Q1', entity('1983-01-01'), [correction]).value, '1983-01-01');
+    for (const candidate of [entity('2000-01-01'), entity('2001-09-00', 10), null]) {
+      let message = ''; try { correctedBirth('Q1', candidate, [correction]); } catch (error) { message = error.message; }
+      equal(message.includes('source changed; review again'), true, message);
+    }
+    const legacy = { player: 'Q2', birthDate: '1983-09-26', source: 'reviewed source' };
+    equal(correctedBirth('Q2', null, [legacy]).value, '1983-09-26');
+    for (const birthDate of ['1983', '1983-09']) {
+      equal(correctedBirth('Q2', null, [{ ...legacy, birthDate }]).value, birthDate);
+      equal(correctedBirth('Q1', entity('2001-09-11'), [{ ...correction, birthDate }]).value, birthDate);
+    }
+    for (const birthDate of ['1983-00', '1983-13', '1983-02-29']) {
+      let message = ''; try { correctedBirth('Q2', null, [{ ...legacy, birthDate }]); } catch (error) { message = error.message; }
+      equal(message.includes('Invalid curated birth date'), true, `${birthDate}: ${message}`);
+    }
+  });
+
+  test('reviewed birth dates require every current P569 claim to agree at day precision', () => {
+    const claim = (value, precision = 11, rank = 'normal') => ({ rank, mainsnak: { datavalue: { value: { time: `+${value}T00:00:00Z`, precision } } } });
+    const entity = (...claims) => ({ claims: { P569: claims } });
+    const correction = { player: 'Q1', birthDate: '1983-01-01', sourceBirthDate: '2001-09-11', source: 'reviewed source' };
+    equal(correctedBirth('Q1', entity(claim('2001-09-11'), claim('2001-09-11'), claim('1999-01-01', 11, 'deprecated')), [correction]).value, '1983-01-01');
+    for (const candidate of [
+      entity(claim('2001-09-11'), claim('2000-01-01')),
+      entity(claim('2001-09-11'), claim('2001-09-11', 10)),
+      entity(claim('2001-09-11', 11, 'deprecated')),
+    ]) {
+      let message = ''; try { correctedBirth('Q1', candidate, [correction]); } catch (error) { message = error.message; }
+      equal(message.includes('source changed; review again'), true, message);
+    }
+    let duplicate = ''; try { correctedBirth('Q1', entity(claim('2001-09-11')), [correction, { ...correction }]); } catch (error) { duplicate = error.message; }
+    equal(duplicate.includes('Duplicate birth-date correction'), true, duplicate);
+  });
+
+  test('birth-date correction validation reads every reviewed Wikidata entity', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'clubpedia-birth-'));
+    const folder = join(root, 'wikidata');
+    const entity = (value) => ({ claims: { P569: [{ mainsnak: { datavalue: { value: { time: `+${value}T00:00:00Z`, precision: 11 } } } }] } });
+    const correction = (player) => ({ player, birthDate: '1983-01-01', sourceBirthDate: '2001-09-11', source: 'reviewed source' });
+    const messageFrom = async (run) => { try { await run(); return ''; } catch (error) { return error.message; } };
+    try {
+      await mkdir(folder);
+      await writeFile(join(folder, 'Qchanged.json'), JSON.stringify(entity('2000-01-01')));
+      await writeFile(join(folder, 'Qunchanged.json'), JSON.stringify(entity('2001-09-11')));
+      equal((await messageFrom(() => validateBirthDateCorrections(root, [correction('Qchanged')]))).includes('source changed; review again'), true);
+      await validateBirthDateCorrections(root, [correction('Qunchanged')]);
+      equal((await messageFrom(() => validateBirthDateCorrections(root, [correction('Qmissing')]))).includes('source changed; review again'), true);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  test('split-club top-scorer goals use the checked total', () => {
+    const season = { id: 'en-1994', table: [{ club: 'Q1', sourceTitle: 'Club F.C.', sourceName: 'Club' }] };
+    const metadata = new Map([
+      ['Club F.C.', { title: 'Club F.C.', wikibaseItem: 'Q1' }],
+      ['Andy Cole', { title: 'Andy Cole', wikibaseItem: 'Q2' }],
+    ]);
+    const article = (goals) => `==Top scorers==\n{| class="wikitable"\n!Rank!!Player!!Club!!Goals\n|-\n|1\n|[[Andy Cole]]\n|[[Club F.C.|Club]]\n|${goals}\n|}`;
+    deepEqual(seasonTopScorers(article('21 (9/12)'), metadata, season), [{ rank: 1, player: 'Andy Cole', club: 'Q1', goals: 21 }]);
+    let message = ''; try { seasonTopScorers(article('21 (9/11)'), metadata, season); } catch (error) { message = error.message; }
+    equal(message.includes('do not add up'), true, message);
+  });
+
+  test('a split total is a number when the scorer club is inherited by rowspan', () => {
+    const season = { id: 'en-1994', table: [{ club: 'Q1', sourceTitle: 'Club F.C.', sourceName: 'Club' }] };
+    const metadata = new Map([['Club F.C.', { title: 'Club F.C.', wikibaseItem: 'Q1' }]]);
+    const article = (goals) => `==Top scorers==\n{| class="wikitable"\n!Rank!!Player!!Club!!Goals\n|-\n|1||[[Leader]]||rowspan=2|[[Club F.C.|Club]]||22\n|-\n|2||[[Andy Cole]]||${goals}\n|}`;
+    deepEqual(seasonTopScorers(article('21 (9/12)'), metadata, season).at(-1), { rank: 2, player: 'Andy Cole', club: 'Q1', goals: 21 });
+    let message = ''; try { seasonTopScorers(article('21 (9/11)'), metadata, season); } catch (error) { message = error.message; }
+    equal(message.includes('do not add up'), true, message);
+  });
+
   test('keep-tied-order swaps only club-owned fields and covers every validation path', () => {
     const season = correctionSeason();
     applyReviewedCorrection(season, reviewed());
@@ -104,6 +226,124 @@ export function register(test, equal, deepEqual) {
     equal(parseGoalSide("[[One]] {{goal|10}} {{goal|20}} (OG)").some((event) => event.unattributed), true);
   });
 
+  test('parseGoalSide rejects mixed names and links before or inside templates conservatively', () => {
+    equal(parseGoalSide('{{goal|10}} [[A B|B]], {{goal|20}} Smith').some((event) => event.unattributed), true);
+    deepEqual(parseGoalSide('Schick {{goal|5|[[Nathan Tella|Tella]]}}').map((event) => [event.player, event.display]), [[null, 'Schick']]);
+    deepEqual(parseGoalSide('{{goal|5|[[Nathan Tella|Tella]]}}').map((event) => [event.player, event.display]), [['Nathan Tella', 'Tella']]);
+    for (const wrapper of ['{{nowrap|John Smith}}', '{{sortname|John|Smith}}', '{{ill|Juan Pérez|es}}']) {
+      equal(parseGoalSide(`${wrapper} {{goal|10}}, [[Jane Doe]] {{goal|20}}`).some((event) => event.unattributed), true, wrapper);
+      equal(parseGoalSide(`${wrapper} {{goal|10}}`).some((event) => event.unattributed), false, wrapper);
+    }
+  });
+
+  test('parseGoalSide accepts one plain wrapped name but rejects two plain names without links', () => {
+    deepEqual(parseGoalSide('{{sortname|John|Smith}} {{goal|10}}, {{goal|20}}').map((event) => [event.display, event.minute]), [['John Smith', '10'], ['John Smith', '20']]);
+    equal(parseGoalSide('{{goal|10}}, {{goal|20}} {{sortname|John|Smith}}, {{sortname|Jane|Doe}}').some((event) => event.unattributed), true);
+  });
+
+  test('parseGoalSide ignores marker-only name wrappers with v1.1.1 parity', () => {
+    for (const [line, expected] of [
+      ['John Smith {{goal|10}} {{small|(pen.)}}', [[null, 'John Smith (pen.)', '10', false, false]]],
+      ["John Smith {{nowrap|10' (pen.)}}", [[null, 'John Smith  (pen.)', '10', true, false]]],
+      ["John Smith 10' {{small|(o.g.)}}", [[null, 'John Smith  (o.g.)', '10', false, true]]],
+    ]) {
+      deepEqual(parseGoalSide(line).map((event) => [event.player, event.display, event.minute, event.isPenalty, event.ownGoal]), expected, line);
+    }
+    for (const wrapper of ['small', 'nowrap', 'nobr', 'nobreak']) {
+      equal(parseGoalSide(`John Smith {{goal|10}} {{${wrapper}|Jane Doe}}`).some((event) => event.unattributed), true, `${wrapper} FAIL`);
+      equal(parseGoalSide(`{{${wrapper}|Jane Doe}} {{goal|10}}`).some((event) => event.unattributed), false, `${wrapper} PASS`);
+    }
+  });
+
+  test('parseGoalSide uses live small and nowrap names with v1.1.1 display and flags', () => {
+    // Expected values are the v1.1.1 parser's output for each line.
+    const parityCases = [
+      ["John Smith {{goal|10}} {{small|(pen.)}}", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":null,"display":"John Smith (pen.)"}]],
+      ["John Smith {{nowrap|10' (pen.)}}", [{"minute":"10","isPenalty":true,"ownGoal":false,"player":null,"display":"John Smith  (pen.)"}]],
+      ["John Smith 10' {{small|(o.g.)}}", [{"minute":"10","isPenalty":false,"ownGoal":true,"player":null,"display":"John Smith  (o.g.)"}]],
+      ["John Smith {{goal|10|pen}}", [{"minute":"10","isPenalty":true,"ownGoal":false,"player":null,"display":"John Smith"}]],
+      ["[[John Smith]] {{goal|10}} {{small|(pen.)}}<br />[[Jane Doe]] {{goal|20}}", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":"John Smith","display":"John Smith"},{"minute":"20","isPenalty":false,"ownGoal":false,"player":"Jane Doe","display":"Jane Doe"}]],
+      ["John Smith {{nowrap|10' pen.}}", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":null,"display":"John Smith  pen."}]],
+      ["[[John Smith]] {{goal|10}} {{small|pen.}}", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":"John Smith","display":"John Smith"}]],
+      ["[[John Smith]] {{goal|10}} {{small|(penalty)}}", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":"John Smith","display":"John Smith"}]],
+      ["{{nowrap|Kim Mi-og}} {{goal|10}}", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":null,"display":"Kim Mi-og"}]],
+      ["{{small|Kim Mi-og}} {{goal|10}}", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":null,"display":"Kim Mi-og"}]],
+      ["{{nowrap|O.G. Smith}} {{goal|10}}", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":null,"display":"O.G. Smith"}]],
+      ["{{nowrap|John Smith 10'}}", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":null,"display":"John Smith"}]],
+      ["{{small|John Smith 10'}}", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":null,"display":"John Smith"}]],
+      ["{{nowrap|John Smith 10' o.g.}}", [{"minute":"10","isPenalty":false,"ownGoal":true,"player":null,"display":"John Smith  o.g."}]],
+      ["{{nowrap|John Smith}} 10'", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":null,"display":"John Smith"}]],
+      ["{{nowrap|Ulrich Le Pen}} {{goal|10}}", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":null,"display":"Ulrich Le Pen"}]],
+      ["{{nowrap|Le Pen 10'}}", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":null,"display":"Le Pen"}]],
+      ["{{nowrap|Kim Mi Og}} {{goal|10}}", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":null,"display":"Kim Mi Og"}]],
+      ["{{nowrap|John O.G. Smith}} {{goal|10}}", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":null,"display":"John O.G. Smith"}]],
+      ["{{nowrap|John Smith (c)}} {{goal|10}}", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":null,"display":"John Smith (c)"}]],
+      ["{{nowrap|John Smith (Jr.)}} {{goal|10}}", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":null,"display":"John Smith (Jr.)"}]],
+      ["{{nowrap|John Smith 10' own goal}}", [{"minute":"10","isPenalty":false,"ownGoal":false,"player":null,"display":"John Smith  own goal"}]],
+      ["{{nowrap|John Smith o.g. 10'}}", [{"minute":"10","isPenalty":false,"ownGoal":true,"player":null,"display":"John Smith o.g."}]],
+    ];
+    for (const [line, expected] of parityCases) deepEqual(parseGoalSide(line), expected, line);
+
+    for (const wrapper of ['small', 'nowrap', 'nobr', 'nobreak']) {
+      const mixed = `John Smith {{goal|10}} {{${wrapper}|Jane Doe}}`;
+      const wrapped = `{{${wrapper}|John Smith}} {{goal|10}}, {{${wrapper}|Jane Doe}} {{goal|20}}`;
+      equal(parseGoalSide(mixed).some((event) => event.unattributed), true, mixed);
+      equal(parseGoalSide(wrapped).some((event) => event.unattributed), true, wrapped);
+    }
+  });
+
+  test('parseGoalSide treats bare penalty text in name wrappers as markers', () => {
+    deepEqual(parseGoalSide("John Smith {{nowrap|10' pen.}}").map((event) => [event.minute, event.display]), [['10', 'John Smith  pen.']]);
+    for (const marker of ['pen', 'pen.', 'penalty', '(penalty)']) {
+      deepEqual(parseGoalSide(`[[John Smith]] {{goal|10}} {{small|${marker}}}`).map((event) => [event.player, event.minute]), [['John Smith', '10']], marker);
+    }
+    equal(parseGoalSide('John Smith {{goal|10}} {{small|Jane Doe}}').some((event) => event.unattributed), true);
+  });
+
+  test('parseGoalSide removes every stand-alone marker before judging live name wrappers', () => {
+    deepEqual(parseGoalSide("[[John Smith]] {{nowrap|10' pen., 20' pen.}}"), [{"minute":"10","isPenalty":false,"ownGoal":false,"player":"John Smith","display":"John Smith"},{"minute":"20","isPenalty":false,"ownGoal":false,"player":"John Smith","display":"John Smith"}]);
+    deepEqual(parseGoalSide("[[John Smith]] {{nowrap|10' o.g., 20' o.g.}}"), [{"minute":"10","isPenalty":false,"ownGoal":true,"player":"John Smith","display":"John Smith"},{"minute":"20","isPenalty":false,"ownGoal":true,"player":"John Smith","display":"John Smith"}]);
+    deepEqual(parseGoalSide('[[John Smith]] {{goal|10|20}} {{small|pen., pen.}}'), [{"minute":"10","isPenalty":false,"ownGoal":false,"player":"John Smith","display":"John Smith"},{"minute":"20","isPenalty":false,"ownGoal":false,"player":"John Smith","display":"John Smith"}]);
+  });
+
+  test('parseGoalSide ignores links in every goal/card/auxiliary template', () => {
+    deepEqual(parseGoalSide('[[Player A]] {{goal|15}} {{penmiss|20|saved by [[Keeper]]}} {{goal|50}}').map((event) => [event.player, event.minute]), [['Player A', '15'], ['Player A', '50']]);
+    for (const template of ['yel', 'red', 'sent off', 'sentoff', 'booked', 'subst', 'substituted', 'inj', 'penmiss']) {
+      const events = parseGoalSide(`[[Player A]] {{goal|15}} {{${template}|20|[[Not a player]]}}`);
+      deepEqual(events.map((event) => event.player), ['Player A'], template);
+    }
+  });
+
+  test('parseGoalSide strips nested footnote templates without stale offsets', () => {
+    for (const footnote of ['{{refn|note{{refn|x}}}}', '{{efn|note{{efn|x}}}}', '{{#tag:ref|note{{refn|x}}}}']) {
+      deepEqual(parseGoalSide(`[[Player A]] {{goal|10}}${footnote}, [[Abc]] {{goal|20}}`).map((event) => [event.player, event.minute]), [['Player A', '10'], ['Abc', '20']], footnote);
+    }
+  });
+
+  test('parseGoalSide strips footnote variants, ignores non-name templates, and keeps known wrappers', () => {
+    for (const footnote of ['efn-ua', 'efn-la', 'efn-lr', 'notetag']) {
+      deepEqual(parseGoalSide(`[[Player A]] {{goal|10}}{{${footnote}|Assisted by [[Player B]]}}, {{goal|50}}`).map((event) => [event.player, event.minute]), [['Player A', '10'], ['Player A', '50']], footnote);
+      deepEqual(parseGoalSide(`[[Player A]] {{goal|10}}{{${footnote}|Disallowed {{goal|99}}}}, {{goal|50}}`).map((event) => event.minute), ['10', '50'], `${footnote} nested goal`);
+    }
+    deepEqual(parseGoalSide('[[Player A]] {{goal|10}}{{cite web|author=[[Player B]]}}, {{goal|50}}').map((event) => [event.player, event.minute]), [['Player A', '10'], ['Player A', '50']]);
+    for (const wrapper of ['{{nobr|Juan Pérez}}', '{{small|Juan Pérez}}', '{{Interlanguage link|Juan Pérez|es}}', '{{illm|Juan Pérez|es}}', '{{sort|Perez|Juan Pérez}}', '{{lang|es|Juan Pérez}}']) {
+      const event = parseGoalSide(`${wrapper} {{goal|10}}`)[0];
+      equal(event?.unattributed, undefined, wrapper);
+      equal(event?.display, 'Juan Pérez', wrapper);
+    }
+    deepEqual(parseGoalSide('{{nobreak|Juan Pérez}} {{goal|10}}'), [{"minute":"10","isPenalty":false,"ownGoal":false,"player":null,"display":null}]);
+  });
+
+  test('parseGoalSide rejects goals straddling one linked name and treats HTML entities as text', () => {
+    for (const line of [
+      '{{Interlanguage link|Juan Pérez|es}} {{goal|10}}, [[Jane Doe]] {{goal|20}}',
+      '{{goal|10|[[Player A]]}}, [[Jane Doe]] {{goal|20}}',
+    ]) equal(parseGoalSide(line).some((event) => event.unattributed), true, line);
+    for (const entity of ['&nbsp;', '&#160;', '&amp;']) {
+      deepEqual(parseGoalSide(`[[Player A]]${entity}{{goal|10}}, [[Player B]]${entity}{{goal|20}}`).map((event) => [event.player, event.minute]), [['Player A', '10'], ['Player B', '20']], entity);
+    }
+  });
+
   test('parseGoalSide keeps one-player penalty parity and strips references and comments first', () => {
     const penalties = parseGoalSide("Player 10', 20', 30' (pen)");
     deepEqual(penalties.map((event) => [event.minute, event.isPenalty]), [['10', true], ['20', true], ['30', true]]);
@@ -130,6 +370,9 @@ export function register(test, equal, deepEqual) {
 
   test('parseGoalSide applies standalone own-goal markers minute-by-minute only to plain text', () => {
     equal(parseGoalSide("[[John Smith]] 45' o.g.")[0].ownGoal, true);
+    deepEqual(parseGoalSide("[[John Smith]] 38' o.g., 45' o.g.").map((event) => event.ownGoal), [true, true]);
+    deepEqual(parseGoalSide("[[John Smith]] 45' o.g., [[Jane Doe]] 60'").map((event) => [event.player, event.ownGoal]), [['John Smith', true], ['Jane Doe', false]]);
+    deepEqual(parseGoalSide("John Smith 45' o.g.").map((event) => [event.player, event.display, event.ownGoal]), [[null, 'John Smith', true]]);
     deepEqual(parseGoalSide("[[John Smith]] 38' (o.g.), 45' (o.g.)").map((event) => event.ownGoal), [true, true]);
     for (const name of ['Ehiogu', 'Hogg']) equal(parseGoalSide(`${name} 10'`)[0].ownGoal, false, name);
     equal(parseGoalSide('[[Alessandro Pierini|Pierini]]{{goal|49}}og')[0].ownGoal, false);
@@ -177,12 +420,16 @@ export function register(test, equal, deepEqual) {
       '[[A]], [[B]] {{goal|10||45}}',
       '([[A]]) {{goal|10}}, [[B]] {{goal|20}}',
       '[[A]] {{goal|10}} extra text, [[B]] {{goal|20}}',
+      '[[Player A]] {{yel|10}}, {{goal|45}} [[Player B]] {{yel|80}}',
     ]) equal(parseGoalSide(line).some((event) => event.unattributed), true, line);
     deepEqual(parseGoalSide("[[A]] 50', 60', [[B]] 70'").map((event) => [event.player, event.minute]), [['A', '50'], ['A', '60'], ['B', '70']]);
     deepEqual(parseGoalSide("[[A]] 10' br> [[B]] 20'").map((event) => event.player), ['A', 'B']);
     deepEqual(parseGoalSide('[[A]] {{goal|10}}<br/ >{{goal|45}} [[B]]').map((event) => event.player), ['A', 'B']);
     deepEqual(parseGoalSide('{{goal|53}} Eggen').map((event) => [event.display, event.minute]), [['Eggen', '53']]);
     deepEqual(parseGoalSide('{{yel|86}}, {{goal|90}} [[Sergio Ramos|Ramos]]').map((event) => [event.player, event.minute]), [['Sergio Ramos', '90']]);
+    deepEqual(parseGoalSide('[[A]] {{yel|45}}, {{goal|55}}').map((event) => [event.player, event.minute]), [['A', '55']]);
+    deepEqual(parseGoalSide("[[A]] 50', 60', [[B]] 57'").map((event) => [event.player, event.minute]), [['A', '50'], ['A', '60'], ['B', '57']]);
+    deepEqual(parseGoalSide('[[A]] {{goal|14}}, [[B]] {{goal|24|o.g.}}').map((event) => [event.player, event.minute, event.ownGoal]), [['A', '14', false], ['B', '24', true]]);
   });
 
   test('parseGoalSide judges break-separated entries independently with v1.1.1 parity', () => {
@@ -285,5 +532,99 @@ export function register(test, equal, deepEqual) {
     equal(first.date, '2008-08-03');
     equal(second.date, '2008-08-02');
     equal(fixture.season.matches.some((match) => match.scorers != null), false);
+  });
+
+  test('attachScorers permits a clean 0-0 reading before the Villa empty-list finalizer', async () => {
+    const fixture = villaEmptyFixture();
+    const otherTitle = '2008–09 Club 1 F.C. season';
+    const article = scorerArticle('', '', '0–0').replaceAll('Home F.C.', 'Aston Villa F.C.').replaceAll('Away F.C.', 'Club 1 F.C.');
+    const coverage = await attachFixture(fixture, { '2008–09 Aston Villa F.C. season': fixture.article, [otherTitle]: article });
+    applyVillaEmptyScorers({ season: fixture.season, villaTable: coverage.villaTable, blockedFootballBoxes: coverage.blockedFootballBoxes });
+    deepEqual(fixture.target.scorers, { home: [], away: [] });
+  });
+
+  test('attachScorers blocks Villa empty lists for attributed and unattributed football-box readings', async () => {
+    for (const goals of ['[[Wayne Rooney]] {{goal|89}}', '{{goal|10}} [[One]] [[Two]]']) {
+      const fixture = villaEmptyFixture();
+      const otherTitle = '2008–09 Club 1 F.C. season';
+      const article = scorerArticle(goals, '', '0–0').replaceAll('Home F.C.', 'Aston Villa F.C.').replaceAll('Away F.C.', 'Club 1 F.C.');
+      const coverage = await attachFixture(fixture, { '2008–09 Aston Villa F.C. season': fixture.article, [otherTitle]: article });
+      equal(coverage.blockedFootballBoxes.has(fixture.target.key), true, goals);
+      applyVillaEmptyScorers({ season: fixture.season, villaTable: coverage.villaTable, blockedFootballBoxes: coverage.blockedFootballBoxes });
+      equal(fixture.target.scorers, undefined, goals);
+    }
+  });
+
+  test('Villa empty scorer finalizer adds only the five approved numeric played 0-0 home fixtures', () => {
+    const fixture = villaEmptyFixture();
+    const table = villaTableDates(fixture.article, fixture);
+    const unlisted = fixture.season.matches.find((match) => match.home === 'Q18711' && match !== fixture.target);
+    unlisted.homeGoals = 0; unlisted.awayGoals = 0;
+    table.zeroDraws.add(unlisted.key);
+    const result = applyVillaEmptyScorers({ season: fixture.season, villaTable: table });
+    deepEqual(result.added, [fixture.target.key]);
+    deepEqual(fixture.target.scorers, { home: [], away: [] });
+    equal(unlisted.scorers, undefined);
+  });
+
+  test('Villa empty scorer finalizer enforces every match and source gate', () => {
+    const run = (mutateMatch = () => {}, mutateContext = () => {}) => {
+      const fixture = villaEmptyFixture();
+      let table = villaTableDates(fixture.article, fixture);
+      const context = { season: fixture.season, villaTable: table, blockedFootballBoxes: new Set(), openLigaMatchKeys: new Set() };
+      mutateMatch(fixture.target, fixture);
+      mutateContext(context, fixture);
+      const before = fixture.target.scorers;
+      const result = applyVillaEmptyScorers(context);
+      equal(fixture.target.scorers, before, result.skipped.map((item) => item.reason).join('; '));
+    };
+    for (const value of [null, undefined]) run((match) => { match.homeGoals = value; });
+    for (const [home, away] of [[1, 0], [0, 1]]) run((match) => { match.homeGoals = home; match.awayGoals = away; });
+    for (const status of ['awarded', 'double-defeat', 'abandoned', undefined]) run((match) => { match.status = status; });
+    for (const field of ['winner', 'pitchScore', 'decidedBy', 'unreconciled', 'correctedFrom']) run((match) => { match[field] = field === 'unreconciled' ? true : 'reviewed'; });
+    for (const scorers of [{ home: [], away: [] }, { home: [{ minute: '1' }], away: [] }]) {
+      const fixture = villaEmptyFixture(); const original = scorers; fixture.target.scorers = original;
+      applyVillaEmptyScorers({ season: fixture.season, villaTable: villaTableDates(fixture.article, fixture) });
+      equal(fixture.target.scorers, original, 'existing scorer object changed');
+    }
+    run(() => {}, (context, fixture) => context.blockedFootballBoxes.add(fixture.target.key));
+    run(() => {}, (context, fixture) => context.blockedFootballBoxes.add(fixture.target.key)); // conflicting reading uses the same refusal set
+    run(() => {}, (context, fixture) => context.openLigaMatchKeys.add(fixture.target.key));
+    run((match) => { [match.home, match.away] = [match.away, match.home]; });
+    run(() => {}, (context) => { context.season.id = 'en-2009'; context.villaTable = { ...context.villaTable, seasonId: 'en-2009' }; });
+    run(() => {}, (context) => { context.villaTable = { ...context.villaTable, seasonId: 'en-2010' }; });
+    run(() => {}, (context) => { context.villaTable = { ...context.villaTable, ok: false, reason: '38-match check failed' }; });
+    run(() => {}, (context) => { context.villaTable = { ...context.villaTable, zeroDraws: new Set() }; });
+  });
+
+  test('Villa empty scorer finalizer requires the exact complete 38-match Villa table', () => {
+    const check = (article, fixture) => {
+      const table = villaTableDates(article, fixture);
+      applyVillaEmptyScorers({ season: fixture.season, villaTable: table });
+      equal(fixture.target.scorers, undefined, table.reason ?? 'unexpected addition');
+    };
+    {
+      const fixture = villaEmptyFixture(); check(fixture.article.replace('| 0–0', '| 1–0'), fixture);
+    }
+    {
+      const fixture = villaEmptyFixture(); check(fixture.article.replace(/\|-\n\| 1 August 2008[\s\S]*?(?=\n\|-)/, ''), fixture);
+    }
+    {
+      const fixture = villaEmptyFixture(); const rows = [...fixture.rows]; rows[1] = rows[0];
+      check(`==Premier League==\n{| class="wikitable"\n! Date !! Opponent !! H/A !! Result\n${rows.map((row) => `|-\n${row}`).join('\n')}\n|}`, fixture);
+    }
+    {
+      const fixture = villaEmptyFixture(); check(fixture.article.replace('| 0–0', '| P–P'), fixture);
+    }
+    {
+      const fixture = villaEmptyFixture(); check(fixture.article.replace('| 0–0', '| 0–1'), fixture);
+    }
+  });
+
+  test('Villa goalscorer cells are ignored and never copied into the approved empty list', () => {
+    const fixture = villaEmptyFixture();
+    const article = fixture.article.replace('!! Result', '!! Result !! Goalscorer').replace('| 0–0', '| 0–0\n| [[Player A]] {{goal|10}}');
+    applyVillaEmptyScorers({ season: fixture.season, villaTable: villaTableDates(article, fixture) });
+    deepEqual(fixture.target.scorers, { home: [], away: [] });
   });
 }

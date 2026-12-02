@@ -70,15 +70,23 @@ const VILLA_DATE_TABLES = Object.freeze({
   'en-2010': '2010–11 Aston Villa F.C. season',
 });
 
+const VILLA_EMPTY_SCORER_MATCHES = new Set([
+  'en-2008-Q18711-Q1130849',
+  'en-2008-Q18711-Q18656',
+  'en-2008-Q18711-Q18708',
+  'en-2008-Q18711-Q18750',
+  'en-2010-Q18711-Q19444',
+]);
+
 /** Strict, two-page-only date fallback for Aston Villa's league wikitables. */
 export function villaTableDates(articleText, { season, metadata }) {
-  if (!VILLA_DATE_TABLES[season.id]) return { ok: false, reason: 'season is not allowlisted', dates: new Map() };
+  if (!VILLA_DATE_TABLES[season.id]) return { ok: false, reason: 'season is not allowlisted', seasonId: season.id, dates: new Map(), zeroDraws: new Set() };
   const sections = sectionRanges(articleText).filter((section) => plainText(section.title).trim() === 'Premier League');
   const tables = sections.flatMap((section) => parseWikitables(section.content)).filter((table) => {
     const headers = (table[0] ?? []).map((cell) => plainText(cell).trim().toLowerCase());
     return headers.includes('date') && headers.some((header) => /^opponents?$/.test(header)) && headers.includes('result');
   });
-  if (tables.length !== 1) return { ok: false, reason: `expected one Premier League match table, found ${tables.length}`, dates: new Map() };
+  if (tables.length !== 1) return { ok: false, reason: `expected one Premier League match table, found ${tables.length}`, seasonId: season.id, dates: new Map(), zeroDraws: new Set() };
   const table = tables[0];
   const headers = table[0].map((cell) => plainText(cell).trim().toLowerCase());
   const dateIndex = headers.indexOf('date');
@@ -87,6 +95,7 @@ export function villaTableDates(articleText, { season, metadata }) {
   const resultIndex = headers.indexOf('result');
   const villa = 'Q18711';
   const dates = new Map();
+  const zeroDraws = new Set();
   try {
     if ([dateIndex, opponentIndex, venueIndex, resultIndex].some((index) => index < 0)) throw new Error('match table is missing a required column');
     for (const row of table.slice(1).filter((cells) => cells.some((cell) => plainText(cell).trim()))) {
@@ -107,6 +116,7 @@ export function villaTableDates(articleText, { season, metadata }) {
       const expectedVilla = venue === 'H' ? match.homeGoals : match.awayGoals;
       const expectedOpponent = venue === 'H' ? match.awayGoals : match.homeGoals;
       if (villaGoals !== expectedVilla || opponentGoals !== expectedOpponent) throw new Error(`fixture ${match.key} score does not match official score`);
+      if (villaGoals === 0 && opponentGoals === 0) zeroDraws.add(match.key);
       const date = parseMatchDate(row[dateIndex], season.year);
       if (!date || !dateInSeason(date, season.year)) throw new Error(`fixture ${match.key} has invalid date`);
       if (dates.has(match.key)) throw new Error(`fixture ${match.key} appears more than once`);
@@ -116,10 +126,39 @@ export function villaTableDates(articleText, { season, metadata }) {
     if (villaFixtures.length !== 38 || dates.size !== 38 || villaFixtures.some((match) => !dates.has(match.key))) {
       throw new Error(`expected every one of 38 fixtures exactly once; found ${dates.size}`);
     }
-    return { ok: true, reason: null, dates };
+    return { ok: true, reason: null, seasonId: season.id, dates, zeroDraws };
   } catch (error) {
-    return { ok: false, reason: error.message, dates: new Map() };
+    return { ok: false, reason: error.message, seasonId: season.id, dates: new Map(), zeroDraws: new Set() };
   }
+}
+
+/** Apply the owner-approved Villa-only empty scorer lists after reviewed score
+ * corrections. `openLigaMatchKeys` is the complete set of ODbL scorer-list
+ * keys produced by the build, so an unexpected England entry is refused. */
+export function applyVillaEmptyScorers({ season, villaTable, blockedFootballBoxes = new Set(), openLigaMatchKeys = new Set() }) {
+  const skipped = [];
+  const added = [];
+  for (const key of [...VILLA_EMPTY_SCORER_MATCHES].filter((item) => item.startsWith(`${season.id}-`)
+    || season.matches.some((match) => match.key === item))) {
+    const match = season.matches.find((item) => item.key === key);
+    let reason = null;
+    if (!VILLA_DATE_TABLES[season.id]) reason = 'season is not allowlisted';
+    else if (villaTable?.seasonId !== season.id) reason = 'Villa page season does not match';
+    else if (!villaTable?.ok) reason = `Villa table failed: ${villaTable?.reason ?? 'missing'}`;
+    else if (!match) reason = 'fixture is missing';
+    else if (match.home !== 'Q18711') reason = 'Villa are not home';
+    else if (!villaTable.zeroDraws?.has(key)) reason = 'Villa row is not exactly 0-0';
+    else if (typeof match.homeGoals !== 'number' || typeof match.awayGoals !== 'number'
+      || match.homeGoals !== 0 || match.awayGoals !== 0) reason = 'official score is not numeric 0-0';
+    else if (match.status !== 'played') reason = 'status is not played';
+    else if (['winner', 'pitchScore', 'decidedBy', 'unreconciled', 'correctedFrom'].some((field) => match[field] != null)) reason = 'match has a ruling, correction, or unreconciled marker';
+    else if (match.scorers != null) reason = 'scorers already exist';
+    else if (blockedFootballBoxes.has(key)) reason = 'football-box reading was unattributed or conflicting';
+    else if (openLigaMatchKeys.has(key)) reason = 'OpenLigaDB scorer list exists';
+    if (reason) skipped.push({ key, reason });
+    else { match.scorers = { home: [], away: [] }; added.push(key); }
+  }
+  return { added, skipped };
 }
 
 /** Resolve a scorer event's link target to a Wikidata id up front, so two
@@ -149,6 +188,7 @@ export async function attachScorers({ season, lock, metadata, readCached, cacheR
   // club articles (the home club's and the away club's own season page).
   const readings = new Map();
   const dateReadings = new Map();
+  const blockedFootballBoxes = new Set();
   let villaDateFallback = null;
   let ambiguousBoxes = 0;
   let droppedDates = 0;
@@ -185,6 +225,9 @@ export async function attachScorers({ season, lock, metadata, readCached, cacheR
       const parsedAway = parseGoalSide(box.params.goals2 ?? '');
       const homeEvents = parsedHome.some((event) => event.unattributed) ? null : parsedHome.map((event) => resolveEvent(event, metadata));
       const awayEvents = parsedAway.some((event) => event.unattributed) ? null : parsedAway.map((event) => resolveEvent(event, metadata));
+      if (!homeEvents || !awayEvents || homeEvents.length || awayEvents.length || targetHome !== 0 || targetAway !== 0) {
+        blockedFootballBoxes.add(match.key);
+      }
       const entry = readings.get(match.key) ?? { home: [], away: [] };
       if (homeEvents && homeEvents.length === targetHome) entry.home.push({ source: row.club, events: homeEvents });
       if (awayEvents && awayEvents.length === targetAway) entry.away.push({ source: row.club, events: awayEvents });
@@ -231,6 +274,7 @@ export async function attachScorers({ season, lock, metadata, readCached, cacheR
           } else {
             coverage.conflicts += 1;
             conflictMatches.add(key);
+            blockedFootballBoxes.add(key);
             unresolvedScorers.conflicts.push({ season: season.id, match: key, side, readings: list.map((item) => ({ club: item.source, events: item.events })) });
           }
         }
@@ -253,6 +297,8 @@ export async function attachScorers({ season, lock, metadata, readCached, cacheR
   coverage.conflictMatches = conflictMatches.size;
   coverage.noMatchingBox = season.matches.filter((match) => !match.scorers && !readings.has(match.key)).length;
   coverage.partialOrCountMismatch = season.matches.filter((match) => !match.scorers && readings.has(match.key) && !conflictMatches.has(match.key)).length;
+  coverage.villaTable = villaDateFallback;
+  coverage.blockedFootballBoxes = blockedFootballBoxes;
   unresolvedScorers.unlinked += unresolvedCounter.count;
   return coverage;
 }

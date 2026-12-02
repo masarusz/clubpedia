@@ -138,23 +138,42 @@ export function parseSeasonBounds(rawValue) {
     .replace(/<ref\b[^>]*>[\s\S]*?<\/ref\s*>/gi, '')
     .replace(/&ndash;/gi, '–').replace(/&mdash;/gi, '—');
   const infoboxes = findTemplates(text).filter((template) => /^infobox\b/i.test(template.name));
-  const fields = infoboxes.flatMap((template) => Object.entries(template.params)
+  const fields = infoboxes.slice(0, 1).flatMap((template) => Object.entries(template.params)
     .filter(([key]) => key.trim().toLowerCase() === 'dates').map(([, value]) => value));
   if (infoboxes.length && !fields.length) return null;
   if (!fields.length) {
-    const bare = `${text}\n| __bounds_end =`.match(/^\s*\|\s*dates\s*=\s*([\s\S]*?)(?=^\s*\|\s*[^|\n=]+\s*=|^\s*\}\})/mi);
+    if (/^\s*=+[^\n]*=+\s*$/m.test(text) || findTemplates(text).length) return null;
+    const bare = text.match(/^\s*\|\s*dates\s*=\s*([^\r\n]*?)\s*$/i);
     if (!bare) return null;
     fields.push(bare[1]);
   }
-  const normalized = fields.join(' ')
+  const cleanedFields = fields.map((field) => {
+    let clean = field;
+    const templates = findTemplates(clean);
+    const footnotes = templates.filter((template) => /^(?:refn|efn(?:-[\w-]+)?|notetag|#tag\s*:\s*ref)$/i.test(template.name));
+    const outermost = footnotes.filter((template) => !footnotes.some((other) => other.start < template.start && other.end >= template.end));
+    for (const template of outermost.sort((a, b) => b.start - a.start)) clean = clean.slice(0, template.start) + clean.slice(template.end);
+    return clean;
+  });
+  const normalized = cleanedFields.join('')
     .replace(/<\s*br\s*\/?\s*>/gi, ' ')
+    .replace(/(?:&nbsp;|&#160;|&#x0*a0;)/gi, ' ')
+    .replace(/\{\{\s*(?:snd|spnd|ndash)\s*\}\}/gi, '–')
     .replace(/\{\{\s*nowrap\s*\|([\s\S]*?)\}\}/gi, '$1');
   const ranges = [];
+  const spans = [];
   for (const match of normalized.matchAll(/(\d{1,2}\s+[A-Za-z]+\s+\d{4})\s*[–—−-]\s*(\d{1,2}\s+[A-Za-z]+\s+\d{4})/g)) {
     const start = parseMatchDate(match[1]); const end = parseMatchDate(match[2]);
-    if (start && end && start <= end) ranges.push({ start, end });
+    if (start && end && start <= end) {
+      ranges.push({ start, end });
+      spans.push([match.index, match.index + match[0].length]);
+    }
   }
-  if (!ranges.length) return null;
+  const leftovers = spans.reduce(({ text: leftover, end }, [start, nextEnd]) => ({
+    text: leftover + normalized.slice(end, start), end: nextEnd,
+  }), { text: '', end: 0 });
+  const leftoverText = leftovers.text + normalized.slice(leftovers.end);
+  if (!ranges.length || /(?:\d{1,2}\s+[A-Za-z]+(?:\s+\d{4})?|[A-Za-z]+\s+\d{1,2}(?:,?\s+\d{4})?|\d{4}-\d{1,2}-\d{1,2})/.test(leftoverText)) return null;
   return { start: ranges.map((range) => range.start).sort()[0], end: ranges.map((range) => range.end).sort().at(-1) };
 }
 

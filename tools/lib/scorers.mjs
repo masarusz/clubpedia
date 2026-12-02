@@ -164,7 +164,18 @@ function goalEventsFromPlainText(entryText) {
 const PLAYER_LINK = /\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g;
 const SEPARATOR = /,|;|<\s*br\s*\/?\s*>|\bbr\s*>/gi;
 const BREAK_SEPARATOR = /<\s*br\s*\/?\s*>|\bbr\s*>/gi;
-const AUX_TEMPLATE = /^(?:yel|red|sent\s*off|sentoff|subst|substituted|inj|penmiss)$/i;
+const AUX_TEMPLATE = /^(?:yel|red|sent\s*off|sentoff|booked|subst|substituted|inj|penmiss)$/i;
+const NAME_WRAPPER = /^(?:nowrap|nobr|nobreak|small|sortname|sort name|sortkeyname|ill\w*|interlanguage link|sort|lang)$/i;
+const LIVE_NAME_WRAPPER = /^(?:nowrap|nobr|nobreak|small)$/i;
+
+function removeOutermostTemplates(text, pattern) {
+  let clean = text;
+  const templates = findTemplates(clean);
+  const candidates = templates.filter((template) => pattern.test(template.name));
+  const matches = candidates.filter((template) => !candidates.some((other) => other.start < template.start && other.end >= template.end));
+  for (const template of matches.sort((a, b) => b.start - a.start)) clean = clean.slice(0, template.start) + clean.slice(template.end);
+  return clean;
+}
 
 function cleanGoalText(text) {
   let clean = String(text ?? '')
@@ -172,9 +183,7 @@ function cleanGoalText(text) {
     .replace(/<ref\b[^>]*\/\s*>/gi, '')
     .replace(/<ref\b[^>]*>[\s\S]*?<\/ref\s*>/gi, '')
     .replace(/<sup\b[^>]*>[\s\S]*?<\/sup\s*>/gi, '');
-  const references = findTemplates(clean).filter((template) => /^(?:refn|#tag\s*:\s*ref)$/i.test(template.name));
-  for (const template of references.sort((a, b) => b.start - a.start)) clean = clean.slice(0, template.start) + clean.slice(template.end);
-  return clean;
+  return removeOutermostTemplates(clean, /^(?:refn|efn(?:-[\w-]+)?|notetag|#tag\s*:\s*ref)$/i);
 }
 
 function isMarkerPage(target) {
@@ -212,10 +221,12 @@ function hasExternalOwnGoal(text) {
 }
 
 function outsidePlayerLinks(text) {
-  const ranges = findTemplates(text)
-    .filter((template) => /^(?:goal|pengoal|ogoal|yel|red|sent\s*off|sentoff|subst|substituted|inj)$/i.test(template.name))
-    .map((template) => [template.start, template.end]);
-  return linkParts(text).filter((link) => !ranges.some(([start, end]) => link.start >= start && link.start < end) && !link.nonPlayer);
+  const templates = findTemplates(text);
+  return linkParts(text).filter((link) => {
+    if (link.nonPlayer) return false;
+    const containing = templates.filter((template) => link.start >= template.start && link.start < template.end);
+    return containing.every((template) => NAME_WRAPPER.test(template.name));
+  });
 }
 
 function eventsForSpan(text, multiPlayer = false) {
@@ -235,8 +246,30 @@ function entryPlayer(entryText) {
   const link = links.find((item) => !isNonPlayerLink(item.target));
   if (link) return { target: link.target, display: link.label };
   if (links.length || /\[\[\s*(?:File|Image|Flag):/i.test(entryText)) return null;
+  const text = plainText(entryText)
+    .replace(/(\d{1,3}(?:\+\d{1,2})?\s*[′'])\s*o\.?g\.?(?!\p{L})/giu, '$1')
+    .replace(/\d{1,3}(?:\+\d{1,2})?\s*[′']/g, '').trim();
+  return text ? { target: null, display: text } : null;
+}
+
+// These four wrappers use the v1.1.1 display/event path. Their cleaned text is
+// only evidence that a second plain name exists; it is never published.
+function liveWrapperPlayer(entryText) {
+  const link = extractLinks(entryText).find((item) => !/^(?:File|Image|Flag):/i.test(item.target));
+  if (link) return { target: link.target, display: link.label };
   const text = plainText(entryText).replace(/\d{1,3}(?:\+\d{1,2})?\s*[′']/g, '').trim();
   return text ? { target: null, display: text } : null;
+}
+
+function liveWrapperEvents(entryText) {
+  const templated = goalEventsFromTemplates(entryText);
+  if (templated.length) return templated;
+  if (CARD_ONLY.test(plainText(entryText).trim())) return [];
+  if (/\{\{\s*(?:yel|red|sent\s*off|sentoff|penmiss|inj|subst)/i.test(entryText)) return [];
+  const found = [...entryText.matchAll(/(\d{1,3}(?:\+\d{1,2})?)\s*[′']/g)];
+  const ownGoal = /o\.?g\.?/i.test(entryText);
+  const isPenalty = /\(pen\.?\)/i.test(entryText);
+  return found.map((match) => ({ minute: match[1], isPenalty, ownGoal }));
 }
 
 function outerTemplates(text) {
@@ -245,14 +278,35 @@ function outerTemplates(text) {
 }
 
 function plainPlayerParts(text) {
+  const wrappers = outerTemplates(text).flatMap((template) => {
+    const name = template.name.trim();
+    const markerOnlyWrapper = LIVE_NAME_WRAPPER.test(name);
+    let display = null;
+    if (markerOnlyWrapper) display = template.params['1'];
+    else if (/^(?:sortname|sort name|sortkeyname)$/i.test(name)) display = [template.params['1'], template.params['2']].filter(Boolean).join(' ');
+    else if (/^(?:ill\w*|interlanguage link)$/i.test(name)) display = template.params['1'];
+    else if (/^(?:sort|lang)$/i.test(name)) display = template.params['2'];
+    if (!display || extractLinks(template.raw).length) return [];
+    display = plainText(display).trim();
+    if (markerOnlyWrapper) {
+      const withoutMarkers = display.replace(/\d{1,3}(?:\+\d{1,2})?\s*[′']/g, '')
+        .replace(/\(\s*(?:p|pen\.?|penalty|o\.?g\.?|og|own\s*goal)\s*\)/giu, '')
+        .replace(/(?<![\p{L}.-])(?:pen\.?|penalty|o\.?g\.?|og|own\s*goal)(?![\p{L}-])/giu, '')
+        .replace(/^[\s,;:()\[\]–—−-]+|[\s,;:()\[\]–—−-]+$/g, '').trim();
+      if (!/\p{L}/u.test(withoutMarkers)) return [];
+    }
+    return /\p{L}/u.test(display)
+      ? [{ start: template.start, end: template.end, target: null, display, liveNameWrapper: markerOnlyWrapper }]
+      : [];
+  });
   const ranges = [
     ...outerTemplates(text).map(({ start, end }) => [start, end]),
     ...linkParts(text).map(({ start, end }) => [start, end]),
     ...[...text.matchAll(/\d{1,3}(?:\+\d{1,2})?\s*[′']/g)].map((match) => [match.index, match.index + match[0].length]),
-    ...[...text.matchAll(/\(\s*(?:p|pen\.?|o\.?g\.?|own\s*goal)\s*\)/gi)].map((match) => [match.index, match.index + match[0].length]),
+    ...[...text.matchAll(/\(\s*(?:p|pen\.?|o\.?g\.?|own\s*goal)\s*\)|(?<![\p{L}.])o\.?g\.?(?!\p{L})/giu)].map((match) => [match.index, match.index + match[0].length]),
     ...[...text.matchAll(/<\s*br\s*\/?\s*>|\bbr\s*>/gi)].map((match) => [match.index, match.index + match[0].length]),
     ...[...text.matchAll(/<\/?[a-z][^>]*>/gi)].map((match) => [match.index, match.index + match[0].length]),
-    ...[...text.matchAll(/&[a-z]+;|\bpen\.?\b/gi)].map((match) => [match.index, match.index + match[0].length]),
+    ...[...text.matchAll(/&(?:[a-z]+|#\d+|#x[\da-f]+);|\bpen\.?\b/gi)].map((match) => [match.index, match.index + match[0].length]),
   ].sort((a, b) => a[0] - b[0]);
   const parts = [];
   let cursor = 0;
@@ -269,7 +323,7 @@ function plainPlayerParts(text) {
     const display = raw.replace(/^[\s,;:()\[\]–—−-]+|[\s,;:()\[\]–—−-]+$/g, '').trim();
     if (/\p{L}/u.test(display)) parts.push({ start: cursor, end: text.length, target: null, display });
   }
-  return parts;
+  return [...parts, ...wrappers].sort((a, b) => a.start - b.start);
 }
 
 function goalPositions(text) {
@@ -281,7 +335,7 @@ function goalPositions(text) {
 }
 
 function markerPositions(text) {
-  const positions = [...text.matchAll(/\(\s*(?:pen\.?|o\.?g\.?|own\s*goal)\s*\)/gi)].map((match) => match.index);
+  const positions = [...text.matchAll(/\(\s*(?:pen\.?|o\.?g\.?|own\s*goal)\s*\)|(?<![\p{L}.])o\.?g\.?(?!\p{L})/giu)].map((match) => match.index);
   for (const link of linkParts(text)) if (link.marker) positions.push(link.start);
   return positions.sort((a, b) => a - b);
 }
@@ -299,6 +353,13 @@ function validPlayerSpan(span, hasNext) {
   }
   const lastHard = separators.filter((separator) => separator.hard).at(-1);
   if (hasNext && lastHard && goals.some((goal) => goal >= lastHard.end)) return false;
+  if (hasNext) {
+    const goalTemplates = outerTemplates(span).filter((template) => /^(?:goal|pengoal|ogoal)$/i.test(template.name));
+    const lastGoal = goalTemplates.at(-1);
+    const preceding = lastGoal && separators.filter((separator) => separator.end <= lastGoal.start).at(-1);
+    const following = lastGoal && separators.find((separator) => separator.start >= lastGoal.end);
+    if (preceding && !following && !span.slice(lastGoal.end).trim()) return false;
+  }
   return true;
 }
 
@@ -309,7 +370,11 @@ function validPlayerSpan(span, hasNext) {
  * templates ({{yel}}, {{sent off}}, {{sentoff}}) never produce events.
  */
 export function parseGoalSide(rawValue) {
-  const value = cleanGoalText(rawValue);
+  const cleaned = cleanGoalText(rawValue);
+  const links = linkParts(cleaned);
+  const value = cleaned.replace(/&(?:[a-z]+|#\d+|#x[\da-f]+);/gi, (entity, offset) => (
+    links.some((link) => offset >= link.start && offset < link.end) ? entity : ' '
+  ));
   const lines = value.split('\n').map((line) => line.trim()).filter(Boolean);
   const bulletLines = lines.filter((line) => line.startsWith('*'));
   const entries = [];
@@ -329,6 +394,7 @@ export function parseGoalSide(rawValue) {
     const linkedPlayers = outsidePlayerLinks(entry);
     const linkedTargets = new Set(linkedPlayers.map((link) => link.target));
     const plainPlayers = plainPlayerParts(entry);
+    const hasLiveNameWrapper = outerTemplates(entry).some((template) => LIVE_NAME_WRAPPER.test(template.name));
     const legacyMalformedLink = /^\s*\[\[(?:(?!\]\])[\s\S])*\[\[/.test(entry);
     if (legacyMalformedLink) {
       const events = eventsForSpan(entry);
@@ -337,6 +403,15 @@ export function parseGoalSide(rawValue) {
       else for (const event of events) scorers.push({ ...event, player: player?.target ?? null, display: player?.display ?? null });
       continue;
     }
+    if (linkedPlayers.length === 1) {
+      const goals = goalPositions(entry);
+      if (goals.length >= 2 && goals.some((position) => position < linkedPlayers[0].start)
+        && goals.some((position) => position > linkedPlayers[0].start)) {
+        scorers.push({ unattributed: true }); continue;
+      }
+    }
+    if (linkedPlayers.length && plainPlayers.length) { scorers.push({ unattributed: true }); continue; }
+    if (!linkedPlayers.length && plainPlayers.length >= 2) { scorers.push({ unattributed: true }); continue; }
     if (linkedTargets.size <= 1) {
       const playersByPosition = [...linkedPlayers, ...plainPlayers].sort((a, b) => a.start - b.start);
       const plainWithGoal = plainPlayers.some((plain) => {
@@ -344,8 +419,14 @@ export function parseGoalSide(rawValue) {
         return goalPositions(entry.slice(plain.end, playersByPosition[index + 1]?.start ?? entry.length)).length > 0;
       });
       if ((linkedPlayers.length === 0 && plainPlayers.length <= 1) || !plainWithGoal) {
-        const events = eventsForSpan(entry);
-        const player = entryPlayer(entry);
+        const events = hasLiveNameWrapper ? liveWrapperEvents(entry) : eventsForSpan(entry);
+        const wrappedPlayer = plainPlayers.find((plain) => outerTemplates(entry)
+          .some((template) => NAME_WRAPPER.test(template.name) && !LIVE_NAME_WRAPPER.test(template.name)
+            && template.start === plain.start && template.end === plain.end));
+        const fallbackPlain = plainPlayers[0]?.liveNameWrapper ? null : plainPlayers[0];
+        const player = hasLiveNameWrapper
+          ? liveWrapperPlayer(entry)
+          : linkedPlayers[0] ?? wrappedPlayer ?? (linkParts(entry).length ? fallbackPlain : null) ?? entryPlayer(entry);
         if (!events) scorers.push({ unattributed: true });
         else for (const event of events) scorers.push({ ...event, player: player?.target ?? null, display: player?.display ?? null });
         continue;

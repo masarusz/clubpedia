@@ -164,16 +164,46 @@ export function register(test, equal, deepEqual) {
   test('refresh guard rule 8 parses real bounds lines, wrappers, dashes, and multiple ranges', () => {
     deepEqual(parseSeasonBounds(' | dates              = 15 August 1992 – 11 May 1993'), { start: '1992-08-15', end: '1993-05-11' });
     deepEqual(parseSeasonBounds('| dates              = 2 August 1997 –<br />9 May 1998'), { start: '1997-08-02', end: '1998-05-09' });
-    deepEqual(parseSeasonBounds('|dates                      = {{nowrap|16 August 2019 – 27 June 2020}}'), { start: '2019-08-16', end: '2020-06-27' });
-    deepEqual(parseSeasonBounds('| dates = {{nowrap|13 \nAugust 2021 – 22 May 2022}}\n| competition = Premier League'), { start: '2021-08-13', end: '2022-05-22' });
+    equal(parseSeasonBounds('|dates                      = {{nowrap|16 August 2019 – 27 June 2020}}'), null);
+    equal(parseSeasonBounds('| dates = {{nowrap|13 \nAugust 2021 – 22 May 2022}}\n| competition = Premier League'), null);
     deepEqual(parseSeasonBounds('| dates = <ref>x</ref> 1 August 2020 &ndash; 2 May 2021; 15 July 2020−10 June 2021'), { start: '2020-07-15', end: '2021-06-10' });
     equal(parseSeasonBounds('| dates = 2 August – 9 May 1998'), null);
+    deepEqual(parseSeasonBounds('{{Infobox football league season\n|dates = {{nowrap|16 August 2019 – 27 June 2020}}\n}}\nProse 1 July 1999 – 30 June 2000.'), { start: '2019-08-16', end: '2020-06-27' });
+    deepEqual(parseSeasonBounds('{{Infobox football league season\n| dates = {{nowrap|13 \nAugust 2021 – 22 May 2022}}\n| competition = Premier League\n}}\nProse 1 July 1999 – 30 June 2000.'), { start: '2021-08-13', end: '2022-05-22' });
+    deepEqual(parseSeasonBounds('{{Infobox football league season\n| name = Fixture\n| dates = 15 August 2025 – 24 May 2026\n}}\nProse 1 July 1999 – 30 June 2000.'), { start: '2025-08-15', end: '2026-05-24' });
+  });
+
+  test('parseSeasonBounds handles entity and template dashes and rejects partial date ranges', () => {
+    for (const dash of ['&nbsp;– ', '&#160;– ', ' {{snd}} ', ' {{spnd}} ', ' {{ndash}} ']) {
+      const article = `{{Infobox football league season\n| dates = 15 August 2025${dash}24 May 2026\n}}`;
+      deepEqual(parseSeasonBounds(article), { start: '2025-08-15', end: '2026-05-24' }, dash);
+    }
+    equal(parseSeasonBounds('{{Infobox football league season\n| dates = 16 August 2019 – 13 March 2020<br />17 June – 26 July 2020\n}}'), null);
+    equal(parseSeasonBounds('{{Infobox football league season\n| dates = 16 August 2019 – 13 March 2020; 17 June 2020\n}}'), null);
   });
 
   test('parseSeasonBounds reads only the infobox dates field and cleans refs safely', () => {
     const article = `{{Infobox football league season\n| name = Fixture\n| dates = 15 August 2020<ref name="x" /> – 23 May 2021<ref>source</ref>\n| champions = Club\n}}\nThe prose mentions 1 July 1999 – 30 June 2000.`;
     deepEqual(parseSeasonBounds(article), { start: '2020-08-15', end: '2021-05-23' });
     equal(parseSeasonBounds('{{Infobox football league season\n| name = Fixture\n}}\nPlayed 1 July 1999 – 30 June 2000.'), null);
-    deepEqual(parseSeasonBounds('| dates = 1 August 2020 – 2 May 2021\n}}\nProse 1 July 1999 – 30 June 2000'), { start: '2020-08-01', end: '2021-05-02' });
+    equal(parseSeasonBounds('| dates = 1 August 2020 – 2 May 2021\n}}\nProse 1 July 1999 – 30 June 2000'), null);
+    deepEqual(parseSeasonBounds('{{Infobox football league season\n| dates = 15 August 2025 – 24 May 2026\n}}\n{{Infobox football tournament season\n| dates = 1 June 2026 – 30 June 2026\n}}'), { start: '2025-08-15', end: '2026-05-24' });
+    equal(parseSeasonBounds('{{Infobox football league season\n| name = Fixture\n}}\n{{Infobox football tournament season\n| dates = 1 June 2026 – 30 June 2026\n}}'), null);
+  });
+
+  test('parseSeasonBounds checks untouched leftover text without changing regex indexes', () => {
+    deepEqual(parseSeasonBounds('{{Infobox football league season\n| dates = 15 August 2025 – 24 May 2026 (1st division)\n}}'), { start: '2025-08-15', end: '2026-05-24' });
+    equal(parseSeasonBounds('{{Infobox football league season\n| dates = 16 August 2019 – 13 March 2020<br />June 17 – July 26, 2020\n}}'), null);
+    equal(parseSeasonBounds('{{Infobox football league season\n| dates = 16 August 2019 – 13 March 2020<br />2020-06-17 – 2020-07-26\n}}'), null);
+  });
+
+  test('parseSeasonBounds removes only outer footnotes and rejects article-like fallback text', () => {
+    const article = `{{Infobox football league season\n| dates = 12 September 2020 – 23 May 2021{{efn|Originally scheduled for 8 August 2020 – 16 May 2021{{refn|nested}}}}\n}}`;
+    deepEqual(parseSeasonBounds(article), { start: '2020-09-12', end: '2021-05-23' });
+    const tagged = `{{Infobox football league season\n| dates = 12 September 2020 – 23 May 2021{{#tag:ref|Originally 8 August 2020 – 16 May 2021{{efn|nested}}}}\n}}`;
+    deepEqual(parseSeasonBounds(tagged), { start: '2020-09-12', end: '2021-05-23' });
+    equal(parseSeasonBounds('==Season==\n12 September 2020 – 23 May 2021'), null);
+    equal(parseSeasonBounds('{{note|x}}\n12 September 2020 – 23 May 2021'), null);
+    deepEqual(parseSeasonBounds('| dates = 12 September 2020 – 23 May 2021'), { start: '2020-09-12', end: '2021-05-23' });
   });
 }

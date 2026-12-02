@@ -172,13 +172,11 @@ export function register(test, equal, deepEqual) {
     equal(total, 1700);
     equal(missing, 0);
 
-    let currentTotal = 0; let currentMissing = 0;
+    let currentMissing = 0;
     for (const summary of inProgressSeasons) {
       const season = JSON.parse(await readFile(join(DATA, 's', `${summary.id}.json`), 'utf8'));
-      currentTotal += season.topScorers.length;
       currentMissing += season.topScorers.filter((entry) => entry.club == null).length;
     }
-    equal(currentTotal, 65, 'pinned in-progress top-scorer entries');
     equal(currentMissing, 0, 'in-progress top-scorer clubs');
   });
   test('home index stays below 40 KB and history is split by league', async () => {

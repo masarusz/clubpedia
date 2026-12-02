@@ -11,6 +11,7 @@ import { register as lazykidTests } from './lazykid.test.mjs';
 import { register as guardTests } from './guard.test.mjs';
 import { register as phase2eTests } from './phase2e.test.mjs';
 import { register as fixTests } from './fixes.test.mjs';
+import { register as topScorerTests } from './top-scorer-checks.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 // A failed preflight aborts the suite before any assertion can inspect stale
@@ -31,6 +32,7 @@ fetchTests(test, equal, deepEqual);
 dataTests(test, equal, deepEqual);
 phase2eTests(test, equal, deepEqual);
 fixTests(test, equal, deepEqual);
+topScorerTests(test, equal, deepEqual);
 uiTests(test, equal, deepEqual);
 serveTests(test, equal, deepEqual);
 lazykidTests(test, equal);
