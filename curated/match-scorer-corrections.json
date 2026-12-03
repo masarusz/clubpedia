@@ -1,0 +1,77 @@
+[
+  {
+    "season": "de-1997",
+    "match": "de-1997-Q105844-Q15789",
+    "scorers": {
+      "home": [
+        { "display": "Maas", "minute": "2", "player": "Q329635" },
+        { "display": "Sternkopf", "minute": "40", "player": "Q877106" },
+        { "display": "Stratos", "minute": "74", "player": null },
+        { "display": "Kuffour", "minute": "82", "player": "Q951342", "ownGoal": true }
+      ],
+      "away": [
+        { "display": "Tarnat", "minute": "27", "player": "Q142283" },
+        { "display": "Babbel", "minute": "34", "player": "Q61225" },
+        { "display": "Nerlinger", "minute": "34", "player": "Q650214" },
+        { "display": "Matthäus", "minute": "89", "player": "Q36386" }
+      ]
+    },
+    "sourceScorers": {
+      "home": [
+        { "display": "Maas", "minute": "2", "player": "Q329635" },
+        { "display": "Sternkopf", "minute": "40", "player": "Q877106" },
+        { "display": "Scholl", "minute": "74", "player": "Q154156", "ownGoal": true },
+        { "display": "Kuffour", "minute": "82", "player": "Q951342", "ownGoal": true }
+      ],
+      "away": [
+        { "display": "Tarnat", "minute": "27", "player": "Q142283" },
+        { "display": "Babbel", "minute": "34", "player": "Q61225" },
+        { "display": "Nerlinger", "minute": "34", "player": "Q650214" },
+        { "display": "Matthäus", "minute": "89", "player": "Q36386" }
+      ]
+    },
+    "source": "RSSSF Bundesliga 1997-98 (Stratos 74, Kuffour 82 o) and StatMuse match report (Stratos 74, Kuffour own goal 82)",
+    "reviewedBy": "owner decision 2026-12-03"
+  },
+  {
+    "season": "de-2008",
+    "match": "de-2008-Q4512-Q104770",
+    "scorers": {
+      "home": [{ "display": "Hilbert", "minute": "69", "player": "Q60191" }],
+      "away": [
+        { "display": "Milivoje Novaković", "minute": "3", "player": "Q213085" },
+        { "display": "Milivoje Novaković", "minute": "61", "player": "Q213085" },
+        { "display": "Petit", "minute": "90+4", "player": "Q294881" }
+      ]
+    },
+    "sourceScorers": {
+      "home": [{ "display": "Hilbert", "minute": "69", "player": "Q60191" }],
+      "away": [
+        { "display": "Milivoje Novaković", "minute": "3", "player": "Q213085" },
+        { "display": "Milivoje Novaković", "minute": "61", "player": "Q213085" },
+        { "display": "Petit", "minute": "90", "player": "Q294881" }
+      ]
+    },
+    "source": "ESPN match report gameId 252684 (Petit 90+4)",
+    "reviewedBy": "owner decision 2026-12-03"
+  },
+  {
+    "season": "es-1997",
+    "match": "es-1997-Q8835-Q8749",
+    "scorers": {
+      "home": [
+        { "display": "Ezquerro", "minute": "20", "player": "Q311972" },
+        { "display": "Mena", "minute": "44", "player": "Q4887316", "penalty": true },
+        { "display": "Amato", "minute": "75", "player": "Q3289181" },
+        { "display": "Stanković", "minute": "85", "player": "Q2719608" }
+      ],
+      "away": [
+        { "display": "Eggen", "minute": "53", "player": "Q369069" },
+        { "display": "Sánchez", "minute": "56", "player": "Q2447155" }
+      ]
+    },
+    "sourceScorers": null,
+    "source": "BDFutbol match page id 21094 (Eggen 53, Juan Sanchez 56)",
+    "reviewedBy": "owner decision 2026-12-03"
+  }
+]

@@ -1,1 +1,1430 @@
-[]
+[
+  {
+    "season": "de-1997",
+    "kind": "match-scorers",
+    "match": "de-1997-Q102720-Q15789",
+    "from": {
+      "away": [
+        {
+          "display": "Preetz",
+          "minute": "84",
+          "player": "Q644091"
+        }
+      ],
+      "home": [
+        {
+          "display": "Preetz",
+          "minute": "18",
+          "player": "Q644091"
+        },
+        {
+          "display": "Čović",
+          "minute": "70",
+          "player": "Q571639"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Preetz",
+          "minute": "84",
+          "ownGoal": true,
+          "player": "Q644091"
+        }
+      ],
+      "home": [
+        {
+          "display": "Preetz",
+          "minute": "18",
+          "player": "Q644091"
+        },
+        {
+          "display": "Čović",
+          "minute": "70",
+          "player": "Q571639"
+        }
+      ]
+    },
+    "reason": "#1 Fix: own-goal marker outside the template. RSSSF (opened) 'Preetz 84 o'.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "de-1997",
+    "kind": "match-scorers",
+    "match": "de-1997-Q15789-Q4512",
+    "from": {
+      "away": [
+        {
+          "display": "Tarnat",
+          "minute": "15",
+          "player": "Q142283"
+        },
+        {
+          "display": "Berthold",
+          "minute": "62",
+          "player": "Q57433"
+        },
+        {
+          "display": "Akpoborie",
+          "minute": "68",
+          "player": "Q713661"
+        }
+      ],
+      "home": [
+        {
+          "display": "Jancker",
+          "minute": "13",
+          "player": "Q170150"
+        },
+        {
+          "display": "Hamann",
+          "minute": "60",
+          "player": "Q155903"
+        },
+        {
+          "display": "Kuffour",
+          "minute": "84",
+          "player": "Q951342"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Tarnat",
+          "minute": "15",
+          "ownGoal": true,
+          "player": "Q142283"
+        },
+        {
+          "display": "Berthold",
+          "minute": "62",
+          "player": "Q57433"
+        },
+        {
+          "display": "Akpoborie",
+          "minute": "68",
+          "player": "Q713661"
+        }
+      ],
+      "home": [
+        {
+          "display": "Jancker",
+          "minute": "13",
+          "player": "Q170150"
+        },
+        {
+          "display": "Hamann",
+          "minute": "60",
+          "player": "Q155903"
+        },
+        {
+          "display": "Kuffour",
+          "minute": "84",
+          "player": "Q951342"
+        }
+      ]
+    },
+    "reason": "#3 Fix: own-goal marker. RSSSF (opened) 'Tarnat 15 o'.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "de-1997",
+    "kind": "match-scorers",
+    "match": "de-1997-Q8466-Q15789",
+    "from": {
+      "away": [],
+      "home": [
+        {
+          "display": "Hamann",
+          "minute": "44",
+          "player": "Q155903"
+        },
+        {
+          "display": "Hristov",
+          "minute": "85",
+          "player": "Q819582"
+        }
+      ]
+    },
+    "to": null,
+    "reason": "#4 Live is wrong (Hamann shown as a normal scorer). RSSSF (opened) 'Hamann 44 o, Hristov 85'. The two Wikipedia club pages disagree, so the new version shows no list. Accept to remove the wrong goal; better: add a sourced scorer correction.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "de-1998",
+    "kind": "match-scorers",
+    "match": "de-1998-Q32494-Q131603",
+    "from": {
+      "away": [
+        {
+          "display": "Markus Schroth",
+          "minute": "45",
+          "player": "Q879747"
+        },
+        {
+          "display": "Harald Cerny",
+          "minute": "49",
+          "player": "Q698901"
+        }
+      ],
+      "home": [
+        {
+          "display": "Sven Kmetsch",
+          "minute": "74",
+          "player": "Q464102"
+        },
+        {
+          "display": "Marco Kurz",
+          "minute": "90",
+          "player": "Q65976"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Markus Schroth",
+          "minute": "45",
+          "player": "Q879747"
+        },
+        {
+          "display": "Harald Cerny",
+          "minute": "49",
+          "player": "Q698901"
+        }
+      ],
+      "home": [
+        {
+          "display": "Sven Kmetsch",
+          "minute": "74",
+          "player": "Q464102"
+        },
+        {
+          "display": "Marco Kurz",
+          "minute": "90",
+          "ownGoal": true,
+          "player": "Q65976"
+        }
+      ]
+    },
+    "reason": "#5 Fix: own-goal marker. RSSSF (opened) 'Kurz 89 o' (we have 90').",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "de-1999",
+    "kind": "match-scorers",
+    "match": "de-1999-Q154293-Q38245",
+    "from": {
+      "away": [
+        {
+          "display": "Sobotzik",
+          "minute": "19",
+          "player": "Q546988"
+        },
+        {
+          "display": "Sobotzik",
+          "minute": "27",
+          "player": "Q546988"
+        },
+        {
+          "display": "Schur",
+          "minute": "89",
+          "player": "Q1750753"
+        }
+      ],
+      "home": [
+        {
+          "display": "Emmerling",
+          "minute": "45",
+          "player": "Q1240796"
+        },
+        {
+          "display": "Emmerling",
+          "minute": "90",
+          "player": "Q1240796"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Sobotzik",
+          "minute": "19",
+          "player": "Q546988"
+        },
+        {
+          "display": "Sobotzik",
+          "minute": "27",
+          "player": "Q546988"
+        },
+        {
+          "display": "Gebhardt",
+          "minute": "89",
+          "player": "Q1893742"
+        }
+      ],
+      "home": [
+        {
+          "display": "Reiss",
+          "minute": "45",
+          "player": "Q1383459"
+        },
+        {
+          "display": "Reiss",
+          "minute": "90",
+          "player": "Q1383459"
+        }
+      ]
+    },
+    "reason": "#6 Fix: attribution. Eintracht archive (opened): Reiss 45, 90; Gebhardt 89; Emmerling and Schur sent off.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "de-2003",
+    "kind": "match-scorers",
+    "match": "de-2003-Q104761-Q38245",
+    "from": {
+      "away": [
+        {
+          "display": "Hertzsch",
+          "minute": "21",
+          "player": "Q462258"
+        },
+        {
+          "display": "Hertzsch",
+          "minute": "77",
+          "player": "Q462258"
+        }
+      ],
+      "home": [
+        {
+          "display": "Neuville",
+          "minute": "61",
+          "player": "Q152972"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Hertzsch",
+          "minute": "21",
+          "player": "Q462258"
+        },
+        {
+          "display": "Amanatidis",
+          "minute": "77",
+          "player": "Q318563"
+        }
+      ],
+      "home": [
+        {
+          "display": "Neuville",
+          "minute": "61",
+          "player": "Q152972"
+        }
+      ]
+    },
+    "reason": "#7 Fix: attribution. Eintracht archive (opened): Hertzsch 21 (text says it went in off Juan), Neuville 61, Amanatidis 77.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "de-2004",
+    "kind": "match-scorers",
+    "match": "de-2004-Q104761-Q106394",
+    "from": {
+      "away": [
+        {
+          "display": "Soumaila Coulibaly",
+          "minute": "29",
+          "player": null
+        }
+      ],
+      "home": [
+        {
+          "display": "Paul Freier",
+          "minute": "49",
+          "player": null
+        },
+        {
+          "display": "Jacek Krzynowek Andriy Voronin",
+          "minute": "53",
+          "player": null
+        },
+        {
+          "display": "Paul Freier",
+          "minute": "88",
+          "player": null
+        },
+        {
+          "display": "Jacek Krzynowek Andriy Voronin",
+          "minute": "90",
+          "player": null
+        }
+      ]
+    },
+    "to": null,
+    "reason": "#8 Live shows an impossible joint name. StatMuse (opened): Coulibaly 29, Freier 48, 88, Krzynowek 53, Voronin 89. The new version shows no list. Accept to remove the joint name; better: add a sourced scorer correction.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "de-2008",
+    "kind": "match-scorers",
+    "match": "de-2008-Q101859-Q104770",
+    "from": {
+      "away": [
+        {
+          "display": "Novaković",
+          "minute": "19",
+          "player": "Q213085"
+        }
+      ],
+      "home": [
+        {
+          "display": "Gentner",
+          "minute": "48",
+          "player": "Q61230"
+        },
+        {
+          "display": "Misimović",
+          "minute": "78",
+          "player": "Q158243"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Milivoje Novaković",
+          "minute": "20",
+          "player": "Q213085"
+        }
+      ],
+      "home": [
+        {
+          "display": "Gentner",
+          "minute": "48",
+          "player": "Q61230"
+        },
+        {
+          "display": "Misimović",
+          "minute": "78",
+          "player": "Q158243"
+        }
+      ]
+    },
+    "reason": "#9 Source change 19' to 20' (Köln page is new). ESPN (opened) 20'. The Wolfsburg Wikipedia page still says 19'.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "de-2008",
+    "kind": "match-scorers",
+    "match": "de-2008-Q104761-Q22707",
+    "from": {
+      "away": [
+        {
+          "display": "Ibišević",
+          "minute": "20",
+          "player": "Q155604"
+        },
+        {
+          "display": "Salihović",
+          "minute": "58",
+          "penalty": true,
+          "player": "Q361199"
+        }
+      ],
+      "home": [
+        {
+          "display": "Haggui",
+          "minute": "8",
+          "player": "Q362296"
+        },
+        {
+          "display": "Haggui",
+          "minute": "16",
+          "player": "Q362296"
+        },
+        {
+          "display": "Haggui",
+          "minute": "36",
+          "player": "Q362296"
+        },
+        {
+          "display": "Haggui",
+          "minute": "83",
+          "player": "Q362296"
+        },
+        {
+          "display": "Haggui",
+          "minute": "87",
+          "player": "Q362296"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Ibišević",
+          "minute": "20",
+          "player": "Q155604"
+        },
+        {
+          "display": "Salihović",
+          "minute": "58",
+          "penalty": true,
+          "player": "Q361199"
+        }
+      ],
+      "home": [
+        {
+          "display": "Haggui",
+          "minute": "8",
+          "player": "Q362296"
+        },
+        {
+          "display": "Friedrich",
+          "minute": "16",
+          "player": "Q110523"
+        },
+        {
+          "display": "Kießling",
+          "minute": "36",
+          "player": "Q106387"
+        },
+        {
+          "display": "Barnetta",
+          "minute": "83",
+          "player": "Q207949"
+        },
+        {
+          "display": "Kießling",
+          "minute": "87",
+          "player": "Q106387"
+        }
+      ]
+    },
+    "reason": "#10 Fix: attribution. Sporting Life (opened): same scorers; Friedrich 17' (we have 16').",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "de-2011",
+    "kind": "match-scorers",
+    "match": "de-2011-Q4512-Q51974",
+    "from": {
+      "away": [
+        {
+          "display": "Bruma",
+          "minute": "51",
+          "player": "Q195682"
+        },
+        {
+          "display": "Bruma",
+          "minute": "67",
+          "player": "Q195682"
+        }
+      ],
+      "home": [
+        {
+          "display": "Harnik",
+          "minute": "18",
+          "player": "Q60360"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Bruma",
+          "minute": "51",
+          "player": "Q195682"
+        },
+        {
+          "display": "Tesche",
+          "minute": "67",
+          "player": "Q495292"
+        }
+      ],
+      "home": [
+        {
+          "display": "Harnik",
+          "minute": "18",
+          "player": "Q60360"
+        }
+      ]
+    },
+    "reason": "#12 Fix: attribution. OpenLigaDB cache (match 14066): Bruma 51, Tesche 67.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "en-1992",
+    "kind": "match-scorers",
+    "match": "en-1992-Q19601-Q1130849",
+    "from": {
+      "away": [
+        {
+          "display": "Burrows",
+          "minute": "30",
+          "player": "Q542287"
+        },
+        {
+          "display": "Burrows",
+          "minute": "59",
+          "player": "Q542287"
+        }
+      ],
+      "home": [
+        {
+          "display": "Beckford",
+          "minute": "20",
+          "player": "Q5224782"
+        },
+        {
+          "display": "Olney",
+          "minute": "35",
+          "player": "Q5982517"
+        },
+        {
+          "display": "Olney",
+          "minute": "36",
+          "player": "Q5982517"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Rush",
+          "minute": "30",
+          "player": "Q219354"
+        },
+        {
+          "display": "Rush",
+          "minute": "59",
+          "player": "Q219354"
+        }
+      ],
+      "home": [
+        {
+          "display": "Beckford",
+          "minute": "20",
+          "player": "Q5224782"
+        },
+        {
+          "display": "Olney",
+          "minute": "35",
+          "player": "Q5982517"
+        },
+        {
+          "display": "Olney",
+          "minute": "36",
+          "player": "Q5982517"
+        }
+      ]
+    },
+    "reason": "#13 Fix: attribution. StatMuse (opened): Rush 30, 59.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "en-1997",
+    "kind": "match-scorers",
+    "match": "en-1997-Q18711-Q18747",
+    "from": {
+      "away": [],
+      "home": [
+        {
+          "display": "Joachim",
+          "minute": "76",
+          "player": "Q6307291"
+        },
+        {
+          "display": "Joachim",
+          "minute": "82",
+          "player": "Q6307291"
+        }
+      ]
+    },
+    "to": {
+      "away": [],
+      "home": [
+        {
+          "display": "Joachim",
+          "minute": "76",
+          "player": "Q6307291"
+        },
+        {
+          "display": "Milošević",
+          "minute": "82",
+          "player": "Q240456"
+        }
+      ]
+    },
+    "reason": "#14 Fix: attribution. AVDB (opened): shot went in off Joachim about 77' (no explicit credit), Milosevic about 83'; we have 76' and 82'.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "en-1997",
+    "kind": "match-scorers",
+    "match": "en-1997-Q18711-Q19580",
+    "from": {
+      "away": [],
+      "home": [
+        {
+          "display": "Collymore",
+          "minute": "21",
+          "player": "Q444975"
+        },
+        {
+          "display": "Collymore",
+          "minute": "71",
+          "player": "Q444975"
+        },
+        {
+          "display": "Collymore",
+          "minute": "85",
+          "player": "Q444975"
+        }
+      ]
+    },
+    "to": {
+      "away": [],
+      "home": [
+        {
+          "display": "Collymore",
+          "minute": "21",
+          "player": "Q444975"
+        },
+        {
+          "display": "Hendrie",
+          "minute": "71",
+          "player": "Q952994"
+        },
+        {
+          "display": "Joachim",
+          "minute": "85",
+          "player": "Q6307291"
+        }
+      ]
+    },
+    "reason": "#15 Fix: attribution. AVDB (opened) names Collymore 21', Hendrie and Joachim (minutes not given).",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "en-1997",
+    "kind": "match-scorers",
+    "match": "en-1997-Q19442-Q18711",
+    "from": {
+      "away": [
+        {
+          "display": "Ehiogu",
+          "minute": "25",
+          "ownGoal": true,
+          "player": "Q1341518"
+        },
+        {
+          "display": "Ehiogu",
+          "minute": "50",
+          "ownGoal": true,
+          "player": "Q1341518"
+        },
+        {
+          "display": "Ehiogu",
+          "minute": "72",
+          "ownGoal": true,
+          "player": "Q1341518"
+        }
+      ],
+      "home": []
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Ehiogu",
+          "minute": "25",
+          "player": "Q1341518"
+        },
+        {
+          "display": "Draper",
+          "minute": "50",
+          "player": "Q3307261"
+        },
+        {
+          "display": "Taylor",
+          "minute": "72",
+          "player": "Q1438500"
+        }
+      ],
+      "home": []
+    },
+    "reason": "#16 Fix: attribution, and 'og' inside Ehiogu. AVDB (opened): Ehiogu, Draper, Taylor; no own goals mentioned.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "en-2002",
+    "kind": "match-scorers",
+    "match": "en-2002-Q18711-Q19451",
+    "from": {
+      "away": [],
+      "home": [
+        {
+          "display": "Dublin",
+          "minute": "8",
+          "player": "Q531093"
+        },
+        {
+          "display": "Dublin",
+          "minute": "80",
+          "player": "Q531093"
+        }
+      ]
+    },
+    "to": {
+      "away": [],
+      "home": [
+        {
+          "display": "Dublin",
+          "minute": "8",
+          "player": "Q531093"
+        },
+        {
+          "display": "Vassell",
+          "minute": "80",
+          "player": "Q314865"
+        }
+      ]
+    },
+    "reason": "#17 Fix: attribution. WIKIPEDIA ONLY: no other source with the scorers was found. The same Wikipedia line names Dublin 8 and Vassell 80; live misreads it.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "en-2002",
+    "kind": "match-scorers",
+    "match": "en-2002-Q18711-Q19462",
+    "from": {
+      "away": [],
+      "home": [
+        {
+          "display": "de la Cruz",
+          "minute": "70",
+          "player": "Q353013"
+        },
+        {
+          "display": "de la Cruz",
+          "minute": "83",
+          "player": "Q353013"
+        }
+      ]
+    },
+    "to": {
+      "away": [],
+      "home": [
+        {
+          "display": "de la Cruz",
+          "minute": "70",
+          "player": "Q353013"
+        },
+        {
+          "display": "S Moore",
+          "minute": "83",
+          "player": "Q3972260"
+        }
+      ]
+    },
+    "reason": "#18 Fix: attribution. AVDB (opened): de la Cruz 70, Moore 83.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "en-2003",
+    "kind": "match-scorers",
+    "match": "en-2003-Q19481-Q18711",
+    "from": {
+      "away": [
+        {
+          "display": "Vassell",
+          "minute": "50",
+          "player": "Q314865"
+        },
+        {
+          "display": "Vassell",
+          "minute": "57",
+          "player": "Q314865"
+        },
+        {
+          "display": "Vassell",
+          "minute": "60",
+          "player": "Q314865"
+        },
+        {
+          "display": "Vassell",
+          "minute": "64",
+          "player": "Q314865"
+        },
+        {
+          "display": "Vassell",
+          "minute": "68",
+          "player": "Q314865"
+        }
+      ],
+      "home": []
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Vassell",
+          "minute": "50",
+          "player": "Q314865"
+        },
+        {
+          "display": "Crouch",
+          "minute": "57",
+          "player": "Q180939"
+        },
+        {
+          "display": "Vassell",
+          "minute": "60",
+          "player": "Q314865"
+        },
+        {
+          "display": "Dublin",
+          "minute": "64",
+          "player": "Q531093"
+        },
+        {
+          "display": "Crouch",
+          "minute": "68",
+          "player": "Q180939"
+        }
+      ],
+      "home": []
+    },
+    "reason": "#19 Fix: attribution. ESPN (opened): all five scorers and times match.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "en-2003",
+    "kind": "match-scorers",
+    "match": "en-2003-Q19500-Q18711",
+    "from": {
+      "away": [
+        {
+          "display": "Hitzlsperger",
+          "minute": "7",
+          "player": "Q57152"
+        },
+        {
+          "display": "Hitzlsperger",
+          "minute": "18",
+          "player": "Q57152"
+        },
+        {
+          "display": "Hitzlsperger",
+          "minute": "24",
+          "player": "Q57152"
+        },
+        {
+          "display": "Hitzlsperger",
+          "minute": "59",
+          "player": "Q57152"
+        }
+      ],
+      "home": []
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Hitzlsperger",
+          "minute": "7",
+          "player": "Q57152"
+        },
+        {
+          "display": "Mellberg",
+          "minute": "18",
+          "player": "Q192491"
+        },
+        {
+          "display": "Ángel",
+          "minute": "24",
+          "player": "Q310620"
+        },
+        {
+          "display": "Ángel",
+          "minute": "59",
+          "player": "Q310620"
+        }
+      ],
+      "home": []
+    },
+    "reason": "#20 Fix: attribution. RTE (opened): same scorers; Mellberg 17' or 18', Angel's second 58' (we have 59').",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "en-2007",
+    "kind": "match-scorers",
+    "match": "en-2007-Q18716-Q19444",
+    "from": {
+      "away": [
+        {
+          "display": "Jerome",
+          "minute": "9",
+          "player": "Q356445"
+        }
+      ],
+      "home": [
+        {
+          "display": "Martins",
+          "minute": "45",
+          "penalty": true,
+          "player": "Q207548"
+        },
+        {
+          "display": "Martins",
+          "minute": "90",
+          "player": "Q207548"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Jerome",
+          "minute": "9",
+          "player": "Q356445"
+        }
+      ],
+      "home": [
+        {
+          "display": "Martins",
+          "minute": "45",
+          "penalty": true,
+          "player": "Q207548"
+        },
+        {
+          "display": "Beye",
+          "minute": "90",
+          "player": "Q314643"
+        }
+      ]
+    },
+    "reason": "#21 Fix: attribution. ESPN (opened): Beye 90'. Separate live problem: ESPN gives Martins' penalty as 37'; live and new both say 45'.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "en-2010",
+    "kind": "match-scorers",
+    "match": "en-2010-Q18711-Q18747",
+    "from": {
+      "away": [],
+      "home": [
+        {
+          "display": "Downing",
+          "minute": "14",
+          "player": "Q202312"
+        },
+        {
+          "display": "Downing",
+          "minute": "40",
+          "player": "Q202312"
+        },
+        {
+          "display": "Downing",
+          "minute": "66",
+          "player": "Q202312"
+        }
+      ]
+    },
+    "to": null,
+    "reason": "#26 Live gives all three goals to Downing. AVDB and RTE (opened): Downing, Petrov, Milner. The new version shows no list. Accept to remove the wrong goals; better: add a sourced correction. Recorded totals (live > new; right): Downing 30 > 27; 28, Petrov 7 > 7; 8, Milner 53 > 53; 54.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "en-2010",
+    "kind": "match-date",
+    "match": "en-2010-Q18750-Q18711",
+    "from": "2010-12-18",
+    "to": "2011-01-25",
+    "reason": "#28 Live date is wrong (the 18 December match was postponed). ESPN (opened): 25 January 2011, nothing on 18 December.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "en-2014",
+    "kind": "match-scorers",
+    "match": "en-2014-Q19458-Q18747",
+    "from": {
+      "away": [
+        {
+          "display": "Sakho",
+          "minute": "49",
+          "player": "Q1208103"
+        },
+        {
+          "display": "Valencia",
+          "minute": "54",
+          "player": "Q2843080"
+        },
+        {
+          "display": "Valencia",
+          "minute": "70",
+          "player": "Q2843080"
+        }
+      ],
+      "home": [
+        {
+          "display": "Boyd",
+          "minute": "60",
+          "player": "Q1049059"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Sakho",
+          "minute": "49",
+          "player": "Q1208103"
+        },
+        {
+          "display": "Valencia",
+          "minute": "54",
+          "player": "Q2843080"
+        },
+        {
+          "display": "Cole",
+          "minute": "70",
+          "player": "Q158618"
+        }
+      ],
+      "home": [
+        {
+          "display": "Boyd",
+          "minute": "60",
+          "player": "Q1049059"
+        }
+      ]
+    },
+    "reason": "#29 Fix: the '<br / >' split. West Ham's official fixture page has Sakho 49, Valencia 54, Cole 70, but this is a SEARCH EXTRACT ONLY (HTTP 500 when opened). The Wikipedia line also names Cole.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "es-2017",
+    "kind": "match-scorers",
+    "match": "es-2017-Q11945-Q223620",
+    "from": {
+      "away": [
+        {
+          "display": "Duarte",
+          "minute": "71",
+          "player": "Q18764029"
+        },
+        {
+          "display": "Duarte",
+          "minute": "87",
+          "penalty": true,
+          "player": "Q18764029"
+        },
+        {
+          "display": "Duarte",
+          "minute": "90+3",
+          "player": "Q18764029"
+        }
+      ],
+      "home": [
+        {
+          "display": "Stuani",
+          "minute": "59",
+          "player": "Q2608851"
+        },
+        {
+          "display": "Juanpe",
+          "minute": "62",
+          "player": "Q6300761"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Ibai",
+          "minute": "71",
+          "player": "Q194700"
+        },
+        {
+          "display": "Ibai",
+          "minute": "87",
+          "penalty": true,
+          "player": "Q194700"
+        },
+        {
+          "display": "Ibai",
+          "minute": "90+3",
+          "player": "Q194700"
+        }
+      ],
+      "home": [
+        {
+          "display": "Stuani",
+          "minute": "59",
+          "player": "Q2608851"
+        },
+        {
+          "display": "Juanpe",
+          "minute": "62",
+          "player": "Q6300761"
+        }
+      ]
+    },
+    "reason": "#33 Fix: attribution. ESPN (opened): Ibai 71, 87 pen, 90+3.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "fr-2012",
+    "kind": "match-scorers",
+    "match": "fr-2012-Q185163-Q19516",
+    "from": {
+      "away": [
+        {
+          "display": "Payet",
+          "minute": "36",
+          "player": "Q376247"
+        },
+        {
+          "display": "Payet",
+          "minute": "59",
+          "player": "Q376247"
+        }
+      ],
+      "home": [
+        {
+          "display": "Pejčinović",
+          "minute": "43",
+          "player": "Q717328"
+        },
+        {
+          "display": "Pejčinović",
+          "minute": "55",
+          "player": "Q717328"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Payet",
+          "minute": "36",
+          "player": "Q376247"
+        },
+        {
+          "display": "Sidibé",
+          "minute": "59",
+          "player": "Q66737676"
+        }
+      ],
+      "home": [
+        {
+          "display": "Pejčinović",
+          "minute": "43",
+          "player": "Q717328"
+        },
+        {
+          "display": "Bauthéac",
+          "minute": "55",
+          "player": "Q1392781"
+        }
+      ]
+    },
+    "reason": "#34 Fix: '<br/ >' split. ESPN (opened): all four scorers and times match.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "fr-2015",
+    "kind": "match-scorers",
+    "match": "fr-2015-Q19518-Q185163",
+    "from": {
+      "away": [],
+      "home": [
+        {
+          "display": "Braithwaite",
+          "minute": "31",
+          "penalty": true,
+          "player": "Q2440999"
+        },
+        {
+          "display": "Braithwaite",
+          "minute": "58",
+          "player": "Q2440999"
+        }
+      ]
+    },
+    "to": {
+      "away": [],
+      "home": [
+        {
+          "display": "Braithwaite",
+          "minute": "31",
+          "penalty": true,
+          "player": "Q2440999"
+        },
+        {
+          "display": "Ben Yedder",
+          "minute": "58",
+          "player": "Q137128"
+        }
+      ]
+    },
+    "reason": "#35 Fix: '<br/ >' split. ESPN (opened): Braithwaite 31 pen, Ben Yedder 58.",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "de-1997",
+    "kind": "match-scorers",
+    "match": "de-1997-Q105844-Q15789",
+    "from": {
+      "away": [
+        {
+          "display": "Tarnat",
+          "minute": "27",
+          "player": "Q142283"
+        },
+        {
+          "display": "Babbel",
+          "minute": "34",
+          "player": "Q61225"
+        },
+        {
+          "display": "Nerlinger",
+          "minute": "34",
+          "player": "Q650214"
+        },
+        {
+          "display": "Matthäus",
+          "minute": "89",
+          "player": "Q36386"
+        }
+      ],
+      "home": [
+        {
+          "display": "Maas",
+          "minute": "2",
+          "player": "Q329635"
+        },
+        {
+          "display": "Sternkopf",
+          "minute": "40",
+          "player": "Q877106"
+        },
+        {
+          "display": "Scholl",
+          "minute": "74",
+          "player": "Q154156"
+        },
+        {
+          "display": "Kuffour",
+          "minute": "82",
+          "player": "Q951342"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Tarnat",
+          "minute": "27",
+          "player": "Q142283"
+        },
+        {
+          "display": "Babbel",
+          "minute": "34",
+          "player": "Q61225"
+        },
+        {
+          "display": "Nerlinger",
+          "minute": "34",
+          "player": "Q650214"
+        },
+        {
+          "display": "Matthäus",
+          "minute": "89",
+          "player": "Q36386"
+        }
+      ],
+      "home": [
+        {
+          "display": "Maas",
+          "minute": "2",
+          "player": "Q329635"
+        },
+        {
+          "display": "Sternkopf",
+          "minute": "40",
+          "player": "Q877106"
+        },
+        {
+          "display": "Stratos",
+          "minute": "74",
+          "player": null
+        },
+        {
+          "display": "Kuffour",
+          "minute": "82",
+          "ownGoal": true,
+          "player": "Q951342"
+        }
+      ]
+    },
+    "reason": "#2 Owner rejected the parser's change; sourced correction: Stratos 74' (normal goal), Kuffour 82' own goal (RSSSF, StatMuse).",
+    "reviewedBy": "owner decision 2026-12-03",
+    "reviewedAt": "2026-12-03",
+    "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  }
+]

@@ -5,7 +5,9 @@ import { join } from 'node:path';
 import { parseGoalSide } from '../tools/lib/scorers.mjs';
 import { applyVillaEmptyScorers, attachScorers, villaTableDates } from '../tools/lib/build-scorers.mjs';
 import { applyMatchDateCorrections } from '../tools/lib/match-date-corrections.mjs';
+import { applyMatchScorerCorrections } from '../tools/lib/match-scorer-corrections.mjs';
 import { correctedBirth, validateBirthDateCorrections } from '../tools/lib/players.mjs';
+import { readFile } from 'node:fs/promises';
 
 function correctionSeason(order = ['Q2', 'Q1'], points = [10, 10], adjacent = true) {
   return {
@@ -88,6 +90,41 @@ async function attachFixture(fixture, articles) {
 }
 
 export function register(test, equal, deepEqual) {
+  test('reviewed match scorers validate, apply once, and refuse changed or OpenLigaDB data', () => {
+    const scorers = { home: [{ display: 'Correct', minute: '90+4', player: 'Q10', penalty: true }], away: [] };
+    const sourceScorers = { home: [{ display: 'Source', minute: '90', player: 'Q11' }], away: [] };
+    const correction = { season: 'en-2020', match: 'en-2020-Q1-Q2', scorers, sourceScorers, source: 'reviewed source', reviewedBy: 'reviewed decision' };
+    const fixture = (value = sourceScorers, extra = {}) => [{ id: 'en-2020', matches: [{ key: correction.match, scorers: value, ...extra }] }];
+    const changed = fixture(); applyMatchScorerCorrections(changed, [correction]);
+    deepEqual(changed[0].matches[0].scorers, scorers);
+    applyMatchScorerCorrections(fixture(scorers), [correction]);
+    const cases = [
+      [[{ ...correction, extra: true }], fixture(), 'shape'],
+      [[{ ...correction, scorers: { home: [{ display: 'Bad', minute: '1', penalty: false }], away: [] } }], fixture(), 'shape'],
+      [[correction, correction], fixture(), 'Duplicate'],
+      [[{ ...correction, season: 'en-2099' }], fixture(), 'season'],
+      [[{ ...correction, match: 'en-2020-Q2-Q1' }], fixture(), 'match'],
+      [[correction], fixture({ home: [], away: [] }), 'source changed; review again'],
+      [[correction], fixture(sourceScorers, { openLigaScorers: sourceScorers }), 'OpenLigaDB'],
+    ];
+    for (const [items, seasons, text] of cases) {
+      let message = ''; try { applyMatchScorerCorrections(seasons, items); } catch (error) { message = error.message; }
+      equal(message.includes(text), true, `${text}: ${message}`);
+    }
+  });
+
+  test('reviewed real match-scorer corrections reach all three built season files', async () => {
+    const expected = {
+      'de-1997': { key: 'de-1997-Q105844-Q15789', scorers: { home: [{ display: 'Maas', minute: '2', player: 'Q329635' }, { display: 'Sternkopf', minute: '40', player: 'Q877106' }, { display: 'Stratos', minute: '74', player: null }, { display: 'Kuffour', minute: '82', player: 'Q951342', ownGoal: true }], away: [{ display: 'Tarnat', minute: '27', player: 'Q142283' }, { display: 'Babbel', minute: '34', player: 'Q61225' }, { display: 'Nerlinger', minute: '34', player: 'Q650214' }, { display: 'Matthäus', minute: '89', player: 'Q36386' }] } },
+      'de-2008': { key: 'de-2008-Q4512-Q104770', scorers: { home: [{ display: 'Hilbert', minute: '69', player: 'Q60191' }], away: [{ display: 'Milivoje Novaković', minute: '3', player: 'Q213085' }, { display: 'Milivoje Novaković', minute: '61', player: 'Q213085' }, { display: 'Petit', minute: '90+4', player: 'Q294881' }] } },
+      'es-1997': { key: 'es-1997-Q8835-Q8749', scorers: { home: [{ display: 'Ezquerro', minute: '20', player: 'Q311972' }, { display: 'Mena', minute: '44', player: 'Q4887316', penalty: true }, { display: 'Amato', minute: '75', player: 'Q3289181' }, { display: 'Stanković', minute: '85', player: 'Q2719608' }], away: [{ display: 'Eggen', minute: '53', player: 'Q369069' }, { display: 'Sánchez', minute: '56', player: 'Q2447155' }] } },
+    };
+    for (const [id, item] of Object.entries(expected)) {
+      const season = JSON.parse(await readFile(join(import.meta.dirname, '..', 'public/data/s', `${id}.json`), 'utf8'));
+      deepEqual(season.matches.find((match) => match.key === item.key)?.scorers, item.scorers, id);
+    }
+  });
+
   test('reviewed match dates validate every gate and change only the CC BY-SA date', () => {
     const correction = { season: 'en-2025', match: 'en-2025-Q1-Q2', date: '2025-08-16', sourceDate: '2025-08-12', source: 'reviewed source', reviewedBy: 'reviewed decision' };
     const fixture = (date = '2025-08-12', extra = {}) => [{ id: 'en-2025', year: 2025, matches: [{ key: correction.match, date, marker: true, ...extra }] }];
