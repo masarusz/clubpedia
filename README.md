@@ -43,7 +43,7 @@ explicit allowlist and verifies every published file on the live site.
 
 ## Changelog
 
-- **v1.2.0** — Data refresh from the 1 December 2026 sources, with corrected goal scorers: own goals and scorers that were credited to the wrong player are fixed, several match dates and goal minutes are corrected against match reports, and the refresh check now compares every match.
+- **v1.2.0** — Data refresh (2026-12-03) from the 1 December 2026 sources, with corrected goal scorers: own goals and scorers that were credited to the wrong player are fixed, several match dates and goal minutes are corrected against match reports, and the refresh check now compares every match.
 
 - **v1.1.1** — Monthly data refresh (2026-11-10).
 
