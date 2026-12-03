@@ -246,7 +246,7 @@
         "topScorerRank": null
       },
       {
-        "asOf": "2026-11-09",
+        "asOf": "2026-11-30",
         "club": "Q9616",
         "goalMatches": [
           "en-2026-Q9616-Q19453"
@@ -378,7 +378,7 @@
     "japan": null,
     "seasons": [
       {
-        "asOf": "2026-11-09",
+        "asOf": "2026-11-30",
         "club": "Q8760",
         "goalMatches": [
           "es-2026-Q10315-Q8760"
@@ -584,6 +584,19 @@
         "recordedGoals": 1,
         "season": "en-2025",
         "topScorerRank": null
+      },
+      {
+        "asOf": "2026-11-30",
+        "club": "Q19467",
+        "goalMatches": [
+          "en-2026-Q19467-Q19477"
+        ],
+        "goals": 1,
+        "inProgress": true,
+        "league": "en",
+        "recordedGoals": 1,
+        "season": "en-2026",
+        "topScorerRank": null
       }
     ]
   },
@@ -599,7 +612,7 @@
     "japan": null,
     "seasons": [
       {
-        "asOf": "2026-11-09",
+        "asOf": "2026-11-30",
         "club": "Q223620",
         "goalMatches": [
           "es-2026-Q12236-Q223620"
@@ -705,6 +718,32 @@
       }
     ]
   },
+  "Q119700600": {
+    "birthDate": "2007-08-11",
+    "en": "Mikey Moore",
+    "id": "Q119700600",
+    "ja": {
+      "display": "マイキー ムーア",
+      "mode": "katakana",
+      "source": "ja-title-katakana"
+    },
+    "japan": null,
+    "seasons": [
+      {
+        "asOf": "2026-11-30",
+        "club": "Q104770",
+        "goalMatches": [
+          "de-2026-Q15789-Q104770"
+        ],
+        "goals": 1,
+        "inProgress": true,
+        "league": "de",
+        "recordedGoals": 1,
+        "season": "de-2026",
+        "topScorerRank": null
+      }
+    ]
+  },
   "Q124880786": {
     "birthDate": "2006-10-22",
     "en": "Alphadjo Cisse",
@@ -717,20 +756,21 @@
     "japan": null,
     "seasons": [
       {
-        "asOf": "2026-11-08",
+        "asOf": "2026-11-30",
         "club": "Q1543",
         "goalMatches": [
           "it-2026-Q1422-Q1543",
           "it-2026-Q1543-Q1893",
           "it-2026-Q1543-Q1893",
+          "it-2026-Q1543-Q845043",
           "it-2026-Q2074-Q1543"
         ],
-        "goals": 5,
+        "goals": 6,
         "inProgress": true,
         "league": "it",
-        "recordedGoals": 4,
+        "recordedGoals": 5,
         "season": "it-2026",
-        "topScorerRank": 6
+        "topScorerRank": 7
       }
     ]
   },
@@ -805,7 +845,7 @@
     "japan": null,
     "seasons": [
       {
-        "asOf": "2026-11-09",
+        "asOf": "2026-11-30",
         "club": "Q19580",
         "goalMatches": [
           "en-2026-Q19580-Q18716"
@@ -842,7 +882,7 @@
         "topScorerRank": null
       },
       {
-        "asOf": "2026-11-08",
+        "asOf": "2026-11-30",
         "club": "Q2641",
         "goalMatches": [
           "it-2026-Q2074-Q2641"
@@ -2111,6 +2151,30 @@
         "league": "it",
         "recordedGoals": 2,
         "season": "it-2004",
+        "topScorerRank": null
+      }
+    ]
+  },
+  "Q3474886": {
+    "birthDate": "1971-07-19",
+    "en": "Saša Marković",
+    "id": "Q3474886",
+    "ja": {
+      "display": "Saša Marković",
+      "mode": "latin",
+      "source": "latin"
+    },
+    "japan": null,
+    "seasons": [
+      {
+        "club": "Q4512",
+        "goalMatches": [
+          "de-1998-Q4512-Q32494"
+        ],
+        "goals": 1,
+        "league": "de",
+        "recordedGoals": 1,
+        "season": "de-1998",
         "topScorerRank": null
       }
     ]
@@ -3406,12 +3470,13 @@
           "it-1995-Q1422-Q1900",
           "it-1995-Q1422-Q2052",
           "it-1995-Q1422-Q8428",
+          "it-1995-Q1543-Q1422",
           "it-1995-Q8428-Q1422",
           "it-1995-Q8428-Q1422"
         ],
-        "goals": 5,
+        "goals": 6,
         "league": "it",
-        "recordedGoals": 5,
+        "recordedGoals": 6,
         "season": "it-1995",
         "topScorerRank": null
       },
@@ -4422,7 +4487,7 @@
         "topScorerRank": null
       },
       {
-        "asOf": "2026-11-09",
+        "asOf": "2026-11-30",
         "club": "Q1051013",
         "goalMatches": [
           "fr-2026-Q1051013-Q126334"

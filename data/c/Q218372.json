@@ -5,7 +5,7 @@
     "Q1051013": {
       "d": 0,
       "ga": 6,
-      "gf": 1,
+      "gf": 2,
       "l": 2,
       "matches": [
         {
@@ -17,16 +17,21 @@
           "date": "2025-09-14",
           "key": "fr-2025-Q218372-Q1051013",
           "score": "1–2"
+        },
+        {
+          "date": "2026-11-27",
+          "key": "fr-2026-Q218372-Q1051013",
+          "score": "1–0"
         }
       ],
-      "outcomes": "ll",
-      "p": 2,
-      "w": 0
+      "outcomes": "llw",
+      "p": 3,
+      "w": 1
     },
     "Q126334": {
       "d": 4,
       "ga": 15,
-      "gf": 20,
+      "gf": 21,
       "l": 4,
       "matches": [
         {
@@ -93,11 +98,16 @@
           "date": "2026-05-13",
           "key": "fr-2025-Q218372-Q126334",
           "score": "1–2"
+        },
+        {
+          "date": null,
+          "key": "fr-2026-Q126334-Q218372",
+          "score": "0–1"
         }
       ],
-      "outcomes": "wdlllwdwddwwl",
-      "p": 13,
-      "w": 5
+      "outcomes": "wdlllwdwddwwlw",
+      "p": 14,
+      "w": 6
     },
     "Q132885": {
       "d": 3,
@@ -2240,9 +2250,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 9,
+      "position": 4,
       "season": "fr-2026"
     },
     {
@@ -2305,6 +2315,11 @@
     },
     {
       "goals": 20,
+      "name": "ルドヴィク アジョルク",
+      "player": "Q27671219"
+    },
+    {
+      "goals": 20,
       "name": "Jérémy Le Douaron",
       "player": "Q95382799"
     },
@@ -2315,23 +2330,18 @@
     },
     {
       "goals": 16,
-      "name": "ルドヴィク アジョルク",
-      "player": "Q27671219"
-    },
-    {
-      "goals": 16,
       "name": "ロマン フェヴル",
       "player": "Q60286885"
-    },
-    {
-      "goals": 15,
-      "name": "カモリー ドゥンビア",
-      "player": "Q110495519"
     },
     {
       "goals": 14,
       "name": "マディ カマラ",
       "player": "Q56064757"
+    },
+    {
+      "goals": 13,
+      "name": "カモリー ドゥンビア",
+      "player": "Q110495519"
     },
     {
       "goals": 12,
@@ -2507,6 +2517,11 @@
       "goals": 1,
       "name": "アブドゥライ ンジャイ",
       "player": "Q113559374"
+    },
+    {
+      "goals": 1,
+      "name": "Luck Zogbé",
+      "player": "Q125505101"
     },
     {
       "goals": 1,

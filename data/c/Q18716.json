@@ -3551,7 +3551,7 @@
     "Q19453": {
       "d": 8,
       "ga": 21,
-      "gf": 15,
+      "gf": 16,
       "l": 7,
       "matches": [
         {
@@ -3643,11 +3643,16 @@
           "date": "2025-10-18",
           "key": "en-2025-Q19453-Q18716",
           "score": "2–1"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "en-2026-Q19453-Q18716",
+          "score": "0–1"
         }
       ],
-      "outcomes": "dlldddllwdwddlldwl",
-      "p": 18,
-      "w": 3
+      "outcomes": "dlldddllwdwddlldwlw",
+      "p": 19,
+      "w": 4
     },
     "Q19458": {
       "d": 4,
@@ -6168,9 +6173,9 @@
       "w": 17
     },
     "Q9617": {
-      "d": 11,
-      "ga": 100,
-      "gf": 47,
+      "d": 12,
+      "ga": 102,
+      "gf": 49,
       "l": 38,
       "matches": [
         {
@@ -6482,10 +6487,15 @@
           "date": "2026-04-25",
           "key": "en-2025-Q9617-Q18716",
           "score": "1–0"
+        },
+        {
+          "date": "2026-11-21",
+          "key": "en-2026-Q18716-Q9617",
+          "score": "2–2"
         }
       ],
-      "outcomes": "wlwwwllwlldlwddllwdldlllwldddllldwdlllllllllwlllllllwlldwlwlll",
-      "p": 62,
+      "outcomes": "wlwwwllwlldlwddllwdldlllwldddllldwdlllllllllwlllllllwlldwlwllld",
+      "p": 63,
       "w": 13
     },
     "Q9653": {
@@ -6562,7 +6572,7 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
       "position": 12,
       "season": "en-2026"
@@ -6765,9 +6775,14 @@
       "player": "Q128829"
     },
     {
-      "goals": 26,
+      "goals": 25,
       "name": "オバフェミ マルティンス",
       "player": "Q207548"
+    },
+    {
+      "goals": 25,
+      "name": "ハーヴィー バーンズ",
+      "player": "Q27974879"
     },
     {
       "goals": 24,
@@ -6788,11 +6803,6 @@
       "goals": 23,
       "name": "ミゲル アルミロン",
       "player": "Q16145667"
-    },
-    {
-      "goals": 23,
-      "name": "ハーヴィー バーンズ",
-      "player": "Q27974879"
     },
     {
       "goals": 22,
@@ -7055,6 +7065,11 @@
       "player": "Q5213217"
     },
     {
+      "goals": 5,
+      "name": "マリック チャウ",
+      "player": "Q87268125"
+    },
+    {
       "goals": 4,
       "name": "キーラン トリッピアー",
       "player": "Q1083432"
@@ -7108,11 +7123,6 @@
       "goals": 4,
       "name": "クリス ウッド",
       "player": "Q74548"
-    },
-    {
-      "goals": 4,
-      "name": "マリック チャウ",
-      "player": "Q87268125"
     },
     {
       "goals": 3,
@@ -7418,6 +7428,11 @@
       "goals": 1,
       "name": "アルベルト ルケ",
       "player": "Q311372"
+    },
+    {
+      "goals": 1,
+      "name": "ハビブ ベイェ",
+      "player": "Q314643"
     },
     {
       "goals": 1,

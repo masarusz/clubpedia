@@ -1665,6 +1665,28 @@
       "homeGoals": 2,
       "key": "es-1999-Q10333-Q10308",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Savo Milošević",
+            "minute": "5",
+            "player": "Q240456"
+          }
+        ],
+        "home": [
+          {
+            "display": "Gary Sundgren",
+            "minute": "59",
+            "ownGoal": true,
+            "player": "Q1336530"
+          },
+          {
+            "display": "Claudio López",
+            "minute": "70",
+            "player": "Q295883"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -7037,7 +7059,7 @@
         "id": "Q314761"
       },
       {
-        "goals": 9,
+        "goals": 10,
         "id": "Q295883"
       },
       {

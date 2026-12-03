@@ -999,9 +999,9 @@
     },
     "Q180305": {
       "d": 15,
-      "ga": 75,
-      "gf": 97,
-      "l": 20,
+      "ga": 78,
+      "gf": 98,
+      "l": 21,
       "matches": [
         {
           "date": null,
@@ -1317,10 +1317,15 @@
           "date": "2026-03-22",
           "key": "fr-2025-Q704-Q180305",
           "score": "1–2"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "fr-2026-Q704-Q180305",
+          "score": "1–3"
         }
       ],
-      "outcomes": "lddwdwwdddllwdlwwwlwlllwddlwldwwwddwwdlldwdwwllwlwwwwlwlwwwllwl",
-      "p": 63,
+      "outcomes": "lddwdwwdddllwdlwwwlwlllwddlwldwwwddwwdlldwdwwllwlwwwwlwlwwwllwll",
+      "p": 64,
       "w": 28
     },
     "Q182876": {
@@ -3359,7 +3364,7 @@
     "Q19516": {
       "d": 21,
       "ga": 82,
-      "gf": 78,
+      "gf": 79,
       "l": 23,
       "matches": [
         {
@@ -3671,11 +3676,16 @@
           "date": "2026-02-01",
           "key": "fr-2025-Q704-Q19516",
           "score": "1–0"
+        },
+        {
+          "date": "2026-11-21",
+          "key": "fr-2026-Q19516-Q704",
+          "score": "0–1"
         }
       ],
-      "outcomes": "dlldwwldddwllwldlwlwllwwwdldlddwlwdlddlwldwldlddlldldldwwldwww",
-      "p": 62,
-      "w": 18
+      "outcomes": "dlldwwldddwllwldlwlwllwwwdldlddwlwdlddlwldwldlddlldldldwwldwwww",
+      "p": 63,
+      "w": 19
     },
     "Q19518": {
       "d": 14,
@@ -6850,9 +6860,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 5,
+      "position": 7,
       "season": "fr-2026"
     },
     {
@@ -7706,6 +7716,11 @@
     },
     {
       "goals": 1,
+      "name": "中村敬斗",
+      "player": "Q45819496"
+    },
+    {
+      "goals": 1,
       "name": "Anderson",
       "player": "Q491506"
     },
@@ -7748,6 +7763,11 @@
       "goals": 1,
       "name": "ジェレミ ベルト",
       "player": "Q642126"
+    },
+    {
+      "goals": 1,
+      "name": "マッズ ビストルップ",
+      "player": "Q66433337"
     },
     {
       "goals": 1,

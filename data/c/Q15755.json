@@ -734,8 +734,8 @@
     },
     "Q105254": {
       "d": 3,
-      "ga": 50,
-      "gf": 39,
+      "ga": 51,
+      "gf": 42,
       "l": 15,
       "matches": [
         {
@@ -887,11 +887,16 @@
           "date": "2025-09-20",
           "key": "de-2025-Q15755-Q105254",
           "score": "1–4"
+        },
+        {
+          "date": "2026-11-22",
+          "key": "de-2026-Q15755-Q105254",
+          "score": "3–1"
         }
       ],
-      "outcomes": "wwldlwllldllwwlwwwwwlwlllwdlll",
-      "p": 30,
-      "w": 12
+      "outcomes": "wwldlwllldllwwlwwwwwlwlllwdlllw",
+      "p": 31,
+      "w": 13
     },
     "Q105844": {
       "d": 2,
@@ -1654,7 +1659,7 @@
     "Q22707": {
       "d": 8,
       "ga": 54,
-      "gf": 29,
+      "gf": 33,
       "l": 16,
       "matches": [
         {
@@ -1806,11 +1811,16 @@
           "date": "2025-11-29",
           "key": "de-2025-Q22707-Q15755",
           "score": "3–0"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "de-2026-Q22707-Q15755",
+          "score": "0–4"
         }
       ],
-      "outcomes": "ldwdwlwlllldldlllwwlllwldldddl",
-      "p": 30,
-      "w": 6
+      "outcomes": "ldwdwlwlllldldlllwwlllwldldddlw",
+      "p": 31,
+      "w": 7
     },
     "Q32494": {
       "d": 9,
@@ -2962,9 +2972,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 14,
+      "position": 8,
       "season": "de-2026"
     },
     {
@@ -3031,7 +3041,7 @@
   "titleCount": 0,
   "topScorers": [
     {
-      "goals": 34,
+      "goals": 36,
       "name": "ミヒャエル グレゴリッチュ",
       "player": "Q699094"
     },
@@ -3137,6 +3147,11 @@
     },
     {
       "goals": 7,
+      "name": "ファビアン リーダー",
+      "player": "Q101033685"
+    },
+    {
+      "goals": 7,
       "name": "ジェフリー ハウウェレーウ",
       "player": "Q2062157"
     },
@@ -3149,11 +3164,6 @@
       "goals": 7,
       "name": "Samuel Essende",
       "player": "Q56486404"
-    },
-    {
-      "goals": 6,
-      "name": "ファビアン リーダー",
-      "player": "Q101033685"
     },
     {
       "goals": 6,
@@ -3237,6 +3247,11 @@
     },
     {
       "goals": 3,
+      "name": "マリウス ヴォルフ",
+      "player": "Q18342471"
+    },
+    {
+      "goals": 3,
       "name": "ディミトリス ヤヌリス",
       "player": "Q18978014"
     },
@@ -3292,6 +3307,11 @@
     },
     {
       "goals": 2,
+      "name": "ジュマ バー",
+      "player": "Q130457678"
+    },
+    {
+      "goals": 2,
       "name": "アルカディウシュ ミリク",
       "player": "Q137231"
     },
@@ -3299,11 +3319,6 @@
       "goals": 2,
       "name": "スヴェン ミシェル",
       "player": "Q15731783"
-    },
-    {
-      "goals": 2,
-      "name": "マリウス ヴォルフ",
-      "player": "Q18342471"
     },
     {
       "goals": 2,
@@ -3474,6 +3489,11 @@
       "goals": 1,
       "name": "ラニ ケディラ",
       "player": "Q86312"
+    },
+    {
+      "goals": 1,
+      "name": "Yannik Keitel",
+      "player": "Q86740704"
     }
   ]
 }

@@ -109,8 +109,8 @@
       "scorers": {
         "away": [
           {
-            "display": "Novaković",
-            "minute": "19",
+            "display": "Milivoje Novaković",
+            "minute": "20",
             "player": "Q213085"
           }
         ],
@@ -669,12 +669,12 @@
       "scorers": {
         "away": [
           {
-            "display": "Ehret",
+            "display": "Fabrice Ehret",
             "minute": "5",
             "player": "Q44869"
           },
           {
-            "display": "Novaković",
+            "display": "Milivoje Novaković",
             "minute": "88",
             "player": "Q213085"
           }
@@ -1175,7 +1175,7 @@
       "scorers": {
         "away": [
           {
-            "display": "Novaković",
+            "display": "Milivoje Novaković",
             "minute": "45",
             "player": "Q213085"
           }
@@ -1645,10 +1645,26 @@
     {
       "away": "Q104770",
       "awayGoals": 0,
+      "date": "2008-10-24",
       "home": "Q104761",
       "homeGoals": 2,
       "key": "de-2008-Q104761-Q104770",
       "note": null,
+      "scorers": {
+        "away": [],
+        "home": [
+          {
+            "display": "Manuel Friedrich",
+            "minute": "67",
+            "player": "Q110523"
+          },
+          {
+            "display": "Theofanis Gekas",
+            "minute": "84",
+            "player": "Q201885"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -1758,24 +1774,24 @@
             "player": "Q362296"
           },
           {
-            "display": "Haggui",
+            "display": "Friedrich",
             "minute": "16",
-            "player": "Q362296"
+            "player": "Q110523"
           },
           {
-            "display": "Haggui",
+            "display": "Kießling",
             "minute": "36",
-            "player": "Q362296"
+            "player": "Q106387"
           },
           {
-            "display": "Haggui",
+            "display": "Barnetta",
             "minute": "83",
-            "player": "Q362296"
+            "player": "Q207949"
           },
           {
-            "display": "Haggui",
+            "display": "Kießling",
             "minute": "87",
-            "player": "Q362296"
+            "player": "Q106387"
           }
         ]
       },
@@ -1899,7 +1915,7 @@
         ],
         "home": [
           {
-            "display": "Radu",
+            "display": "Sergiu Radu",
             "minute": "34",
             "player": "Q1972904"
           }
@@ -1915,6 +1931,42 @@
       "homeGoals": 2,
       "key": "de-2008-Q104770-Q101959",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Michael Bradley",
+            "minute": "25",
+            "player": "Q208425"
+          },
+          {
+            "display": "Karim Matmour",
+            "minute": "44",
+            "player": "Q312518"
+          },
+          {
+            "display": "Rob Friend",
+            "minute": "67",
+            "player": "Q128870"
+          },
+          {
+            "display": "Michael Bradley",
+            "minute": "87",
+            "player": "Q208425"
+          }
+        ],
+        "home": [
+          {
+            "display": "Mišo Brečko",
+            "minute": "64",
+            "player": "Q311328"
+          },
+          {
+            "display": "Mišo Brečko",
+            "minute": "82",
+            "player": "Q311328"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -1940,7 +1992,7 @@
         ],
         "home": [
           {
-            "display": "Chihi",
+            "display": "Adil Chihi",
             "minute": "90",
             "player": "Q61860"
           }
@@ -1951,28 +2003,66 @@
     {
       "away": "Q104761",
       "awayGoals": 2,
+      "date": "2009-04-05",
       "home": "Q104770",
       "homeGoals": 0,
       "key": "de-2008-Q104770-Q104761",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Stefan Kießling",
+            "minute": "66",
+            "player": "Q106387"
+          },
+          {
+            "display": "Patrick Helmes",
+            "minute": "76",
+            "player": "Q159514"
+          }
+        ],
+        "home": []
+      },
       "status": "played"
     },
     {
       "away": "Q105844",
       "awayGoals": 1,
+      "date": "2009-02-27",
       "home": "Q104770",
       "homeGoals": 1,
       "key": "de-2008-Q104770-Q105844",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Christopher Katongo",
+            "minute": "43",
+            "player": "Q350278"
+          }
+        ],
+        "home": [
+          {
+            "display": "Petit",
+            "minute": "15",
+            "player": "Q294881"
+          }
+        ]
+      },
       "status": "played"
     },
     {
       "away": "Q105853",
       "awayGoals": 0,
+      "date": "2009-02-14",
       "home": "Q104770",
       "homeGoals": 0,
       "key": "de-2008-Q104770-Q105853",
       "note": null,
+      "scorers": {
+        "away": [],
+        "home": []
+      },
       "status": "played"
     },
     {
@@ -2005,15 +2095,27 @@
     {
       "away": "Q107818",
       "awayGoals": 0,
+      "date": "2008-10-18",
       "home": "Q104770",
       "homeGoals": 1,
       "key": "de-2008-Q104770-Q107818",
       "note": null,
+      "scorers": {
+        "away": [],
+        "home": [
+          {
+            "display": "Milivoje Novaković",
+            "minute": "39",
+            "player": "Q213085"
+          }
+        ]
+      },
       "status": "played"
     },
     {
       "away": "Q15789",
       "awayGoals": 3,
+      "date": "2008-09-13",
       "home": "Q104770",
       "homeGoals": 0,
       "key": "de-2008-Q104770-Q15789",
@@ -2079,37 +2181,98 @@
     {
       "away": "Q32494",
       "awayGoals": 0,
+      "date": "2008-09-26",
       "home": "Q104770",
       "homeGoals": 1,
       "key": "de-2008-Q104770-Q32494",
       "note": null,
+      "scorers": {
+        "away": [],
+        "home": [
+          {
+            "display": "Youssef Mohamad",
+            "minute": "43",
+            "player": "Q537655"
+          }
+        ]
+      },
       "status": "played"
     },
     {
       "away": "Q33748",
       "awayGoals": 1,
+      "date": "2008-11-07",
       "home": "Q104770",
       "homeGoals": 2,
       "key": "de-2008-Q104770-Q33748",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Jan Schlaudraff",
+            "minute": "16",
+            "player": "Q316203"
+          }
+        ],
+        "home": [
+          {
+            "display": "Pedro Geromel",
+            "minute": "42",
+            "player": "Q266410"
+          },
+          {
+            "display": "Wilfried Sanou",
+            "minute": "71",
+            "player": "Q44266"
+          }
+        ]
+      },
       "status": "played"
     },
     {
       "away": "Q38245",
       "awayGoals": 1,
+      "date": "2008-08-24",
       "home": "Q104770",
       "homeGoals": 1,
       "key": "de-2008-Q104770-Q38245",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Martin Fenin",
+            "minute": "81",
+            "player": "Q314238"
+          }
+        ],
+        "home": [
+          {
+            "display": "Milivoje Novaković",
+            "minute": "33",
+            "player": "Q213085"
+          }
+        ]
+      },
       "status": "played"
     },
     {
       "away": "Q41420",
       "awayGoals": 1,
+      "date": "2008-10-29",
       "home": "Q104770",
       "homeGoals": 0,
       "key": "de-2008-Q104770-Q41420",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Florian Kringe",
+            "minute": "65",
+            "player": "Q315641"
+          }
+        ],
+        "home": []
+      },
       "status": "played"
     },
     {
@@ -2145,19 +2308,52 @@
     {
       "away": "Q51974",
       "awayGoals": 2,
+      "date": "2008-12-07",
       "home": "Q104770",
       "homeGoals": 1,
       "key": "de-2008-Q104770-Q51974",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Mladen Petrić",
+            "minute": "15",
+            "player": "Q294467"
+          },
+          {
+            "display": "Mladen Petrić",
+            "minute": "31",
+            "player": "Q294467"
+          }
+        ],
+        "home": [
+          {
+            "display": "Milivoje Novaković",
+            "minute": "83",
+            "player": "Q213085"
+          }
+        ]
+      },
       "status": "played"
     },
     {
       "away": "Q51976",
       "awayGoals": 0,
+      "date": "2009-05-03",
       "home": "Q104770",
       "homeGoals": 1,
       "key": "de-2008-Q104770-Q51976",
       "note": null,
+      "scorers": {
+        "away": [],
+        "home": [
+          {
+            "display": "Milivoje Novaković",
+            "minute": "61",
+            "player": "Q213085"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -2238,10 +2434,26 @@
     {
       "away": "Q104770",
       "awayGoals": 0,
+      "date": "2008-09-20",
       "home": "Q105844",
       "homeGoals": 2,
       "key": "de-2008-Q105844-Q104770",
       "note": null,
+      "scorers": {
+        "away": [],
+        "home": [
+          {
+            "display": "Jonas Kamper",
+            "minute": "74",
+            "player": "Q1395096"
+          },
+          {
+            "display": "Artur Wichniarek",
+            "minute": "77",
+            "player": "Q255446"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -2515,10 +2727,26 @@
     {
       "away": "Q104770",
       "awayGoals": 2,
+      "date": "2008-08-29",
       "home": "Q105853",
       "homeGoals": 0,
       "key": "de-2008-Q105853-Q104770",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Milivoje Novaković",
+            "minute": "72",
+            "player": "Q213085"
+          },
+          {
+            "display": "Sergiu Radu",
+            "minute": "84",
+            "player": "Q1972904"
+          }
+        ],
+        "home": []
+      },
       "status": "played"
     },
     {
@@ -2858,12 +3086,12 @@
       "scorers": {
         "away": [
           {
-            "display": "McKenna",
+            "display": "Kevin McKenna",
             "minute": "44",
             "player": "Q726364"
           },
           {
-            "display": "Ishiaku",
+            "display": "Manasseh Ishiaku",
             "minute": "87",
             "player": "Q940787"
           }
@@ -3307,10 +3535,26 @@
     {
       "away": "Q104770",
       "awayGoals": 2,
+      "date": "2009-03-21",
       "home": "Q107818",
       "homeGoals": 0,
       "key": "de-2008-Q107818-Q104770",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Milivoje Novaković",
+            "minute": "51",
+            "player": "Q213085"
+          },
+          {
+            "display": "Milivoje Novaković",
+            "minute": "56",
+            "player": "Q213085"
+          }
+        ],
+        "home": []
+      },
       "status": "played"
     },
     {
@@ -3638,6 +3882,7 @@
     {
       "away": "Q104770",
       "awayGoals": 2,
+      "date": "2009-02-21",
       "home": "Q15789",
       "homeGoals": 1,
       "key": "de-2008-Q15789-Q104770",
@@ -3645,12 +3890,12 @@
       "scorers": {
         "away": [
           {
-            "display": "Ehret",
+            "display": "Fabrice Ehret",
             "minute": "22",
             "player": "Q44869"
           },
           {
-            "display": "Brosinski",
+            "display": "Daniel Brosinski",
             "minute": "34",
             "player": "Q666420"
           }
@@ -4672,10 +4917,21 @@
     {
       "away": "Q104770",
       "awayGoals": 0,
+      "date": "2009-03-06",
       "home": "Q32494",
       "homeGoals": 1,
       "key": "de-2008-Q32494-Q104770",
       "note": null,
+      "scorers": {
+        "away": [],
+        "home": [
+          {
+            "display": "Jermaine Jones",
+            "minute": "28",
+            "player": "Q280829"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -4960,10 +5216,32 @@
     {
       "away": "Q104770",
       "awayGoals": 1,
+      "date": "2009-04-25",
       "home": "Q33748",
       "homeGoals": 2,
       "key": "de-2008-Q33748-Q104770",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Milivoje Novaković",
+            "minute": "47",
+            "player": "Q213085"
+          }
+        ],
+        "home": [
+          {
+            "display": "Leon Andreasen",
+            "minute": "19",
+            "player": "Q502928"
+          },
+          {
+            "display": "Leon Andreasen",
+            "minute": "32",
+            "player": "Q502928"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -5285,10 +5563,37 @@
     {
       "away": "Q104770",
       "awayGoals": 2,
+      "date": "2009-02-07",
       "home": "Q38245",
       "homeGoals": 2,
       "key": "de-2008-Q38245-Q104770",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Milivoje Novaković",
+            "minute": "57",
+            "player": "Q213085"
+          },
+          {
+            "display": "Milivoje Novaković",
+            "minute": "74",
+            "player": "Q213085"
+          }
+        ],
+        "home": [
+          {
+            "display": "Marco Russ",
+            "minute": "33",
+            "player": "Q708042"
+          },
+          {
+            "display": "Martin Fenin",
+            "minute": "62",
+            "player": "Q314238"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -5576,10 +5881,38 @@
     {
       "away": "Q104770",
       "awayGoals": 1,
+      "date": "2009-04-11",
       "home": "Q41420",
       "homeGoals": 3,
       "key": "de-2008-Q41420-Q104770",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Nemanja Vučićević",
+            "minute": "10",
+            "player": "Q958335"
+          }
+        ],
+        "home": [
+          {
+            "display": "Neven Subotić",
+            "minute": "29",
+            "player": "Q161038"
+          },
+          {
+            "display": "Tamás Hajnal",
+            "minute": "49",
+            "player": "Q351463"
+          },
+          {
+            "display": "Pedro Geromel",
+            "minute": "81",
+            "ownGoal": true,
+            "player": "Q266410"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -5876,12 +6209,12 @@
       "scorers": {
         "away": [
           {
-            "display": "Novakovic",
+            "display": "Milivoje Novaković",
             "minute": "3",
             "player": "Q213085"
           },
           {
-            "display": "Novakovic",
+            "display": "Milivoje Novaković",
             "minute": "61",
             "player": "Q213085"
           },
@@ -6346,10 +6679,21 @@
     {
       "away": "Q104770",
       "awayGoals": 1,
+      "date": "2009-05-16",
       "home": "Q51974",
       "homeGoals": 0,
       "key": "de-2008-Q51974-Q104770",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Fabrice Ehret",
+            "minute": "9",
+            "player": "Q44869"
+          }
+        ],
+        "home": []
+      },
       "status": "played"
     },
     {
@@ -6642,10 +6986,37 @@
     {
       "away": "Q104770",
       "awayGoals": 1,
+      "date": "2008-11-16",
       "home": "Q51976",
       "homeGoals": 3,
       "key": "de-2008-Q51976-Q104770",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Milivoje Novaković",
+            "minute": "48",
+            "player": "Q213085"
+          }
+        ],
+        "home": [
+          {
+            "display": "Diego",
+            "minute": "15",
+            "player": "Q109428"
+          },
+          {
+            "display": "Naldo",
+            "minute": "45",
+            "player": "Q313520"
+          },
+          {
+            "display": "Hugo Almeida",
+            "minute": "55",
+            "player": "Q105887"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -6945,7 +7316,7 @@
         "id": "Q526655"
       },
       {
-        "goals": 2,
+        "goals": 3,
         "id": "Q312518"
       },
       {
@@ -6957,11 +7328,11 @@
         "id": "Q362848"
       },
       {
-        "goals": 4,
+        "goals": 5,
         "id": "Q128870"
       },
       {
-        "goals": 3,
+        "goals": 5,
         "id": "Q208425"
       },
       {
@@ -7045,11 +7416,11 @@
         "id": "Q109417"
       },
       {
-        "goals": 3,
+        "goals": 6,
         "id": "Q106387"
       },
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q207949"
       },
       {
@@ -7058,11 +7429,15 @@
         "topScorerRank": 4
       },
       {
-        "goals": 1,
+        "goals": 2,
+        "id": "Q110523"
+      },
+      {
+        "goals": 2,
         "id": "Q201885"
       },
       {
-        "goals": 5,
+        "goals": 1,
         "id": "Q362296"
       },
       {
@@ -7093,6 +7468,10 @@
     "Q104770": [
       {
         "goals": 1,
+        "id": "Q44266"
+      },
+      {
+        "goals": 2,
         "id": "Q1972904"
       },
       {
@@ -7105,16 +7484,28 @@
         "topScorerRank": 7
       },
       {
-        "goals": 2,
+        "goals": 3,
         "id": "Q44869"
+      },
+      {
+        "goals": 2,
+        "id": "Q311328"
       },
       {
         "goals": 1,
         "id": "Q61860"
       },
       {
-        "goals": 2,
+        "goals": 3,
         "id": "Q294881"
+      },
+      {
+        "goals": 1,
+        "id": "Q537655"
+      },
+      {
+        "goals": 1,
+        "id": "Q266410"
       },
       {
         "goals": 1,
@@ -7123,6 +7514,10 @@
       {
         "goals": 1,
         "id": "Q666420"
+      },
+      {
+        "goals": 1,
+        "id": "Q958335"
       }
     ],
     "Q105844": [
@@ -7137,6 +7532,10 @@
       },
       {
         "goals": 1,
+        "id": "Q1395096"
+      },
+      {
+        "goals": 1,
         "id": "Q49795"
       },
       {
@@ -7148,7 +7547,7 @@
         "id": "Q495292"
       },
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q350278"
       }
     ],
@@ -7393,7 +7792,7 @@
         "id": "Q115341"
       },
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q280829"
       },
       {
@@ -7431,7 +7830,11 @@
         "id": "Q391057"
       },
       {
-        "goals": 1,
+        "goals": 2,
+        "id": "Q502928"
+      },
+      {
+        "goals": 2,
         "id": "Q316203"
       },
       {
@@ -7469,7 +7872,7 @@
         "id": "Q638959"
       },
       {
-        "goals": 1,
+        "goals": 3,
         "id": "Q314238"
       },
       {
@@ -7485,7 +7888,7 @@
         "id": "Q312515"
       },
       {
-        "goals": 2,
+        "goals": 3,
         "id": "Q708042"
       },
       {
@@ -7516,11 +7919,15 @@
         "id": "Q75857"
       },
       {
+        "goals": 1,
+        "id": "Q315641"
+      },
+      {
         "goals": 2,
         "id": "Q193024"
       },
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q351463"
       },
       {
@@ -7530,6 +7937,10 @@
       {
         "goals": 2,
         "id": "Q519543"
+      },
+      {
+        "goals": 1,
+        "id": "Q161038"
       }
     ],
     "Q4512": [
@@ -7609,7 +8020,7 @@
         "id": "Q150484"
       },
       {
-        "goals": 4,
+        "goals": 6,
         "id": "Q294467"
       },
       {
@@ -7636,7 +8047,7 @@
         "id": "Q107796"
       },
       {
-        "goals": 6,
+        "goals": 7,
         "id": "Q109428"
       },
       {
@@ -7644,11 +8055,11 @@
         "id": "Q160384"
       },
       {
-        "goals": 2,
+        "goals": 3,
         "id": "Q313520"
       },
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q105887"
       },
       {

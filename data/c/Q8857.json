@@ -4,9 +4,9 @@
   "headToHead": {
     "Q10286": {
       "d": 11,
-      "ga": 26,
+      "ga": 27,
       "gf": 40,
-      "l": 4,
+      "l": 5,
       "matches": [
         {
           "date": null,
@@ -137,10 +137,15 @@
           "date": "2016-08-19",
           "key": "es-2016-Q8857-Q10286",
           "score": "1–1"
+        },
+        {
+          "date": "2026-11-22",
+          "key": "es-2026-Q10286-Q8857",
+          "score": "1–0"
         }
       ],
-      "outcomes": "dwwwwwddwwdlwwddlldddwwldd",
-      "p": 26,
+      "outcomes": "dwwwwwddwwdlwwddlldddwwlddl",
+      "p": 27,
       "w": 11
     },
     "Q10300": {
@@ -2318,9 +2323,9 @@
     },
     "Q8687": {
       "d": 11,
-      "ga": 44,
-      "gf": 42,
-      "l": 12,
+      "ga": 48,
+      "gf": 45,
+      "l": 13,
       "matches": [
         {
           "date": null,
@@ -2491,10 +2496,15 @@
           "date": "2017-09-23",
           "key": "es-2017-Q8857-Q8687",
           "score": "3–3"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "es-2026-Q8857-Q8687",
+          "score": "3–4"
         }
       ],
-      "outcomes": "dlwwlldwlwlwwwldddddlwdwlldwdllwld",
-      "p": 34,
+      "outcomes": "dlwwlldwlwlwwwldddddlwdwlldwdllwldl",
+      "p": 35,
       "w": 11
     },
     "Q8701": {
@@ -3734,7 +3744,7 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
       "position": 20,
       "season": "es-2026"
@@ -3892,6 +3902,11 @@
     },
     {
       "goals": 7,
+      "name": "Adrián Niño",
+      "player": "Q117847874"
+    },
+    {
+      "goals": 7,
       "name": "ジュリオ セーザル クレメンテ バチスタ",
       "player": "Q204895"
     },
@@ -3929,11 +3944,6 @@
       "goals": 6,
       "name": "Eliseu",
       "player": "Q72802"
-    },
-    {
-      "goals": 5,
-      "name": "Adrián Niño",
-      "player": "Q117847874"
     },
     {
       "goals": 5,
@@ -4184,6 +4194,11 @@
       "goals": 1,
       "name": "Vicente Valcarce",
       "player": "Q3825396"
+    },
+    {
+      "goals": 1,
+      "name": "イェンス カユステ",
+      "player": "Q42393774"
     },
     {
       "goals": 1,

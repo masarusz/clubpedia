@@ -2642,7 +2642,7 @@
     "Q19580": {
       "d": 7,
       "ga": 21,
-      "gf": 32,
+      "gf": 35,
       "l": 3,
       "matches": [
         {
@@ -2734,11 +2734,16 @@
           "date": "2000-09-09",
           "key": "en-2000-Q19580-Q1128631",
           "score": "0–0"
+        },
+        {
+          "date": "2026-11-28",
+          "key": "en-2026-Q1128631-Q19580",
+          "score": "3–0"
         }
       ],
-      "outcomes": "ddwwwlwdllddwdwwwd",
-      "p": 18,
-      "w": 8
+      "outcomes": "ddwwwlwdllddwdwwwdw",
+      "p": 19,
+      "w": 9
     },
     "Q19601": {
       "d": 2,
@@ -3210,8 +3215,8 @@
     },
     "Q9616": {
       "d": 10,
-      "ga": 35,
-      "gf": 39,
+      "ga": 36,
+      "gf": 43,
       "l": 12,
       "matches": [
         {
@@ -3373,11 +3378,16 @@
           "date": "2026-02-10",
           "key": "en-2025-Q9616-Q1128631",
           "score": "2–2"
+        },
+        {
+          "date": "2026-11-21",
+          "key": "en-2026-Q9616-Q1128631",
+          "score": "1–4"
         }
       ],
-      "outcomes": "dlwdlwwlwdwddllwwddlwldldlllwlwd",
-      "p": 32,
-      "w": 10
+      "outcomes": "dlwdlwwlwdwddllwwddlwldldlllwlwdw",
+      "p": 33,
+      "w": 11
     },
     "Q9617": {
       "d": 5,
@@ -3629,9 +3639,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 9,
+      "position": 7,
       "season": "en-2026"
     },
     {
@@ -3747,14 +3757,14 @@
       "player": "Q22087109"
     },
     {
+      "goals": 20,
+      "name": "ドミニク キャルバート＝ルーウィン",
+      "player": "Q19956709"
+    },
+    {
       "goals": 19,
       "name": "マイケル ブリッジス",
       "player": "Q1028220"
-    },
-    {
-      "goals": 18,
-      "name": "ドミニク キャルバート＝ルーウィン",
-      "player": "Q19956709"
     },
     {
       "goals": 18,
@@ -3782,7 +3792,7 @@
       "player": "Q184612"
     },
     {
-      "goals": 10,
+      "goals": 12,
       "name": "ノア オカフォー",
       "player": "Q55286732"
     },
@@ -3795,6 +3805,11 @@
       "goals": 8,
       "name": "スチュアート ダラス",
       "player": "Q3976225"
+    },
+    {
+      "goals": 6,
+      "name": "ブレンデン アーロンソン",
+      "player": "Q33129609"
     },
     {
       "goals": 6,
@@ -3828,11 +3843,6 @@
     },
     {
       "goals": 5,
-      "name": "ブレンデン アーロンソン",
-      "player": "Q33129609"
-    },
-    {
-      "goals": 5,
       "name": "David Hopkin",
       "player": "Q679285"
     },
@@ -3855,6 +3865,11 @@
       "goals": 4,
       "name": "ブライアン ディーン",
       "player": "Q2703910"
+    },
+    {
+      "goals": 4,
+      "name": "ショーン ロングスタッフ",
+      "player": "Q28542599"
     },
     {
       "goals": 4,
@@ -3905,11 +3920,6 @@
       "goals": 3,
       "name": "ラスムス クリステンセン",
       "player": "Q27064176"
-    },
-    {
-      "goals": 3,
-      "name": "田中碧",
-      "player": "Q27920148"
     },
     {
       "goals": 3,
@@ -3973,8 +3983,8 @@
     },
     {
       "goals": 2,
-      "name": "ショーン ロングスタッフ",
-      "player": "Q28542599"
+      "name": "田中碧",
+      "player": "Q27920148"
     },
     {
       "goals": 2,

@@ -535,9 +535,9 @@
     },
     "Q185163": {
       "d": 3,
-      "ga": 24,
-      "gf": 16,
-      "l": 9,
+      "ga": 28,
+      "gf": 17,
+      "l": 10,
       "matches": [
         {
           "date": "2002-09-21",
@@ -618,10 +618,15 @@
           "date": "2023-04-30",
           "key": "fr-2022-Q501693-Q185163",
           "score": "0–1"
+        },
+        {
+          "date": null,
+          "key": "fr-2026-Q185163-Q501693",
+          "score": "4–1"
         }
       ],
-      "outcomes": "lwdllwldldwllwll",
-      "p": 16,
+      "outcomes": "lwdllwldldwllwlll",
+      "p": 17,
       "w": 4
     },
     "Q191843": {
@@ -1833,8 +1838,8 @@
     },
     "Q328658": {
       "d": 1,
-      "ga": 5,
-      "gf": 4,
+      "ga": 6,
+      "gf": 7,
       "l": 2,
       "matches": [
         {
@@ -1856,11 +1861,16 @@
           "date": null,
           "key": "fr-2002-Q501693-Q328658",
           "score": "1–1"
+        },
+        {
+          "date": null,
+          "key": "fr-2026-Q501693-Q328658",
+          "score": "3–1"
         }
       ],
-      "outcomes": "lwld",
-      "p": 4,
-      "w": 1
+      "outcomes": "lwldw",
+      "p": 5,
+      "w": 2
     },
     "Q333838": {
       "d": 0,
@@ -2491,9 +2501,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 17,
+      "position": 15,
       "season": "fr-2026"
     },
     {

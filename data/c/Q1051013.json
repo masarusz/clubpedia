@@ -249,9 +249,9 @@
     },
     "Q218372": {
       "d": 0,
-      "ga": 1,
+      "ga": 2,
       "gf": 6,
-      "l": 0,
+      "l": 1,
       "matches": [
         {
           "date": "2026-05-03",
@@ -262,10 +262,15 @@
           "date": "2025-09-14",
           "key": "fr-2025-Q218372-Q1051013",
           "score": "1–2"
+        },
+        {
+          "date": "2026-11-27",
+          "key": "fr-2026-Q218372-Q1051013",
+          "score": "1–0"
         }
       ],
-      "outcomes": "ww",
-      "p": 2,
+      "outcomes": "wwl",
+      "p": 3,
       "w": 2
     },
     "Q221525": {
@@ -402,7 +407,7 @@
     "Q845137": {
       "d": 1,
       "ga": 1,
-      "gf": 0,
+      "gf": 4,
       "l": 1,
       "matches": [
         {
@@ -414,11 +419,16 @@
           "date": "2025-08-17",
           "key": "fr-2025-Q845137-Q1051013",
           "score": "1–0"
+        },
+        {
+          "date": "2026-11-22",
+          "key": "fr-2026-Q1051013-Q845137",
+          "score": "4–0"
         }
       ],
-      "outcomes": "dl",
-      "p": 2,
-      "w": 0
+      "outcomes": "dlw",
+      "p": 3,
+      "w": 1
     }
   },
   "id": "Q1051013",
@@ -433,9 +443,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 3,
+      "position": 2,
       "season": "fr-2026"
     },
     {
@@ -452,8 +462,13 @@
     },
     {
       "goals": 9,
-      "name": "Lassine Sinayoko",
+      "name": "ラシン シナヨコ",
       "player": "Q106457287"
+    },
+    {
+      "goals": 5,
+      "name": "ルカ コレオショ",
+      "player": "Q112130343"
     },
     {
       "goals": 5,
@@ -464,11 +479,6 @@
       "goals": 5,
       "name": "ウィレム ジュベル",
       "player": "Q40848615"
-    },
-    {
-      "goals": 4,
-      "name": "ルカ コレオショ",
-      "player": "Q112130343"
     },
     {
       "goals": 4,
@@ -491,6 +501,11 @@
       "player": "Q21621940"
     },
     {
+      "goals": 3,
+      "name": "マキシム ロペス",
+      "player": "Q26704596"
+    },
+    {
       "goals": 2,
       "name": "Samir Chergui",
       "player": "Q104745615"
@@ -504,11 +519,6 @@
       "goals": 2,
       "name": "Rudy Matondo",
       "player": "Q133842579"
-    },
-    {
-      "goals": 2,
-      "name": "マキシム ロペス",
-      "player": "Q26704596"
     },
     {
       "goals": 2,
@@ -527,6 +537,11 @@
     },
     {
       "goals": 1,
+      "name": "ディエーゴ コッポラ",
+      "player": "Q110607238"
+    },
+    {
+      "goals": 1,
       "name": "Lohann Doucet",
       "player": "Q111554243"
     },
@@ -534,6 +549,11 @@
       "goals": 1,
       "name": "Adama Camara",
       "player": "Q122460961"
+    },
+    {
+      "goals": 1,
+      "name": "Patrick Zabi",
+      "player": "Q132130306"
     },
     {
       "goals": 1,

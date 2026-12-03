@@ -144,9 +144,9 @@
     },
     "Q1543": {
       "d": 2,
-      "ga": 15,
-      "gf": 8,
-      "l": 4,
+      "ga": 20,
+      "gf": 9,
+      "l": 5,
       "matches": [
         {
           "date": "2016-05-01",
@@ -177,10 +177,15 @@
           "date": "2024-02-03",
           "key": "it-2023-Q845043-Q1543",
           "score": "2–3"
+        },
+        {
+          "date": "2026-11-22",
+          "key": "it-2026-Q1543-Q845043",
+          "score": "5–1"
         }
       ],
-      "outcomes": "dlldll",
-      "p": 6,
+      "outcomes": "dlldlll",
+      "p": 7,
       "w": 0
     },
     "Q1886": {
@@ -540,7 +545,7 @@
     "Q2693": {
       "d": 1,
       "ga": 2,
-      "gf": 3,
+      "gf": 6,
       "l": 0,
       "matches": [
         {
@@ -552,11 +557,16 @@
           "date": "2019-04-03",
           "key": "it-2018-Q845043-Q2693",
           "score": "3–2"
+        },
+        {
+          "date": null,
+          "key": "it-2026-Q845043-Q2693",
+          "score": "3–0"
         }
       ],
-      "outcomes": "dw",
-      "p": 2,
-      "w": 1
+      "outcomes": "dww",
+      "p": 3,
+      "w": 2
     },
     "Q2739": {
       "d": 0,
@@ -937,7 +947,7 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-08",
+      "asOf": "2026-11-30",
       "inProgress": true,
       "position": 6,
       "season": "it-2026"
@@ -974,7 +984,7 @@
     },
     {
       "goals": 8,
-      "name": "Antonio Raimondo",
+      "name": "アントニオ ライモンド",
       "player": "Q107999124"
     },
     {
@@ -1001,11 +1011,6 @@
       "goals": 5,
       "name": "アンドレア ピナモンティ",
       "player": "Q27981508"
-    },
-    {
-      "goals": 5,
-      "name": "Giacomo Calò",
-      "player": "Q28729626"
     },
     {
       "goals": 4,
@@ -1074,6 +1079,11 @@
     },
     {
       "goals": 1,
+      "name": "Patrizio Masini",
+      "player": "Q108691113"
+    },
+    {
+      "goals": 1,
       "name": "アリヨン イブラヒモビッチ",
       "player": "Q114288689"
     },
@@ -1101,6 +1111,11 @@
       "goals": 1,
       "name": "パオロ ギッリョーネ",
       "player": "Q27917083"
+    },
+    {
+      "goals": 1,
+      "name": "Giacomo Calò",
+      "player": "Q28729626"
     },
     {
       "goals": 1,

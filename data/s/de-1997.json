@@ -582,6 +582,7 @@
           {
             "display": "Preetz",
             "minute": "84",
+            "ownGoal": true,
             "player": "Q644091"
           }
         ],
@@ -1272,13 +1273,14 @@
             "player": "Q877106"
           },
           {
-            "display": "Scholl",
+            "display": "Stratos",
             "minute": "74",
-            "player": "Q154156"
+            "player": null
           },
           {
             "display": "Kuffour",
             "minute": "82",
+            "ownGoal": true,
             "player": "Q951342"
           }
         ]
@@ -3103,6 +3105,7 @@
           {
             "display": "Tarnat",
             "minute": "15",
+            "ownGoal": true,
             "player": "Q142283"
           },
           {
@@ -4631,21 +4634,6 @@
       "homeGoals": 2,
       "key": "de-1997-Q8466-Q15789",
       "note": null,
-      "scorers": {
-        "away": [],
-        "home": [
-          {
-            "display": "Hamann",
-            "minute": "44",
-            "player": "Q155903"
-          },
-          {
-            "display": "Hristov",
-            "minute": "85",
-            "player": "Q819582"
-          }
-        ]
-      },
       "status": "played"
     },
     {
@@ -4962,19 +4950,11 @@
     "Q105844": [
       {
         "goals": 1,
-        "id": "Q154156"
-      },
-      {
-        "goals": 1,
         "id": "Q437241"
       },
       {
         "goals": 1,
         "id": "Q877106"
-      },
-      {
-        "goals": 1,
-        "id": "Q951342"
       },
       {
         "goals": 1,
@@ -5155,10 +5135,6 @@
         "topScorerRank": 5
       },
       {
-        "goals": 1,
-        "id": "Q644091"
-      },
-      {
         "goals": 4,
         "id": "Q650214"
       },
@@ -5237,10 +5213,6 @@
       }
     ],
     "Q4512": [
-      {
-        "goals": 1,
-        "id": "Q142283"
-      },
       {
         "goals": 1,
         "id": "Q57433"
@@ -5327,10 +5299,6 @@
       },
       {
         "goals": 1,
-        "id": "Q155903"
-      },
-      {
-        "goals": 1,
         "id": "Q74506"
       },
       {
@@ -5354,7 +5322,7 @@
         "id": "Q698661"
       },
       {
-        "goals": 5,
+        "goals": 4,
         "id": "Q819582"
       },
       {

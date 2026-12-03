@@ -1,4 +1,4 @@
-import { VERSION } from './version.js?v=1.1.1';
+import { VERSION } from './version.js?v=1.2.0';
 
 const cache = new Map();
 

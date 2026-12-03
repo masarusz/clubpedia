@@ -5833,9 +5833,9 @@
     },
     "Q8780": {
       "d": 19,
-      "ga": 86,
+      "ga": 87,
       "gf": 75,
-      "l": 26,
+      "l": 27,
       "matches": [
         {
           "date": null,
@@ -6146,10 +6146,15 @@
           "date": "2026-05-13",
           "key": "es-2025-Q8780-Q8687",
           "score": "2–0"
+        },
+        {
+          "date": "2026-11-20",
+          "key": "es-2026-Q8687-Q8780",
+          "score": "0–1"
         }
       ],
-      "outcomes": "wllldldwlwddwdlldlwdwldlddwlwldlwlwldlldllwlwlwdlddlwdwdlwwdll",
-      "p": 62,
+      "outcomes": "wllldldwlwddwdlldlwdwldlddwlwldlwlwldlldllwlwlwdlddlwdwdlwwdlll",
+      "p": 63,
       "w": 17
     },
     "Q8806": {
@@ -6888,8 +6893,8 @@
     },
     "Q8857": {
       "d": 11,
-      "ga": 42,
-      "gf": 44,
+      "ga": 45,
+      "gf": 48,
       "l": 11,
       "matches": [
         {
@@ -7061,11 +7066,16 @@
           "date": "2017-09-23",
           "key": "es-2017-Q8857-Q8687",
           "score": "3–3"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "es-2026-Q8857-Q8687",
+          "score": "3–4"
         }
       ],
-      "outcomes": "dwllwwdlwlwlllwdddddwldlwwdldwwlwd",
-      "p": 34,
-      "w": 12
+      "outcomes": "dwllwwdlwlwlllwdddddwldlwwdldwwlwdw",
+      "p": 35,
+      "w": 13
     },
     "Q929753": {
       "d": 3,
@@ -7131,9 +7141,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 7,
+      "position": 8,
       "season": "es-2026"
     },
     {
@@ -7306,7 +7316,7 @@
       "player": "Q187891"
     },
     {
-      "goals": 42,
+      "goals": 43,
       "name": "オイアン サンセト",
       "player": "Q66466886"
     },
@@ -7316,7 +7326,7 @@
       "player": "Q22004701"
     },
     {
-      "goals": 34,
+      "goals": 35,
       "name": "アレックス ベレンゲル",
       "player": "Q18022026"
     },
@@ -7336,7 +7346,7 @@
       "player": "Q350684"
     },
     {
-      "goals": 24,
+      "goals": 25,
       "name": "ニコ ウィリアムズ",
       "player": "Q104414736"
     },
@@ -7594,6 +7604,11 @@
       "goals": 1,
       "name": "ベニャト プラードス",
       "player": "Q106694910"
+    },
+    {
+      "goals": 1,
+      "name": "Hugo Rincón",
+      "player": "Q107297831"
     },
     {
       "goals": 1,

@@ -908,9 +908,9 @@
       "w": 12
     },
     "Q10333": {
-      "d": 14,
-      "ga": 74,
-      "gf": 42,
+      "d": 15,
+      "ga": 75,
+      "gf": 43,
       "l": 24,
       "matches": [
         {
@@ -1152,10 +1152,15 @@
           "date": "2026-03-01",
           "key": "es-2025-Q10333-Q10286",
           "score": "1–0"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "es-2026-Q10333-Q10286",
+          "score": "1–1"
         }
       ],
-      "outcomes": "dlddlldlwllwdlwldldlwlllwddllldldlwlwdlwlllwddwl",
-      "p": 48,
+      "outcomes": "dlddlldlwllwdlwldldlwlllwddllldldlwlwdlwlllwddwld",
+      "p": 49,
       "w": 10
     },
     "Q10407": {
@@ -4957,7 +4962,7 @@
     "Q8857": {
       "d": 11,
       "ga": 40,
-      "gf": 26,
+      "gf": 27,
       "l": 11,
       "matches": [
         {
@@ -5089,11 +5094,16 @@
           "date": "2016-08-19",
           "key": "es-2016-Q8857-Q10286",
           "score": "1–1"
+        },
+        {
+          "date": "2026-11-22",
+          "key": "es-2026-Q10286-Q8857",
+          "score": "1–0"
         }
       ],
-      "outcomes": "dlllllddlldwllddwwdddllwdd",
-      "p": 26,
-      "w": 4
+      "outcomes": "dlllllddlldwllddwwdddllwddw",
+      "p": 27,
+      "w": 5
     }
   },
   "id": "Q10286",
@@ -5108,9 +5118,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 16,
+      "position": 11,
       "season": "es-2026"
     },
     {
@@ -5213,7 +5223,7 @@
   "titleCount": 0,
   "topScorers": [
     {
-      "goals": 90,
+      "goals": 91,
       "name": "アンテ ブディミル",
       "player": "Q17505049"
     },

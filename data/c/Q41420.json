@@ -339,7 +339,7 @@
     "Q101959": {
       "d": 11,
       "ga": 71,
-      "gf": 124,
+      "gf": 125,
       "l": 15,
       "matches": [
         {
@@ -651,11 +651,16 @@
           "date": "2025-12-19",
           "key": "de-2025-Q41420-Q101959",
           "score": "2–0"
+        },
+        {
+          "date": "2026-11-21",
+          "key": "de-2026-Q101959-Q41420",
+          "score": "0–1"
         }
       ],
-      "outcomes": "wwdwdddwlldlwdwwlwlwwdlwlwdwwwlwdwdwlllwwwwwwwwwwwlwlwlwwwdwlw",
-      "p": 62,
-      "w": 36
+      "outcomes": "wwdwdddwlldlwdwwlwlwwdlwlwdwwwlwdwdwlllwwwwwwwwwwwlwlwlwwwdwlww",
+      "p": 63,
+      "w": 37
     },
     "Q102720": {
       "d": 11,
@@ -910,9 +915,9 @@
     },
     "Q104761": {
       "d": 17,
-      "ga": 102,
-      "gf": 111,
-      "l": 24,
+      "ga": 104,
+      "gf": 112,
+      "l": 25,
       "matches": [
         {
           "date": null,
@@ -1253,10 +1258,15 @@
           "date": "2026-04-11",
           "key": "de-2025-Q41420-Q104761",
           "score": "0–1"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "de-2026-Q41420-Q104761",
+          "score": "1–2"
         }
       ],
-      "outcomes": "dllwdldwlwdllwldlllddwldwwlllldwwddwwldwwwdldlwwlwdwwwlwlwwlwwddwlwl",
-      "p": 68,
+      "outcomes": "dllwdldwlwdllwldlllddwldwwlllldwwddwwldwwwdldlwwlwdwwwlwlwwlwwddwlwll",
+      "p": 69,
       "w": 27
     },
     "Q104770": {
@@ -1366,12 +1376,12 @@
           "score": "2–1"
         },
         {
-          "date": null,
+          "date": "2008-10-29",
           "key": "de-2008-Q104770-Q41420",
           "score": "0–1"
         },
         {
-          "date": null,
+          "date": "2009-04-11",
           "key": "de-2008-Q41420-Q104770",
           "score": "3–1"
         },
@@ -6368,9 +6378,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 2,
+      "position": 1,
       "season": "de-2026"
     },
     {
@@ -6683,6 +6693,11 @@
       "player": "Q598387"
     },
     {
+      "goals": 13,
+      "name": "フェリックス ヌメチャ",
+      "player": "Q60889488"
+    },
+    {
       "goals": 12,
       "name": "ジェイミー バイノー＝ギッテンス",
       "player": "Q111627959"
@@ -6713,24 +6728,19 @@
       "player": "Q157584"
     },
     {
-      "goals": 11,
-      "name": "フェリックス ヌメチャ",
-      "player": "Q60889488"
-    },
-    {
       "goals": 10,
       "name": "セバスティアン ケール",
       "player": "Q141354"
     },
     {
-      "goals": 9,
-      "name": "アンドレアス メラー",
-      "player": "Q155919"
+      "goals": 10,
+      "name": "ネヴェン スボティッチ",
+      "player": "Q161038"
     },
     {
       "goals": 9,
-      "name": "ネヴェン スボティッチ",
-      "player": "Q161038"
+      "name": "アンドレアス メラー",
+      "player": "Q155919"
     },
     {
       "goals": 9,
@@ -6869,6 +6879,11 @@
     },
     {
       "goals": 4,
+      "name": "フロリアン クリンゲ",
+      "player": "Q315641"
+    },
+    {
+      "goals": 4,
       "name": "シュテファン フロイント",
       "player": "Q505864"
     },
@@ -6934,11 +6949,6 @@
     },
     {
       "goals": 3,
-      "name": "フロリアン クリンゲ",
-      "player": "Q315641"
-    },
-    {
-      "goals": 3,
       "name": "サルヴァトーレ ガンビーノ",
       "player": "Q316718"
     },
@@ -6986,6 +6996,11 @@
       "goals": 2,
       "name": "レネ トレショク",
       "player": "Q317566"
+    },
+    {
+      "goals": 2,
+      "name": "ハイナル タマーシュ",
+      "player": "Q351463"
     },
     {
       "goals": 2,
@@ -7121,11 +7136,6 @@
       "goals": 1,
       "name": "シュテファン ロイター",
       "player": "Q327285"
-    },
-    {
-      "goals": 1,
-      "name": "ハイナル タマーシュ",
-      "player": "Q351463"
     },
     {
       "goals": 1,

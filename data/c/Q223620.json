@@ -1854,8 +1854,8 @@
     },
     "Q8682": {
       "d": 2,
-      "ga": 80,
-      "gf": 22,
+      "ga": 81,
+      "gf": 24,
       "l": 25,
       "matches": [
         {
@@ -2007,11 +2007,16 @@
           "date": "2026-04-21",
           "key": "es-2025-Q8682-Q223620",
           "score": "2–1"
+        },
+        {
+          "date": "2026-11-28",
+          "key": "es-2026-Q8682-Q223620",
+          "score": "1–2"
         }
       ],
-      "outcomes": "dllwlldlllllllllwllllwllllllll",
-      "p": 30,
-      "w": 3
+      "outcomes": "dllwlldlllllllllwllllwllllllllw",
+      "p": 31,
+      "w": 4
     },
     "Q8687": {
       "d": 8,
@@ -2644,8 +2649,8 @@
     },
     "Q8760": {
       "d": 2,
-      "ga": 23,
-      "gf": 20,
+      "ga": 24,
+      "gf": 23,
       "l": 6,
       "matches": [
         {
@@ -2727,11 +2732,16 @@
           "date": "2017-09-20",
           "key": "es-2017-Q8760-Q223620",
           "score": "1–0"
+        },
+        {
+          "date": "2026-11-22",
+          "key": "es-2026-Q223620-Q8760",
+          "score": "3–1"
         }
       ],
-      "outcomes": "wdwlwllwllwwdwwl",
-      "p": 16,
-      "w": 8
+      "outcomes": "wdwlwllwllwwdwwlw",
+      "p": 17,
+      "w": 9
     },
     "Q8780": {
       "d": 7,
@@ -3332,9 +3342,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 12,
+      "position": 9,
       "season": "es-2026"
     },
     {
@@ -3406,7 +3416,7 @@
       "player": "Q134729"
     },
     {
-      "goals": 18,
+      "goals": 19,
       "name": "トニ マルティネス",
       "player": "Q7822898"
     },
@@ -3414,6 +3424,11 @@
       "goals": 16,
       "name": "エンリケ ガルシア マルティネス",
       "player": "Q1748315"
+    },
+    {
+      "goals": 15,
+      "name": "イバイ ゴメス",
+      "player": "Q194700"
     },
     {
       "goals": 15,
@@ -3427,18 +3442,13 @@
     },
     {
       "goals": 12,
-      "name": "イバイ ゴメス",
-      "player": "Q194700"
+      "name": "ルーカス ボジェ",
+      "player": "Q16297897"
     },
     {
       "goals": 11,
       "name": "カルロス ビセンテ",
       "player": "Q117006377"
-    },
-    {
-      "goals": 11,
-      "name": "ルーカス ボジェ",
-      "player": "Q16297897"
     },
     {
       "goals": 11,
@@ -3494,11 +3504,6 @@
       "goals": 8,
       "name": "マルティン アストゥディージョ",
       "player": "Q716570"
-    },
-    {
-      "goals": 6,
-      "name": "ルベン ドゥアルテ",
-      "player": "Q18764029"
     },
     {
       "goals": 6,
@@ -3587,6 +3592,11 @@
     },
     {
       "goals": 3,
+      "name": "Ángel Pérez",
+      "player": "Q134995930"
+    },
+    {
+      "goals": 3,
       "name": "フリオ サリナス",
       "player": "Q155290"
     },
@@ -3594,6 +3604,11 @@
       "goals": 3,
       "name": "ビクトル カマラサ",
       "player": "Q16208283"
+    },
+    {
+      "goals": 3,
+      "name": "ルベン ドゥアルテ",
+      "player": "Q18764029"
     },
     {
       "goals": 3,
@@ -3654,6 +3669,11 @@
       "goals": 2,
       "name": "アルバロ メドラン",
       "player": "Q16056008"
+    },
+    {
+      "goals": 2,
+      "name": "デニス スアレス フェルナンデス",
+      "player": "Q2092171"
     },
     {
       "goals": 2,
@@ -3732,11 +3752,6 @@
     },
     {
       "goals": 1,
-      "name": "Ángel Pérez",
-      "player": "Q134995930"
-    },
-    {
-      "goals": 1,
       "name": "Nan Ribera",
       "player": "Q16782536"
     },
@@ -3759,11 +3774,6 @@
       "goals": 1,
       "name": "フロリアン ルジューヌ",
       "player": "Q2070240"
-    },
-    {
-      "goals": 1,
-      "name": "デニス スアレス フェルナンデス",
-      "player": "Q2092171"
     },
     {
       "goals": 1,

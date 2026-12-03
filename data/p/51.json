@@ -149,17 +149,19 @@
     "japan": null,
     "seasons": [
       {
-        "asOf": "2026-11-08",
+        "asOf": "2026-11-30",
         "club": "Q2739",
         "goalMatches": [
           "it-2026-Q13391-Q2739",
+          "it-2026-Q2693-Q2739",
           "it-2026-Q2739-Q1900",
+          "it-2026-Q2739-Q8603",
           "it-2026-Q2798-Q2739"
         ],
-        "goals": 3,
+        "goals": 5,
         "inProgress": true,
         "league": "it",
-        "recordedGoals": 3,
+        "recordedGoals": 5,
         "season": "it-2026",
         "topScorerRank": null
       }
@@ -347,7 +349,7 @@
     },
     "seasons": [
       {
-        "asOf": "2026-11-09",
+        "asOf": "2026-11-30",
         "club": "Q9653",
         "goalMatches": [
           "en-2026-Q18656-Q9653"
@@ -1180,15 +1182,16 @@
         "topScorerRank": null
       },
       {
-        "asOf": "2026-11-09",
+        "asOf": "2026-11-30",
         "club": "Q18741",
         "goalMatches": [
-          "en-2026-Q18656-Q18741"
+          "en-2026-Q18656-Q18741",
+          "en-2026-Q18741-Q9653"
         ],
-        "goals": 1,
+        "goals": 2,
         "inProgress": true,
         "league": "en",
-        "recordedGoals": 1,
+        "recordedGoals": 2,
         "season": "en-2026",
         "topScorerRank": null
       }
@@ -2021,11 +2024,12 @@
       {
         "club": "Q104761",
         "goalMatches": [
+          "de-2008-Q104761-Q104770",
           "de-2008-Q4512-Q104761"
         ],
-        "goals": 1,
+        "goals": 2,
         "league": "de",
-        "recordedGoals": 1,
+        "recordedGoals": 2,
         "season": "de-2008",
         "topScorerRank": null
       },
@@ -3895,15 +3899,30 @@
       {
         "club": "Q18711",
         "goalMatches": [
+          "en-2002-Q18711-Q18708"
+        ],
+        "goals": 1,
+        "league": "en",
+        "recordedGoals": 1,
+        "season": "en-2002",
+        "topScorerRank": null
+      },
+      {
+        "club": "Q18711",
+        "goalMatches": [
+          "en-2003-Q18711-Q1128631",
+          "en-2003-Q18711-Q18708",
           "en-2003-Q18711-Q18741",
           "en-2003-Q18711-Q50602",
           "en-2003-Q18732-Q18711",
           "en-2003-Q19446-Q18711",
+          "en-2003-Q19500-Q18711",
+          "en-2003-Q19500-Q18711",
           "en-2003-Q50602-Q18711"
         ],
         "goals": 16,
         "league": "en",
-        "recordedGoals": 5,
+        "recordedGoals": 9,
         "season": "en-2003",
         "topScorerRank": 6
       },
@@ -6785,19 +6804,19 @@
         "topScorerRank": null
       },
       {
-        "asOf": "2026-11-08",
+        "asOf": "2026-11-30",
         "club": "Q1900",
         "goalMatches": [
           "it-2026-Q1886-Q1900",
           "it-2026-Q1900-Q1422",
           "it-2026-Q2739-Q1900"
         ],
-        "goals": 5,
+        "goals": 3,
         "inProgress": true,
         "league": "it",
         "recordedGoals": 3,
         "season": "it-2026",
-        "topScorerRank": 6
+        "topScorerRank": null
       }
     ]
   },

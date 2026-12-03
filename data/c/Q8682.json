@@ -3296,9 +3296,9 @@
     },
     "Q223620": {
       "d": 2,
-      "ga": 22,
-      "gf": 80,
-      "l": 3,
+      "ga": 24,
+      "gf": 81,
+      "l": 4,
       "matches": [
         {
           "date": "1998-11-08",
@@ -3449,10 +3449,15 @@
           "date": "2026-04-21",
           "key": "es-2025-Q8682-Q223620",
           "score": "2–1"
+        },
+        {
+          "date": "2026-11-28",
+          "key": "es-2026-Q8682-Q223620",
+          "score": "1–2"
         }
       ],
-      "outcomes": "dwwlwwdwwwwwwwwwlwwwwlwwwwwwww",
-      "p": 30,
+      "outcomes": "dwwlwwdwwwwwwwwwlwwwwlwwwwwwwwl",
+      "p": 31,
       "w": 25
     },
     "Q257984": {
@@ -5408,8 +5413,8 @@
     },
     "Q8749": {
       "d": 6,
-      "ga": 62,
-      "gf": 124,
+      "ga": 63,
+      "gf": 126,
       "l": 11,
       "matches": [
         {
@@ -5691,11 +5696,16 @@
           "date": "2026-03-06",
           "key": "es-2025-Q8749-Q8682",
           "score": "1–2"
+        },
+        {
+          "date": "2026-11-21",
+          "key": "es-2026-Q8682-Q8749",
+          "score": "2–1"
         }
       ],
-      "outcomes": "wdwlwwwdwlwlllwlwldwdwwwlwlwwwwlwwwwwwwdwwdwwwwwwwwwwwlw",
-      "p": 56,
-      "w": 39
+      "outcomes": "wdwlwwwdwlwlllwlwldwdwwwlwlwwwwlwwwwwwwdwwdwwwwwwwwwwwlww",
+      "p": 57,
+      "w": 40
     },
     "Q8760": {
       "d": 8,
@@ -7248,9 +7258,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 2,
+      "position": 3,
       "season": "es-2026"
     },
     {
@@ -7428,7 +7438,7 @@
       "player": "Q529207"
     },
     {
-      "goals": 69,
+      "goals": 70,
       "name": "キリアン エムバペ",
       "player": "Q21621995"
     },
@@ -7453,14 +7463,14 @@
       "player": "Q45626"
     },
     {
-      "goals": 38,
-      "name": "グティ",
-      "player": "Q194461"
+      "goals": 39,
+      "name": "ジュード ベリンガム",
+      "player": "Q66241169"
     },
     {
       "goals": 38,
-      "name": "ジュード ベリンガム",
-      "player": "Q66241169"
+      "name": "グティ",
+      "player": "Q194461"
     },
     {
       "goals": 37,
@@ -7789,6 +7799,11 @@
     },
     {
       "goals": 3,
+      "name": "カルロス エスピ",
+      "player": "Q124636010"
+    },
+    {
+      "goals": 3,
       "name": "ヤン ディオマンデ",
       "player": "Q133698867"
     },
@@ -7856,11 +7871,6 @@
       "goals": 2,
       "name": "ラウール アセンシオ",
       "player": "Q122583363"
-    },
-    {
-      "goals": 2,
-      "name": "カルロス エスピ",
-      "player": "Q124636010"
     },
     {
       "goals": 2,

@@ -4201,7 +4201,7 @@
     "Q8687": {
       "d": 19,
       "ga": 75,
-      "gf": 86,
+      "gf": 87,
       "l": 17,
       "matches": [
         {
@@ -4513,11 +4513,16 @@
           "date": "2026-05-13",
           "key": "es-2025-Q8780-Q8687",
           "score": "2–0"
+        },
+        {
+          "date": "2026-11-20",
+          "key": "es-2026-Q8687-Q8780",
+          "score": "0–1"
         }
       ],
-      "outcomes": "lwwwdwdlwlddldwwdwldlwdwddlwlwdwlwlwdwwdwwlwlwldwddwldldwlldww",
-      "p": 62,
-      "w": 26
+      "outcomes": "lwwwdwdlwlddldwwdwldlwdwddlwlwdwlwlwdwwdwwlwlwldwddwldldwlldwww",
+      "p": 63,
+      "w": 27
     },
     "Q8701": {
       "d": 16,
@@ -6522,9 +6527,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 13,
+      "position": 12,
       "season": "es-2026"
     },
     {
@@ -6685,7 +6690,7 @@
       "player": "Q641387"
     },
     {
-      "goals": 19,
+      "goals": 20,
       "name": "ロベルト フェルナンデス",
       "player": "Q108120357"
     },
@@ -6746,6 +6751,11 @@
     },
     {
       "goals": 9,
+      "name": "レアンドロ カブレラ",
+      "player": "Q2299030"
+    },
+    {
+      "goals": 9,
       "name": "ワルテル パンディアーニ",
       "player": "Q316778"
     },
@@ -6763,11 +6773,6 @@
       "goals": 8,
       "name": "エンリケ ガルシア マルティネス",
       "player": "Q1748315"
-    },
-    {
-      "goals": 8,
-      "name": "レアンドロ カブレラ",
-      "player": "Q2299030"
     },
     {
       "goals": 8,

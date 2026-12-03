@@ -963,9 +963,9 @@
     },
     "Q8701": {
       "d": 1,
-      "ga": 21,
-      "gf": 6,
-      "l": 9,
+      "ga": 24,
+      "gf": 8,
+      "l": 10,
       "matches": [
         {
           "date": "2013-12-01",
@@ -1026,10 +1026,15 @@
           "date": "2025-08-23",
           "key": "es-2025-Q8701-Q10512",
           "score": "1–1"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "es-2026-Q10512-Q8701",
+          "score": "2–3"
         }
       ],
-      "outcomes": "llllllllwlwd",
-      "p": 12,
+      "outcomes": "llllllllwlwdl",
+      "p": 13,
       "w": 2
     },
     "Q8723": {
@@ -1389,9 +1394,9 @@
       "w": 1
     },
     "Q8823": {
-      "d": 4,
-      "ga": 11,
-      "gf": 10,
+      "d": 5,
+      "ga": 12,
+      "gf": 11,
       "l": 3,
       "matches": [
         {
@@ -1443,10 +1448,15 @@
           "date": "2026-01-23",
           "key": "es-2025-Q8823-Q10512",
           "score": "3–2"
+        },
+        {
+          "date": "2026-11-23",
+          "key": "es-2026-Q8823-Q10512",
+          "score": "1–1"
         }
       ],
-      "outcomes": "dlwdwddlwl",
-      "p": 10,
+      "outcomes": "dlwdwddlwld",
+      "p": 11,
       "w": 3
     },
     "Q8835": {
@@ -1534,9 +1544,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 18,
+      "position": 19,
       "season": "es-2026"
     },
     {
@@ -1627,6 +1637,16 @@
       "player": "Q85760768"
     },
     {
+      "goals": 6,
+      "name": "アレハンドロ グリマルド",
+      "player": "Q921324"
+    },
+    {
+      "goals": 6,
+      "name": "アレックス バエナ",
+      "player": "Q97404267"
+    },
+    {
       "goals": 5,
       "name": "エセキエル ポンセ",
       "player": "Q16554916"
@@ -1645,6 +1665,11 @@
       "goals": 4,
       "name": "ビクトル ロドリゲス",
       "player": "Q4351152"
+    },
+    {
+      "goals": 3,
+      "name": "Martim Neto",
+      "player": "Q106475413"
     },
     {
       "goals": 3,
@@ -1668,11 +1693,6 @@
     },
     {
       "goals": 2,
-      "name": "Martim Neto",
-      "player": "Q106475413"
-    },
-    {
-      "goals": 2,
       "name": "Marc Aguado",
       "player": "Q112264609"
     },
@@ -1685,6 +1705,11 @@
       "goals": 2,
       "name": "ハビ マルケス",
       "player": "Q1188833"
+    },
+    {
+      "goals": 2,
+      "name": "Buba Sangaré",
+      "player": "Q123701208"
     },
     {
       "goals": 2,
@@ -1763,6 +1788,11 @@
     },
     {
       "goals": 1,
+      "name": "Roy Revivo",
+      "player": "Q116213056"
+    },
+    {
+      "goals": 1,
       "name": "Rodri Mendoza",
       "player": "Q122910207"
     },
@@ -1770,11 +1800,6 @@
       "goals": 1,
       "name": "Adam Boayar",
       "player": "Q123349896"
-    },
-    {
-      "goals": 1,
-      "name": "Buba Sangaré",
-      "player": "Q123701208"
     },
     {
       "goals": 1,
