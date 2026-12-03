@@ -784,9 +784,9 @@
     },
     "Q10333": {
       "d": 12,
-      "ga": 63,
+      "ga": 64,
       "gf": 34,
-      "l": 18,
+      "l": 19,
       "matches": [
         {
           "date": null,
@@ -977,10 +977,15 @@
           "date": null,
           "key": "es-2025-Q10333-Q10300",
           "score": "1–1"
+        },
+        {
+          "date": "2026-11-21",
+          "key": "es-2026-Q10300-Q10333",
+          "score": "0–1"
         }
       ],
-      "outcomes": "lldlwlwlllldwllllllwwldlddwlddwdlddwdd",
-      "p": 38,
+      "outcomes": "lldlwlwlllldwllllllwwldlddwlddwdlddwddl",
+      "p": 39,
       "w": 8
     },
     "Q10407": {
@@ -2990,7 +2995,7 @@
     "Q8723": {
       "d": 12,
       "ga": 41,
-      "gf": 34,
+      "gf": 35,
       "l": 11,
       "matches": [
         {
@@ -3142,11 +3147,16 @@
           "date": null,
           "key": "es-2025-Q8723-Q10300",
           "score": "1–1"
+        },
+        {
+          "date": "2026-11-28",
+          "key": "es-2026-Q8723-Q10300",
+          "score": "0–1"
         }
       ],
-      "outcomes": "ldlllddldwwwwwwdlddldlllwldddd",
-      "p": 30,
-      "w": 7
+      "outcomes": "ldlllddldwwwwwwdlddldlllwlddddw",
+      "p": 31,
+      "w": 8
     },
     "Q8749": {
       "d": 11,
@@ -4215,7 +4225,7 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
       "position": 14,
       "season": "es-2026"
@@ -4340,14 +4350,14 @@
       "player": "Q350982"
     },
     {
-      "goals": 14,
-      "name": "アントン ポルスター",
-      "player": "Q311520"
+      "goals": 15,
+      "name": "ホルヘ デ フルートス",
+      "player": "Q65159565"
     },
     {
       "goals": 14,
-      "name": "ホルヘ デ フルートス",
-      "player": "Q65159565"
+      "name": "アントン ポルスター",
+      "player": "Q311520"
     },
     {
       "goals": 12,
@@ -4420,6 +4430,11 @@
       "player": "Q309890"
     },
     {
+      "goals": 8,
+      "name": "パテ シス",
+      "player": "Q67089591"
+    },
+    {
       "goals": 7,
       "name": "ベベ",
       "player": "Q299450"
@@ -4428,11 +4443,6 @@
       "goals": 7,
       "name": "ジエゴ コスタ",
       "player": "Q459707"
-    },
-    {
-      "goals": 7,
-      "name": "パテ シス",
-      "player": "Q67089591"
     },
     {
       "goals": 6,

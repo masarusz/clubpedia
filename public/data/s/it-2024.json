@@ -4644,10 +4644,37 @@
     {
       "away": "Q631",
       "awayGoals": 2,
+      "date": "2024-08-17",
       "home": "Q2074",
       "homeGoals": 2,
       "key": "it-2024-Q2074-Q631",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Thuram",
+            "minute": "30",
+            "player": "Q19903718"
+          },
+          {
+            "display": "Thuram",
+            "minute": "84",
+            "player": "Q19903718"
+          }
+        ],
+        "home": [
+          {
+            "display": "Vogliacco",
+            "minute": "20",
+            "player": "Q59656067"
+          },
+          {
+            "display": "Messias",
+            "minute": "90+5",
+            "player": "Q69691627"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -9081,10 +9108,37 @@
     {
       "away": "Q1900",
       "awayGoals": 1,
+      "date": "2025-04-12",
       "home": "Q631",
       "homeGoals": 3,
       "key": "it-2024-Q631-Q1900",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Piccoli",
+            "minute": "48",
+            "player": "Q63244084"
+          }
+        ],
+        "home": [
+          {
+            "display": "Arnautović",
+            "minute": "13",
+            "player": "Q313575"
+          },
+          {
+            "display": "L. Martínez",
+            "minute": "26",
+            "player": "Q21484126"
+          },
+          {
+            "display": "Bisseck",
+            "minute": "55",
+            "player": "Q43769705"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -9123,6 +9177,7 @@
     {
       "away": "Q2074",
       "awayGoals": 0,
+      "date": "2025-02-22",
       "home": "Q631",
       "homeGoals": 1,
       "key": "it-2024-Q631-Q2074",
@@ -9195,10 +9250,38 @@
     {
       "away": "Q2693",
       "awayGoals": 1,
+      "date": "2024-12-06",
       "home": "Q631",
       "homeGoals": 3,
       "key": "it-2024-Q631-Q2693",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Darmian",
+            "minute": "81",
+            "ownGoal": true,
+            "player": "Q44788"
+          }
+        ],
+        "home": [
+          {
+            "display": "Dimarco",
+            "minute": "40",
+            "player": "Q20204829"
+          },
+          {
+            "display": "Barella",
+            "minute": "53",
+            "player": "Q20090225"
+          },
+          {
+            "display": "Thuram",
+            "minute": "66",
+            "player": "Q19903718"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -9765,10 +9848,31 @@
     {
       "away": "Q631",
       "awayGoals": 3,
+      "date": "2024-10-30",
       "home": "Q6703",
       "homeGoals": 0,
       "key": "it-2024-Q6703-Q631",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Frattesi",
+            "minute": "50",
+            "player": "Q55366763"
+          },
+          {
+            "display": "Frattesi",
+            "minute": "67",
+            "player": "Q55366763"
+          },
+          {
+            "display": "L. Martínez",
+            "minute": "79",
+            "player": "Q21484126"
+          }
+        ],
+        "home": []
+      },
       "status": "played"
     },
     {
@@ -10668,7 +10772,7 @@
         "id": "Q20949250"
       },
       {
-        "goals": 8,
+        "goals": 9,
         "id": "Q63244084"
       },
       {
@@ -10793,6 +10897,10 @@
         "id": "Q27981508"
       },
       {
+        "goals": 1,
+        "id": "Q69691627"
+      },
+      {
         "goals": 3,
         "id": "Q39161128"
       },
@@ -10821,7 +10929,7 @@
         "id": "Q108200391"
       },
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q59656067"
       },
       {
@@ -11316,7 +11424,7 @@
     ],
     "Q631": [
       {
-        "goals": 2,
+        "goals": 3,
         "id": "Q313575"
       },
       {
@@ -11349,7 +11457,7 @@
         "id": "Q195953"
       },
       {
-        "goals": 2,
+        "goals": 3,
         "id": "Q20090225"
       },
       {
@@ -11362,11 +11470,11 @@
         "id": "Q28561068"
       },
       {
-        "goals": 3,
+        "goals": 4,
         "id": "Q20204829"
       },
       {
-        "goals": 1,
+        "goals": 3,
         "id": "Q55366763"
       },
       {
@@ -11378,7 +11486,7 @@
         "id": "Q56223006"
       },
       {
-        "goals": 2,
+        "goals": 3,
         "id": "Q43769705"
       }
     ],
@@ -11442,6 +11550,10 @@
         "id": "Q97448204"
       },
       {
+        "goals": 1,
+        "id": "Q110607238"
+      },
+      {
         "goals": 6,
         "id": "Q99345848"
       },
@@ -11460,10 +11572,6 @@
       {
         "goals": 1,
         "id": "Q50133010"
-      },
-      {
-        "goals": 1,
-        "id": "Q110607238"
       },
       {
         "goals": 1,
@@ -11503,7 +11611,7 @@
       "l": 4,
       "points": 82,
       "position": 1,
-      "result": "Qualification for the Champions League league phase",
+      "result": "Champions League league phase",
       "sourceTitle": "SSC Napoli",
       "status": "C",
       "w": 24
@@ -11518,7 +11626,7 @@
       "l": 5,
       "points": 81,
       "position": 2,
-      "result": "Qualification for the Champions League league phase",
+      "result": "Champions League league phase",
       "sourceTitle": "Inter Milan",
       "status": null,
       "w": 24
@@ -11533,7 +11641,7 @@
       "l": 8,
       "points": 74,
       "position": 3,
-      "result": "Qualification for the Champions League league phase",
+      "result": "Champions League league phase",
       "sourceTitle": "Atalanta BC",
       "status": null,
       "w": 22
@@ -11548,7 +11656,7 @@
       "l": 4,
       "points": 70,
       "position": 4,
-      "result": "Qualification for the Champions League league phase",
+      "result": "Champions League league phase",
       "sourceTitle": "Juventus FC",
       "status": null,
       "w": 18
@@ -11563,7 +11671,7 @@
       "l": 9,
       "points": 69,
       "position": 5,
-      "result": "Qualification for the Europa League league phase",
+      "result": "Europa League league phase",
       "sourceTitle": "AS Roma",
       "status": null,
       "w": 20
@@ -11578,7 +11686,7 @@
       "l": 11,
       "points": 65,
       "position": 6,
-      "result": "Qualification for the Conference League play-off round",
+      "result": "Conference League play-off round",
       "sourceTitle": "ACF Fiorentina",
       "status": null,
       "w": 19
@@ -11623,7 +11731,7 @@
       "l": 8,
       "points": 62,
       "position": 9,
-      "result": "Qualification for the Europa League league phase",
+      "result": "Europa League league phase",
       "sourceTitle": "Bologna FC 1909",
       "status": null,
       "w": 16

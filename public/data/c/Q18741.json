@@ -2649,7 +2649,7 @@
     "Q18739": {
       "d": 7,
       "ga": 32,
-      "gf": 59,
+      "gf": 61,
       "l": 6,
       "matches": [
         {
@@ -2821,11 +2821,16 @@
           "date": "2026-01-04",
           "key": "en-2025-Q18741-Q18739",
           "score": "1–1"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "en-2026-Q18739-Q18741",
+          "score": "0–2"
         }
       ],
-      "outcomes": "wwlwwwwwlwdwlwdllwwddwwwwwdwwwdwld",
-      "p": 34,
-      "w": 21
+      "outcomes": "wwlwwwwwlwdwlwdllwwddwwwwwdwwwdwldw",
+      "p": 35,
+      "w": 22
     },
     "Q18744": {
       "d": 11,
@@ -7063,7 +7068,7 @@
     "Q9653": {
       "d": 3,
       "ga": 18,
-      "gf": 20,
+      "gf": 22,
       "l": 5,
       "matches": [
         {
@@ -7125,11 +7130,16 @@
           "date": "2025-02-22",
           "key": "en-2024-Q9653-Q18741",
           "score": "1–4"
+        },
+        {
+          "date": "2026-11-21",
+          "key": "en-2026-Q18741-Q9653",
+          "score": "2–0"
         }
       ],
-      "outcomes": "ldddwwwllllw",
-      "p": 12,
-      "w": 4
+      "outcomes": "ldddwwwllllww",
+      "p": 13,
+      "w": 5
     }
   },
   "id": "Q18741",
@@ -7144,9 +7154,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 11,
+      "position": 8,
       "season": "en-2026"
     },
     {
@@ -7395,6 +7405,11 @@
     },
     {
       "goals": 16,
+      "name": "ジェームズ マディソン",
+      "player": "Q17517177"
+    },
+    {
+      "goals": 16,
       "name": "ジャーメイン ジェナス",
       "player": "Q296621"
     },
@@ -7415,8 +7430,8 @@
     },
     {
       "goals": 14,
-      "name": "ジェームズ マディソン",
-      "player": "Q17517177"
+      "name": "ドミニク ソランケ",
+      "player": "Q18336397"
     },
     {
       "goals": 14,
@@ -7427,11 +7442,6 @@
       "goals": 14,
       "name": "Mido",
       "player": "Q294387"
-    },
-    {
-      "goals": 13,
-      "name": "ドミニク ソランケ",
-      "player": "Q18336397"
     },
     {
       "goals": 13,
@@ -7902,6 +7912,11 @@
       "goals": 1,
       "name": "フレイザー キャンベル",
       "player": "Q126181"
+    },
+    {
+      "goals": 1,
+      "name": "ルカ ウィリアムズ＝バーネット",
+      "player": "Q133455007"
     },
     {
       "goals": 1,

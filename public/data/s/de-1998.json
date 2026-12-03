@@ -374,7 +374,7 @@
           {
             "display": "Jörgen Pettersson",
             "minute": "10",
-            "player": null
+            "player": "Q177434"
           },
           {
             "display": "Matthias Hagner",
@@ -828,6 +828,7 @@
     {
       "away": "Q32494",
       "awayGoals": 1,
+      "date": "1999-03-19",
       "home": "Q104761",
       "homeGoals": 1,
       "key": "de-1998-Q104761-Q32494",
@@ -2352,7 +2353,7 @@
           {
             "display": "Andreas Müller",
             "minute": "47",
-            "player": null
+            "player": "Q75946"
           },
           {
             "display": "Youri Mulder",
@@ -3427,6 +3428,7 @@
           {
             "display": "Marco Kurz",
             "minute": "90",
+            "ownGoal": true,
             "player": "Q65976"
           }
         ]
@@ -3495,7 +3497,7 @@
           {
             "display": "Markus Kurth",
             "minute": "69",
-            "player": null
+            "player": "Q1802518"
           }
         ],
         "home": [
@@ -3521,6 +3523,33 @@
       "homeGoals": 1,
       "key": "de-1998-Q32494-Q15789",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Yves Eigenrauch",
+            "minute": "3",
+            "ownGoal": true,
+            "player": "Q531694"
+          },
+          {
+            "display": "Basler",
+            "minute": "40",
+            "player": "Q366109"
+          },
+          {
+            "display": "Jancker",
+            "minute": "65",
+            "player": "Q170150"
+          }
+        ],
+        "home": [
+          {
+            "display": "René Eijkelkamp",
+            "minute": "20",
+            "player": "Q590811"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -4596,7 +4625,7 @@
           {
             "display": "Saša Marković",
             "minute": "81",
-            "player": null
+            "player": "Q3474886"
           }
         ]
       },
@@ -5448,7 +5477,7 @@
         "id": "Q98095"
       },
       {
-        "goals": 2,
+        "goals": 3,
         "id": "Q177434"
       },
       {
@@ -5758,7 +5787,7 @@
         "topScorerRank": 5
       },
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q1802518"
       },
       {
@@ -5805,7 +5834,7 @@
         "id": "Q163040"
       },
       {
-        "goals": 4,
+        "goals": 5,
         "id": "Q366109"
       },
       {
@@ -5849,6 +5878,10 @@
       },
       {
         "goals": 1,
+        "id": "Q75946"
+      },
+      {
+        "goals": 1,
         "id": "Q551610"
       },
       {
@@ -5872,7 +5905,7 @@
         "id": "Q323193"
       },
       {
-        "goals": 4,
+        "goals": 5,
         "id": "Q590811"
       },
       {
@@ -5882,10 +5915,6 @@
       {
         "goals": 3,
         "id": "Q1670995"
-      },
-      {
-        "goals": 1,
-        "id": "Q65976"
       },
       {
         "goals": 2,
@@ -6024,6 +6053,10 @@
       {
         "goals": 1,
         "id": "Q1789277"
+      },
+      {
+        "goals": 1,
+        "id": "Q3474886"
       },
       {
         "goals": 1,

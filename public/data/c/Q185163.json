@@ -4352,9 +4352,9 @@
     },
     "Q483020": {
       "d": 11,
-      "ga": 90,
-      "gf": 48,
-      "l": 28,
+      "ga": 93,
+      "gf": 50,
+      "l": 29,
       "matches": [
         {
           "date": null,
@@ -4620,10 +4620,15 @@
           "date": "2025-11-01",
           "key": "fr-2025-Q483020-Q185163",
           "score": "1–0"
+        },
+        {
+          "date": "2026-11-21",
+          "key": "fr-2026-Q185163-Q483020",
+          "score": "2–3"
         }
       ],
-      "outcomes": "lwllllddlddlwwwdwwwlwwlddlwlllllllwdllldlllwdlllwdwll",
-      "p": 53,
+      "outcomes": "lwllllddlddlwwwdwwwlwwlddlwlllllllwdllldlllwdlllwdwlll",
+      "p": 54,
       "w": 14
     },
     "Q48911": {
@@ -4804,8 +4809,8 @@
     },
     "Q501693": {
       "d": 3,
-      "ga": 16,
-      "gf": 24,
+      "ga": 17,
+      "gf": 28,
       "l": 4,
       "matches": [
         {
@@ -4887,11 +4892,16 @@
           "date": "2023-04-30",
           "key": "fr-2022-Q501693-Q185163",
           "score": "0–1"
+        },
+        {
+          "date": null,
+          "key": "fr-2026-Q185163-Q501693",
+          "score": "4–1"
         }
       ],
-      "outcomes": "wldwwlwdwdlwwlww",
-      "p": 16,
-      "w": 9
+      "outcomes": "wldwwlwdwdlwwlwww",
+      "p": 17,
+      "w": 10
     },
     "Q503317": {
       "d": 1,
@@ -5586,7 +5596,7 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
       "position": 6,
       "season": "fr-2026"
@@ -5779,13 +5789,13 @@
     },
     {
       "goals": 13,
-      "name": "ソフィアン ディオプ",
-      "player": "Q56033749"
-    },
-    {
-      "goals": 12,
       "name": "Éric Bauthéac",
       "player": "Q1392781"
+    },
+    {
+      "goals": 13,
+      "name": "ソフィアン ディオプ",
+      "player": "Q56033749"
     },
     {
       "goals": 12,
@@ -5809,6 +5819,11 @@
     },
     {
       "goals": 11,
+      "name": "エリー ワヒ",
+      "player": "Q104215027"
+    },
+    {
+      "goals": 11,
       "name": "ジャン ミシェル セリ",
       "player": "Q6171506"
     },
@@ -5826,11 +5841,6 @@
       "goals": 9,
       "name": "ケフラン テュラム",
       "player": "Q58465451"
-    },
-    {
-      "goals": 8,
-      "name": "エリー ワヒ",
-      "player": "Q104215027"
     },
     {
       "goals": 8,
@@ -5871,6 +5881,11 @@
       "goals": 5,
       "name": "ニール モペイ",
       "player": "Q1101455"
+    },
+    {
+      "goals": 5,
+      "name": "アリ アブディ",
+      "player": "Q17350507"
     },
     {
       "goals": 5,
@@ -5921,11 +5936,6 @@
       "goals": 4,
       "name": "ジョルダン アマヴィ",
       "player": "Q14943864"
-    },
-    {
-      "goals": 4,
-      "name": "アリ アブディ",
-      "player": "Q17350507"
     },
     {
       "goals": 4,
@@ -6053,9 +6063,9 @@
       "player": "Q518577"
     },
     {
-      "goals": 3,
-      "name": "Nemanja Pejčinović",
-      "player": "Q717328"
+      "goals": 2,
+      "name": "モハメド アムーラ",
+      "player": "Q107285723"
     },
     {
       "goals": 2,
@@ -6144,6 +6154,11 @@
     },
     {
       "goals": 2,
+      "name": "Nemanja Pejčinović",
+      "player": "Q717328"
+    },
+    {
+      "goals": 2,
       "name": "Everson",
       "player": "Q922946"
     },
@@ -6156,11 +6171,6 @@
       "goals": 1,
       "name": "マッティア ヴィーティ",
       "player": "Q106313239"
-    },
-    {
-      "goals": 1,
-      "name": "モハメド アムーラ",
-      "player": "Q107285723"
     },
     {
       "goals": 1,
@@ -6319,7 +6329,7 @@
     },
     {
       "goals": 1,
-      "name": "ウィリアン サリバ",
+      "name": "ウィリアム サリバ",
       "player": "Q56868118"
     },
     {

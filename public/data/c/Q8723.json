@@ -215,9 +215,9 @@
     },
     "Q10300": {
       "d": 12,
-      "ga": 34,
+      "ga": 35,
       "gf": 41,
-      "l": 7,
+      "l": 8,
       "matches": [
         {
           "date": null,
@@ -368,10 +368,15 @@
           "date": null,
           "key": "es-2025-Q8723-Q10300",
           "score": "1–1"
+        },
+        {
+          "date": "2026-11-28",
+          "key": "es-2026-Q8723-Q10300",
+          "score": "0–1"
         }
       ],
-      "outcomes": "wdwwwddwdlllllldwddwdwwwlwdddd",
-      "p": 30,
+      "outcomes": "wdwwwddwdlllllldwddwdwwwlwddddl",
+      "p": 31,
       "w": 11
     },
     "Q10308": {
@@ -993,9 +998,9 @@
       "w": 19
     },
     "Q10329": {
-      "d": 20,
-      "ga": 74,
-      "gf": 53,
+      "d": 21,
+      "ga": 75,
+      "gf": 54,
       "l": 21,
       "matches": [
         {
@@ -1257,10 +1262,15 @@
           "date": "2026-03-01",
           "key": "es-2025-Q8723-Q10329",
           "score": "2–2"
+        },
+        {
+          "date": "2026-11-21",
+          "key": "es-2026-Q10329-Q8723",
+          "score": "1–1"
         }
       ],
-      "outcomes": "wwldwdlddddlddlwlwldllwdwdldllldllwdlwllldllddddlwwd",
-      "p": 52,
+      "outcomes": "wwldwdlddddlddlwlwldllwdwdldllldllwdlwllldllddddlwwdd",
+      "p": 53,
       "w": 11
     },
     "Q10333": {
@@ -5924,7 +5934,7 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
       "position": 4,
       "season": "es-2026"
@@ -6140,7 +6150,7 @@
       "player": "Q310625"
     },
     {
-      "goals": 11,
+      "goals": 12,
       "name": "アントニー",
       "player": "Q59205608"
     },

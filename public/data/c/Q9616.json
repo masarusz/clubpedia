@@ -29,9 +29,9 @@
   "headToHead": {
     "Q1128631": {
       "d": 10,
-      "ga": 39,
-      "gf": 35,
-      "l": 10,
+      "ga": 43,
+      "gf": 36,
+      "l": 11,
       "matches": [
         {
           "date": null,
@@ -192,10 +192,15 @@
           "date": "2026-02-10",
           "key": "en-2025-Q9616-Q1128631",
           "score": "2–2"
+        },
+        {
+          "date": "2026-11-21",
+          "key": "en-2026-Q9616-Q1128631",
+          "score": "1–4"
         }
       ],
-      "outcomes": "dwldwllwldlddwwllddwlwdwdwwwlwld",
-      "p": 32,
+      "outcomes": "dwldwllwldlddwwllddwlwdwdwwwlwldl",
+      "p": 33,
       "w": 12
     },
     "Q1130849": {
@@ -5143,9 +5148,9 @@
     },
     "Q19490": {
       "d": 6,
-      "ga": 20,
-      "gf": 20,
-      "l": 5,
+      "ga": 23,
+      "gf": 22,
+      "l": 6,
       "matches": [
         {
           "date": null,
@@ -5236,10 +5241,15 @@
           "date": "2026-05-04",
           "key": "en-2025-Q9616-Q19490",
           "score": "1–3"
+        },
+        {
+          "date": "2026-11-27",
+          "key": "en-2026-Q19490-Q9616",
+          "score": "3–2"
         }
       ],
-      "outcomes": "ldwldwldwwddwlwdwl",
-      "p": 18,
+      "outcomes": "ldwldwldwwddwlwdwll",
+      "p": 19,
       "w": 7
     },
     "Q19498": {
@@ -7160,9 +7170,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 5,
+      "position": 11,
       "season": "en-2026"
     },
     {
@@ -7421,6 +7431,11 @@
     },
     {
       "goals": 20,
+      "name": "エルナン クレスポ",
+      "player": "Q160206"
+    },
+    {
+      "goals": 20,
       "name": "クリスチャン プルシック",
       "player": "Q22279773"
     },
@@ -7448,11 +7463,6 @@
       "goals": 19,
       "name": "エンソ フェルナンデス",
       "player": "Q96105248"
-    },
-    {
-      "goals": 18,
-      "name": "エルナン クレスポ",
-      "player": "Q160206"
     },
     {
       "goals": 18,
@@ -7828,6 +7838,11 @@
       "goals": 3,
       "name": "ジェイドン サンチョ",
       "player": "Q30148558"
+    },
+    {
+      "goals": 3,
+      "name": "エマヌエル エメガ",
+      "player": "Q99352518"
     },
     {
       "goals": 2,

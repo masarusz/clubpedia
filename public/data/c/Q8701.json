@@ -1915,8 +1915,8 @@
     },
     "Q10512": {
       "d": 1,
-      "ga": 6,
-      "gf": 21,
+      "ga": 8,
+      "gf": 24,
       "l": 2,
       "matches": [
         {
@@ -1978,11 +1978,16 @@
           "date": "2025-08-23",
           "key": "es-2025-Q8701-Q10512",
           "score": "1–1"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "es-2026-Q10512-Q8701",
+          "score": "2–3"
         }
       ],
-      "outcomes": "wwwwwwwwlwld",
-      "p": 12,
-      "w": 9
+      "outcomes": "wwwwwwwwlwldw",
+      "p": 13,
+      "w": 10
     },
     "Q11945": {
       "d": 3,
@@ -5834,7 +5839,7 @@
     "Q8806": {
       "d": 9,
       "ga": 26,
-      "gf": 72,
+      "gf": 75,
       "l": 5,
       "matches": [
         {
@@ -6046,11 +6051,16 @@
           "date": "2025-11-23",
           "key": "es-2025-Q8806-Q8701",
           "score": "0–1"
+        },
+        {
+          "date": "2026-11-22",
+          "key": "es-2026-Q8806-Q8701",
+          "score": "0–3"
         }
       ],
-      "outcomes": "ddlwwwwddwllwdwlwdwwwwwwwwwwwwwdwwdwdwwlww",
-      "p": 42,
-      "w": 28
+      "outcomes": "ddlwwwwddwllwdwlwdwwwwwwwwwwwwwdwwdwdwwlwww",
+      "p": 43,
+      "w": 29
     },
     "Q8812": {
       "d": 4,
@@ -6775,9 +6785,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 3,
+      "position": 2,
       "season": "es-2026"
     },
     {
@@ -6977,7 +6987,7 @@
       "player": "Q261534"
     },
     {
-      "goals": 26,
+      "goals": 27,
       "name": "フリアン アルバレス",
       "player": "Q59381180"
     },
@@ -7227,6 +7237,11 @@
       "player": "Q616370"
     },
     {
+      "goals": 5,
+      "name": "アレハンドロ グリマルド",
+      "player": "Q921324"
+    },
+    {
       "goals": 4,
       "name": "Diego",
       "player": "Q109428"
@@ -7277,9 +7292,9 @@
       "player": "Q7944670"
     },
     {
-      "goals": 4,
-      "name": "アレハンドロ グリマルド",
-      "player": "Q921324"
+      "goals": 3,
+      "name": "Lee Kang-in",
+      "player": "Q16174734"
     },
     {
       "goals": 3,
@@ -7395,11 +7410,6 @@
       "goals": 2,
       "name": "アクセル ヴィツェル",
       "player": "Q151838"
-    },
-    {
-      "goals": 2,
-      "name": "Lee Kang-in",
-      "player": "Q16174734"
     },
     {
       "goals": 2,

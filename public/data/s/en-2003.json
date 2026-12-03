@@ -2236,6 +2236,22 @@
       "homeGoals": 2,
       "key": "en-2003-Q18711-Q1128631",
       "note": null,
+      "scorers": {
+        "away": [],
+        "home": [
+          {
+            "display": "Ángel",
+            "minute": "45",
+            "penalty": true,
+            "player": "Q310620"
+          },
+          {
+            "display": "Johnsen",
+            "minute": "59",
+            "player": "Q381460"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -2280,6 +2296,26 @@
       "homeGoals": 3,
       "key": "en-2003-Q18711-Q18708",
       "note": null,
+      "scorers": {
+        "away": [],
+        "home": [
+          {
+            "display": "Ángel",
+            "minute": "33",
+            "player": "Q310620"
+          },
+          {
+            "display": "Vassell",
+            "minute": "67",
+            "player": "Q314865"
+          },
+          {
+            "display": "Vassell",
+            "minute": "82",
+            "player": "Q314865"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -2469,6 +2505,38 @@
       "homeGoals": 3,
       "key": "en-2003-Q18711-Q9616",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Crespo",
+            "minute": "11",
+            "player": "Q160206"
+          },
+          {
+            "display": "Crespo",
+            "minute": "90",
+            "player": "Q160206"
+          }
+        ],
+        "home": [
+          {
+            "display": "Vassell",
+            "minute": "39",
+            "penalty": true,
+            "player": "Q314865"
+          },
+          {
+            "display": "Hitzlsperger",
+            "minute": "49",
+            "player": "Q57152"
+          },
+          {
+            "display": "Hendrie",
+            "minute": "52",
+            "player": "Q952994"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -5971,9 +6039,9 @@
             "player": "Q314865"
           },
           {
-            "display": "Vassell",
+            "display": "Crouch",
             "minute": "57",
-            "player": "Q314865"
+            "player": "Q180939"
           },
           {
             "display": "Vassell",
@@ -5981,14 +6049,14 @@
             "player": "Q314865"
           },
           {
-            "display": "Vassell",
+            "display": "Dublin",
             "minute": "64",
-            "player": "Q314865"
+            "player": "Q531093"
           },
           {
-            "display": "Vassell",
+            "display": "Crouch",
             "minute": "68",
-            "player": "Q314865"
+            "player": "Q180939"
           }
         ],
         "home": []
@@ -6383,19 +6451,19 @@
             "player": "Q57152"
           },
           {
-            "display": "Hitzlsperger",
+            "display": "Mellberg",
             "minute": "18",
-            "player": "Q57152"
+            "player": "Q192491"
           },
           {
-            "display": "Hitzlsperger",
+            "display": "Ángel",
             "minute": "24",
-            "player": "Q57152"
+            "player": "Q310620"
           },
           {
-            "display": "Hitzlsperger",
+            "display": "Ángel",
             "minute": "59",
-            "player": "Q57152"
+            "player": "Q310620"
           }
         ],
         "home": []
@@ -9250,6 +9318,10 @@
         "japan": true
       },
       {
+        "goals": 8,
+        "id": "Q316512"
+      },
+      {
         "goals": 3,
         "id": "Q314366"
       },
@@ -9258,26 +9330,34 @@
         "id": "Q327187"
       },
       {
-        "goals": 8,
-        "id": "Q316512"
-      },
-      {
         "goals": 4,
         "id": "Q703648"
       }
     ],
     "Q18711": [
       {
-        "goals": 4,
+        "goals": 2,
         "id": "Q57152"
       },
       {
-        "goals": 2,
+        "goals": 3,
         "id": "Q531093"
+      },
+      {
+        "goals": 1,
+        "id": "Q381460"
+      },
+      {
+        "goals": 1,
+        "id": "Q952994"
       },
       {
         "goals": 5,
         "id": "Q314865"
+      },
+      {
+        "goals": 2,
+        "id": "Q180939"
       },
       {
         "goals": 16,
@@ -9291,6 +9371,10 @@
       {
         "goals": 1,
         "id": "Q3972260"
+      },
+      {
+        "goals": 1,
+        "id": "Q192491"
       }
     ],
     "Q18716": [
@@ -9918,7 +10002,7 @@
         "id": "Q184946"
       },
       {
-        "goals": 8,
+        "goals": 10,
         "id": "Q160206"
       },
       {

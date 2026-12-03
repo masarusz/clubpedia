@@ -2310,9 +2310,9 @@
     },
     "Q223620": {
       "d": 2,
-      "ga": 20,
-      "gf": 23,
-      "l": 8,
+      "ga": 23,
+      "gf": 24,
+      "l": 9,
       "matches": [
         {
           "date": null,
@@ -2393,10 +2393,15 @@
           "date": "2017-09-20",
           "key": "es-2017-Q8760-Q223620",
           "score": "1–0"
+        },
+        {
+          "date": "2026-11-22",
+          "key": "es-2026-Q223620-Q8760",
+          "score": "3–1"
         }
       ],
-      "outcomes": "ldlwlwwlwwlldllw",
-      "p": 16,
+      "outcomes": "ldlwlwwlwwlldllwl",
+      "p": 17,
       "w": 6
     },
     "Q257984": {
@@ -2738,9 +2743,9 @@
     },
     "Q7156": {
       "d": 9,
-      "ga": 100,
-      "gf": 60,
-      "l": 25,
+      "ga": 105,
+      "gf": 61,
+      "l": 26,
       "matches": [
         {
           "date": "1993-03-12",
@@ -2981,10 +2986,15 @@
           "date": null,
           "key": "es-2017-Q8760-Q7156",
           "score": "2–4"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "es-2026-Q8760-Q7156",
+          "score": "1–5"
         }
       ],
-      "outcomes": "lwlwdwddlllwlwlwwwlwwwwlllldldlwldlldllldldllwll",
-      "p": 48,
+      "outcomes": "lwlwdwddlllwlwlwwwlwwwwlllldldlwldlldllldldllwlll",
+      "p": 49,
       "w": 14
     },
     "Q732742": {
@@ -5197,9 +5207,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 9,
+      "position": 13,
       "season": "es-2026"
     },
     {
@@ -5487,6 +5497,11 @@
       "player": "Q359030"
     },
     {
+      "goals": 6,
+      "name": "ピエール＝エメリク オーバメヤン",
+      "player": "Q44977"
+    },
+    {
       "goals": 5,
       "name": "Joselu",
       "player": "Q134729"
@@ -5498,11 +5513,6 @@
     },
     {
       "goals": 5,
-      "name": "ピエール＝エメリク オーバメヤン",
-      "player": "Q44977"
-    },
-    {
-      "goals": 5,
       "name": "ドミトリー ラドチェンコ",
       "player": "Q612236"
     },
@@ -5510,11 +5520,6 @@
       "goals": 5,
       "name": "サラヘディン バシル",
       "player": "Q717587"
-    },
-    {
-      "goals": 5,
-      "name": "アレックス バエナ",
-      "player": "Q97404267"
     },
     {
       "goals": 4,

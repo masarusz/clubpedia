@@ -2521,9 +2521,9 @@
     },
     "Q7156": {
       "d": 9,
-      "ga": 118,
-      "gf": 69,
-      "l": 32,
+      "ga": 121,
+      "gf": 71,
+      "l": 33,
       "matches": [
         {
           "date": "1999-05-09",
@@ -2784,10 +2784,15 @@
           "date": "2026-02-28",
           "key": "es-2025-Q7156-Q12297",
           "score": "4–1"
+        },
+        {
+          "date": "2026-11-22",
+          "key": "es-2026-Q7156-Q12297",
+          "score": "3–2"
         }
       ],
-      "outcomes": "lwdwllwlwdwdllwlwwldldlldllllldldllldllllllwlllwlwll",
-      "p": 52,
+      "outcomes": "lwdwllwlwdwdllwlwwldldlldllllldldllldllllllwlllwlwlll",
+      "p": 53,
       "w": 11
     },
     "Q732742": {
@@ -3994,8 +3999,8 @@
     },
     "Q8749": {
       "d": 8,
-      "ga": 56,
-      "gf": 67,
+      "ga": 57,
+      "gf": 69,
       "l": 15,
       "matches": [
         {
@@ -4197,11 +4202,16 @@
           "date": "2025-08-31",
           "key": "es-2025-Q8749-Q12297",
           "score": "1–1"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "es-2026-Q8749-Q12297",
+          "score": "1–2"
         }
       ],
-      "outcomes": "dlwlwlwldlllwdldwwldwwwwlllwlwwdwdwlwlwd",
-      "p": 40,
-      "w": 17
+      "outcomes": "dlwlwlwldlllwdldwwldwwwwlllwlwwdwdwlwlwdw",
+      "p": 41,
+      "w": 18
     },
     "Q8760": {
       "d": 8,
@@ -5488,9 +5498,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 8,
+      "position": 10,
       "season": "es-2026"
     },
     {
@@ -5672,6 +5682,11 @@
     },
     {
       "goals": 15,
+      "name": "ゲオルゲス ミカウターゼ",
+      "player": "Q78541955"
+    },
+    {
+      "goals": 15,
       "name": "アレックス バエナ",
       "player": "Q97404267"
     },
@@ -5721,9 +5736,9 @@
       "player": "Q562337"
     },
     {
-      "goals": 12,
-      "name": "ゲオルゲス ミカウターゼ",
-      "player": "Q78541955"
+      "goals": 11,
+      "name": "アルベルト モレイロ",
+      "player": "Q108108918"
     },
     {
       "goals": 11,
@@ -5734,11 +5749,6 @@
       "goals": 11,
       "name": "フランシスコ アルカセル",
       "player": "Q507190"
-    },
-    {
-      "goals": 10,
-      "name": "アルベルト モレイロ",
-      "player": "Q108108918"
     },
     {
       "goals": 10,
@@ -5772,6 +5782,11 @@
     },
     {
       "goals": 9,
+      "name": "ニコラ ペペ",
+      "player": "Q20641306"
+    },
+    {
+      "goals": 9,
       "name": "Nilmar",
       "player": "Q208687"
     },
@@ -5781,14 +5796,14 @@
       "player": "Q219048"
     },
     {
-      "goals": 8,
-      "name": "フアン ロマン リケルメ",
-      "player": "Q192965"
+      "goals": 9,
+      "name": "タジョン ブキャナン",
+      "player": "Q62016194"
     },
     {
       "goals": 8,
-      "name": "ニコラ ペペ",
-      "player": "Q20641306"
+      "name": "フアン ロマン リケルメ",
+      "player": "Q192965"
     },
     {
       "goals": 8,
@@ -5804,11 +5819,6 @@
       "goals": 8,
       "name": "Cani",
       "player": "Q358329"
-    },
-    {
-      "goals": 8,
-      "name": "タジョン ブキャナン",
-      "player": "Q62016194"
     },
     {
       "goals": 7,
@@ -5922,6 +5932,11 @@
     },
     {
       "goals": 3,
+      "name": "Tani Oluwaseyi",
+      "player": "Q113564288"
+    },
+    {
+      "goals": 3,
       "name": "ハビエル カジェハ",
       "player": "Q1332523"
     },
@@ -5989,11 +6004,6 @@
       "goals": 2,
       "name": "ジェルソン モスケラ",
       "player": "Q104834787"
-    },
-    {
-      "goals": 2,
-      "name": "Tani Oluwaseyi",
-      "player": "Q113564288"
     },
     {
       "goals": 2,

@@ -881,7 +881,7 @@
           "score": "2–1"
         },
         {
-          "date": null,
+          "date": "1999-03-19",
           "key": "de-1998-Q104761-Q32494",
           "score": "1–1"
         },
@@ -1232,12 +1232,12 @@
           "score": "1–1"
         },
         {
-          "date": null,
+          "date": "2008-09-26",
           "key": "de-2008-Q104770-Q32494",
           "score": "1–0"
         },
         {
-          "date": null,
+          "date": "2009-03-06",
           "key": "de-2008-Q32494-Q104770",
           "score": "1–0"
         },
@@ -3440,9 +3440,9 @@
     },
     "Q160532": {
       "d": 1,
-      "ga": 3,
-      "gf": 9,
-      "l": 0,
+      "ga": 11,
+      "gf": 10,
+      "l": 1,
       "matches": [
         {
           "date": "2014-12-17",
@@ -3463,10 +3463,15 @@
           "date": "2020-02-08",
           "key": "de-2019-Q32494-Q160532",
           "score": "1–1"
+        },
+        {
+          "date": "2026-11-28",
+          "key": "de-2026-Q160532-Q32494",
+          "score": "8–1"
         }
       ],
-      "outcomes": "wwwd",
-      "p": 4,
+      "outcomes": "wwwdl",
+      "p": 5,
       "w": 3
     },
     "Q162317": {
@@ -4411,7 +4416,7 @@
       "w": 18
     },
     "Q4512": {
-      "d": 13,
+      "d": 14,
       "ga": 75,
       "gf": 76,
       "l": 19,
@@ -4695,10 +4700,15 @@
           "date": "2022-09-03",
           "key": "de-2022-Q4512-Q32494",
           "score": "1–1"
+        },
+        {
+          "date": "2026-11-21",
+          "key": "de-2026-Q32494-Q4512",
+          "score": "0–0"
         }
       ],
-      "outcomes": "wlllddwdwlldwlwwwlwlwdddwlwlwlwdllwwdlwlllwlwwdwwwdwdlwd",
-      "p": 56,
+      "outcomes": "wlllddwdwlldwlwwwlwlwdddwlwlwlwdllwwdlwlllwlwwdwwwdwdlwdd",
+      "p": 57,
       "w": 24
     },
     "Q479351": {
@@ -5662,9 +5672,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 17,
+      "position": 16,
       "season": "de-2026"
     },
     {
@@ -5971,6 +5981,11 @@
       "player": "Q366753"
     },
     {
+      "goals": 5,
+      "name": "レネ アイケルカンプ",
+      "player": "Q590811"
+    },
+    {
       "goals": 4,
       "name": "ドミニク ドレクスラー",
       "player": "Q1237688"
@@ -5994,6 +6009,11 @@
       "goals": 4,
       "name": "サライ アーダーム",
       "player": "Q249572"
+    },
+    {
+      "goals": 4,
+      "name": "ジャーメイン ジョーンズ",
+      "player": "Q280829"
     },
     {
       "goals": 4,
@@ -6022,13 +6042,13 @@
     },
     {
       "goals": 4,
-      "name": "レネ アイケルカンプ",
-      "player": "Q590811"
+      "name": "イェルク ベーメ",
+      "player": "Q706744"
     },
     {
       "goals": 4,
-      "name": "イェルク ベーメ",
-      "player": "Q706744"
+      "name": "アンドレアス ミュラー",
+      "player": "Q75946"
     },
     {
       "goals": 3,
@@ -6064,11 +6084,6 @@
       "goals": 3,
       "name": "トランクイロ バルネッタ",
       "player": "Q207949"
-    },
-    {
-      "goals": 3,
-      "name": "ジャーメイン ジョーンズ",
-      "player": "Q280829"
     },
     {
       "goals": 3,
@@ -6119,11 +6134,6 @@
       "goals": 3,
       "name": "アフメド クトゥジュ",
       "player": "Q59641577"
-    },
-    {
-      "goals": 3,
-      "name": "アンドレアス ミュラー",
-      "player": "Q75946"
     },
     {
       "goals": 3,
@@ -6244,6 +6254,11 @@
       "goals": 2,
       "name": "トム クラウス",
       "player": "Q61680475"
+    },
+    {
+      "goals": 2,
+      "name": "アディル アウシシュ",
+      "player": "Q63636233"
     },
     {
       "goals": 2,
@@ -6459,16 +6474,6 @@
       "goals": 1,
       "name": "ナッシム ブジェラブ",
       "player": "Q62604184"
-    },
-    {
-      "goals": 1,
-      "name": "アディル アウシシュ",
-      "player": "Q63636233"
-    },
-    {
-      "goals": 1,
-      "name": "マルコ クルツ",
-      "player": "Q65976"
     },
     {
       "goals": 1,

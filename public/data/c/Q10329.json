@@ -622,8 +622,8 @@
     },
     "Q10315": {
       "d": 13,
-      "ga": 65,
-      "gf": 73,
+      "ga": 67,
+      "gf": 77,
       "l": 20,
       "matches": [
         {
@@ -905,11 +905,16 @@
           "date": "2026-05-04",
           "key": "es-2025-Q10329-Q10315",
           "score": "1–0"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "es-2026-Q10315-Q10329",
+          "score": "2–4"
         }
       ],
-      "outcomes": "lwdwdwlwlldddllldwlwwwwdwwlwlldwlwllwdlwdwdwwwddlllwwllw",
-      "p": 56,
-      "w": 23
+      "outcomes": "lwdwdwlwlldddllldwlwwwwdwwlwlldwlwllwdlwdwdwwwddlllwwllww",
+      "p": 57,
+      "w": 24
     },
     "Q10319": {
       "d": 16,
@@ -4556,9 +4561,9 @@
       "w": 17
     },
     "Q8723": {
-      "d": 20,
-      "ga": 53,
-      "gf": 74,
+      "d": 21,
+      "ga": 54,
+      "gf": 75,
       "l": 11,
       "matches": [
         {
@@ -4820,10 +4825,15 @@
           "date": "2026-03-01",
           "key": "es-2025-Q8723-Q10329",
           "score": "2–2"
+        },
+        {
+          "date": "2026-11-21",
+          "key": "es-2026-Q10329-Q8723",
+          "score": "1–1"
         }
       ],
-      "outcomes": "llwdldwddddwddwlwlwdwwldldwdwwwdwwldwlwwwdwwddddwlld",
-      "p": 52,
+      "outcomes": "llwdldwddddwddwlwlwdwwldldwdwwwdwwldwlwwwdwwddddwlldd",
+      "p": 53,
       "w": 21
     },
     "Q8749": {
@@ -6538,9 +6548,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 6,
+      "position": 5,
       "season": "es-2026"
     },
     {
@@ -6757,13 +6767,13 @@
     },
     {
       "goals": 16,
-      "name": "ムニル エル ハダディ",
-      "player": "Q15963931"
-    },
-    {
-      "goals": 15,
       "name": "イサーク ロメロ",
       "player": "Q124256126"
+    },
+    {
+      "goals": 16,
+      "name": "ムニル エル ハダディ",
+      "player": "Q15963931"
     },
     {
       "goals": 13,
@@ -6777,6 +6787,11 @@
     },
     {
       "goals": 11,
+      "name": "キケ サラス",
+      "player": "Q113894431"
+    },
+    {
+      "goals": 11,
       "name": "ホセ アントニオ レジェス",
       "player": "Q276399"
     },
@@ -6784,11 +6799,6 @@
       "goals": 11,
       "name": "マヌエル デル モラル",
       "player": "Q359056"
-    },
-    {
-      "goals": 10,
-      "name": "キケ サラス",
-      "player": "Q113894431"
     },
     {
       "goals": 10,
@@ -6887,6 +6897,11 @@
     },
     {
       "goals": 6,
+      "name": "ルベン バルガス",
+      "player": "Q38053896"
+    },
+    {
+      "goals": 6,
       "name": "ハビエル カスケーロ",
       "player": "Q718878"
     },
@@ -6899,11 +6914,6 @@
       "goals": 5,
       "name": "ステヴァン ヨヴェティッチ",
       "player": "Q294541"
-    },
-    {
-      "goals": 5,
-      "name": "ルベン バルガス",
-      "player": "Q38053896"
     },
     {
       "goals": 5,
@@ -7067,6 +7077,11 @@
     },
     {
       "goals": 3,
+      "name": "フェリックス コレイア",
+      "player": "Q66058411"
+    },
+    {
+      "goals": 3,
       "name": "セルヒオ エスクデロ パロモ",
       "player": "Q714546"
     },
@@ -7197,6 +7212,11 @@
     },
     {
       "goals": 2,
+      "name": "ユスフ フォファナ",
+      "player": "Q56282611"
+    },
+    {
+      "goals": 2,
       "name": "アドリア ペドロサ",
       "player": "Q58174944"
     },
@@ -7204,11 +7224,6 @@
       "goals": 2,
       "name": "ルシアン アグメ",
       "player": "Q58494963"
-    },
-    {
-      "goals": 2,
-      "name": "フェリックス コレイア",
-      "player": "Q66058411"
     },
     {
       "goals": 2,
@@ -7464,11 +7479,6 @@
       "goals": 1,
       "name": "ケパ ブランコ",
       "player": "Q562731"
-    },
-    {
-      "goals": 1,
-      "name": "ユスフ フォファナ",
-      "player": "Q56282611"
     },
     {
       "goals": 1,

@@ -330,6 +330,32 @@
       }
     ]
   },
+  "Q123999664": {
+    "birthDate": "2002-06-19",
+    "en": "Jano ter Horst",
+    "id": "Q123999664",
+    "ja": {
+      "display": "Jano ter Horst",
+      "mode": "latin",
+      "source": "latin"
+    },
+    "japan": null,
+    "seasons": [
+      {
+        "asOf": "2026-11-30",
+        "club": "Q160532",
+        "goalMatches": [
+          "de-2026-Q160532-Q32494"
+        ],
+        "goals": 1,
+        "inProgress": true,
+        "league": "de",
+        "recordedGoals": 1,
+        "season": "de-2026",
+        "topScorerRank": null
+      }
+    ]
+  },
   "Q124608": {
     "birthDate": "1986-03-19",
     "en": "Papakouli Diop",
@@ -444,7 +470,7 @@
         "topScorerRank": null
       },
       {
-        "asOf": "2026-11-08",
+        "asOf": "2026-11-30",
         "club": "Q501245",
         "goalMatches": [
           "it-2026-Q1886-Q501245",
@@ -893,6 +919,17 @@
         "league": "en",
         "recordedGoals": 1,
         "season": "en-1996",
+        "topScorerRank": null
+      },
+      {
+        "club": "Q18711",
+        "goalMatches": [
+          "en-1997-Q19442-Q18711"
+        ],
+        "goals": 1,
+        "league": "en",
+        "recordedGoals": 1,
+        "season": "en-1997",
         "topScorerRank": null
       },
       {
@@ -1470,19 +1507,20 @@
         "topScorerRank": null
       },
       {
-        "asOf": "2026-11-09",
+        "asOf": "2026-11-30",
         "club": "Q223620",
         "goalMatches": [
           "es-2026-Q223620-Q10286",
           "es-2026-Q223620-Q10286",
           "es-2026-Q223620-Q10286",
           "es-2026-Q223620-Q12297",
-          "es-2026-Q223620-Q8701"
+          "es-2026-Q223620-Q8701",
+          "es-2026-Q223620-Q8760"
         ],
-        "goals": 5,
+        "goals": 6,
         "inProgress": true,
         "league": "es",
-        "recordedGoals": 5,
+        "recordedGoals": 6,
         "season": "es-2026",
         "topScorerRank": 10
       },
@@ -1858,18 +1896,19 @@
         "topScorerRank": null
       },
       {
-        "asOf": "2026-11-09",
+        "asOf": "2026-11-30",
         "club": "Q8687",
         "goalMatches": [
           "es-2026-Q8687-Q10315",
           "es-2026-Q8687-Q8806",
           "es-2026-Q8749-Q8687",
-          "es-2026-Q8823-Q8687"
+          "es-2026-Q8823-Q8687",
+          "es-2026-Q8857-Q8687"
         ],
-        "goals": 4,
+        "goals": 5,
         "inProgress": true,
         "league": "es",
-        "recordedGoals": 4,
+        "recordedGoals": 5,
         "season": "es-2026",
         "topScorerRank": null
       },
@@ -2708,17 +2747,18 @@
       {
         "club": "Q8780",
         "goalMatches": [
+          "es-2025-Q12297-Q8780",
           "es-2025-Q8780-Q10333",
           "es-2025-Q8806-Q8780"
         ],
-        "goals": 2,
+        "goals": 3,
         "league": "es",
-        "recordedGoals": 2,
+        "recordedGoals": 3,
         "season": "es-2025",
         "topScorerRank": null
       },
       {
-        "asOf": "2026-11-09",
+        "asOf": "2026-11-30",
         "club": "Q8780",
         "goalMatches": [
           "es-2026-Q12297-Q8780"
@@ -3353,7 +3393,7 @@
     "japan": null,
     "seasons": [
       {
-        "asOf": "2026-11-08",
+        "asOf": "2026-11-30",
         "club": "Q2798",
         "goalMatches": [
           "it-2026-Q289482-Q2798"
@@ -3536,7 +3576,7 @@
         "topScorerRank": null
       },
       {
-        "asOf": "2026-11-09",
+        "asOf": "2026-11-30",
         "club": "Q7156",
         "goalMatches": [
           "es-2026-Q10329-Q7156",
@@ -3553,12 +3593,15 @@
           "es-2026-Q7156-Q223620",
           "es-2026-Q7156-Q223620",
           "es-2026-Q7156-Q8682",
-          "es-2026-Q7156-Q8687"
+          "es-2026-Q7156-Q8687",
+          "es-2026-Q8760-Q7156",
+          "es-2026-Q8760-Q7156",
+          "es-2026-Q8760-Q7156"
         ],
-        "goals": 15,
+        "goals": 18,
         "inProgress": true,
         "league": "es",
-        "recordedGoals": 15,
+        "recordedGoals": 18,
         "season": "es-2026",
         "topScorerRank": 1
       },

@@ -28,9 +28,9 @@
   "colour": "#ffffff",
   "headToHead": {
     "Q10286": {
-      "d": 14,
-      "ga": 42,
-      "gf": 74,
+      "d": 15,
+      "ga": 43,
+      "gf": 75,
       "l": 10,
       "matches": [
         {
@@ -272,16 +272,21 @@
           "date": "2026-03-01",
           "key": "es-2025-Q10333-Q10286",
           "score": "1–0"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "es-2026-Q10333-Q10286",
+          "score": "1–1"
         }
       ],
-      "outcomes": "dwddwwdwlwwldwlwdwdwlwwwlddwwwdwdwlwldwlwwwlddlw",
-      "p": 48,
+      "outcomes": "dwddwwdwlwwldwlwdwdwlwwwlddwwwdwdwlwldwlwwwlddlwd",
+      "p": 49,
       "w": 24
     },
     "Q10300": {
       "d": 12,
       "ga": 34,
-      "gf": 63,
+      "gf": 64,
       "l": 8,
       "matches": [
         {
@@ -473,11 +478,16 @@
           "date": null,
           "key": "es-2025-Q10333-Q10300",
           "score": "1–1"
+        },
+        {
+          "date": "2026-11-21",
+          "key": "es-2026-Q10300-Q10333",
+          "score": "0–1"
         }
       ],
-      "outcomes": "wwdwlwlwwwwdlwwwwwwllwdwddlwddldwddldd",
-      "p": 38,
-      "w": 18
+      "outcomes": "wwdwlwlwwwwdlwwwwwwllwdwddlwddldwddlddw",
+      "p": 39,
+      "w": 19
     },
     "Q10308": {
       "d": 13,
@@ -7128,9 +7138,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 19,
+      "position": 16,
       "season": "es-2026"
     },
     {
@@ -7309,13 +7319,13 @@
     },
     {
       "goals": 33,
-      "name": "Jonas",
-      "player": "Q326476"
-    },
-    {
-      "goals": 32,
       "name": "クラウディオ ロペス",
       "player": "Q295883"
+    },
+    {
+      "goals": 33,
+      "name": "Jonas",
+      "player": "Q326476"
     },
     {
       "goals": 31,
@@ -7916,6 +7926,11 @@
       "goals": 1,
       "name": "ヘスス バスケス",
       "player": "Q107585775"
+    },
+    {
+      "goals": 1,
+      "name": "ホセ マヌエル コペテ",
+      "player": "Q107585778"
     },
     {
       "goals": 1,

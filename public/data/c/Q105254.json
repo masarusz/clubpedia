@@ -1303,8 +1303,8 @@
     },
     "Q141971": {
       "d": 5,
-      "ga": 28,
-      "gf": 14,
+      "ga": 29,
+      "gf": 16,
       "l": 8,
       "matches": [
         {
@@ -1376,11 +1376,16 @@
           "date": "2026-01-10",
           "key": "de-2025-Q141971-Q105254",
           "score": "2–2"
+        },
+        {
+          "date": "2026-11-28",
+          "key": "de-2026-Q105254-Q141971",
+          "score": "2–1"
         }
       ],
-      "outcomes": "ldwllldldldlld",
-      "p": 14,
-      "w": 1
+      "outcomes": "ldwllldldldlldw",
+      "p": 15,
+      "w": 2
     },
     "Q142005": {
       "d": 0,
@@ -1540,9 +1545,9 @@
     },
     "Q15755": {
       "d": 3,
-      "ga": 39,
-      "gf": 50,
-      "l": 12,
+      "ga": 42,
+      "gf": 51,
+      "l": 13,
       "matches": [
         {
           "date": "2011-10-15",
@@ -1693,10 +1698,15 @@
           "date": "2025-09-20",
           "key": "de-2025-Q15755-Q105254",
           "score": "1–4"
+        },
+        {
+          "date": "2026-11-22",
+          "key": "de-2026-Q15755-Q105254",
+          "score": "3–1"
         }
       ],
-      "outcomes": "llwdwlwwwdwwllwlllllwlwwwldwww",
-      "p": 30,
+      "outcomes": "llwdwlwwwdwwllwlllllwlwwwldwwwl",
+      "p": 31,
       "w": 15
     },
     "Q157828": {
@@ -3856,7 +3866,7 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
       "position": 12,
       "season": "de-2026"
@@ -4101,16 +4111,16 @@
     },
     {
       "goals": 8,
-      "name": "ルドヴィク アジョルク",
-      "player": "Q27671219"
-    },
-    {
-      "goals": 7,
       "name": "Phillip Tietz",
       "player": "Q23290106"
     },
     {
-      "goals": 7,
+      "goals": 8,
+      "name": "ルドヴィク アジョルク",
+      "player": "Q27671219"
+    },
+    {
+      "goals": 8,
       "name": "アントニ カシ",
       "player": "Q27735334"
     },
@@ -4301,6 +4311,11 @@
     },
     {
       "goals": 2,
+      "name": "ランスフォード クニスデルファー",
+      "player": "Q79800632"
+    },
+    {
+      "goals": 2,
       "name": "Fabian Gerber",
       "player": "Q876868"
     },
@@ -4483,11 +4498,6 @@
       "goals": 1,
       "name": "モアテン ラスムセン",
       "player": "Q715551"
-    },
-    {
-      "goals": 1,
-      "name": "ランスフォード クニスデルファー",
-      "player": "Q79800632"
     },
     {
       "goals": 1,

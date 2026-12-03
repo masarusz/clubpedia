@@ -3080,9 +3080,9 @@
     },
     "Q2739": {
       "d": 9,
-      "ga": 101,
-      "gf": 44,
-      "l": 36,
+      "ga": 106,
+      "gf": 45,
+      "l": 37,
       "matches": [
         {
           "date": "1993-04-25",
@@ -3353,10 +3353,15 @@
           "date": "2025-10-29",
           "key": "it-2025-Q2739-Q2693",
           "score": "2–1"
+        },
+        {
+          "date": "2026-11-21",
+          "key": "it-2026-Q2693-Q2739",
+          "score": "1–5"
         }
       ],
-      "outcomes": "wlllwldddwlddlwdllllwlllwlllllllllddllwlllldllwlwlllll",
-      "p": 54,
+      "outcomes": "wlllwldddwlddlwdllllwlllwlllllllllddllwlllldllwlwllllll",
+      "p": 55,
       "w": 9
     },
     "Q2756": {
@@ -4527,7 +4532,7 @@
           "score": "2–2"
         },
         {
-          "date": null,
+          "date": "2024-12-06",
           "key": "it-2024-Q631-Q2693",
           "score": "3–1"
         },
@@ -5185,9 +5190,9 @@
     },
     "Q845043": {
       "d": 1,
-      "ga": 3,
+      "ga": 6,
       "gf": 2,
-      "l": 1,
+      "l": 2,
       "matches": [
         {
           "date": "2018-11-04",
@@ -5198,10 +5203,15 @@
           "date": "2019-04-03",
           "key": "it-2018-Q845043-Q2693",
           "score": "3–2"
+        },
+        {
+          "date": null,
+          "key": "it-2026-Q845043-Q2693",
+          "score": "3–0"
         }
       ],
-      "outcomes": "dl",
-      "p": 2,
+      "outcomes": "dll",
+      "p": 3,
       "w": 0
     },
     "Q847587": {
@@ -5532,9 +5542,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-08",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 16,
+      "position": 19,
       "season": "it-2026"
     },
     {
@@ -6362,6 +6372,11 @@
       "goals": 1,
       "name": "Mariano Troilo",
       "player": "Q124021747"
+    },
+    {
+      "goals": 1,
+      "name": "Nesta Elphege",
+      "player": "Q137999711"
     },
     {
       "goals": 1,

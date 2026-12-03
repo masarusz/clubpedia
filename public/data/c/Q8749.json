@@ -2253,9 +2253,9 @@
     },
     "Q12297": {
       "d": 8,
-      "ga": 67,
-      "gf": 56,
-      "l": 17,
+      "ga": 69,
+      "gf": 57,
+      "l": 18,
       "matches": [
         {
           "date": null,
@@ -2456,10 +2456,15 @@
           "date": "2025-08-31",
           "key": "es-2025-Q8749-Q12297",
           "score": "1–1"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "es-2026-Q8749-Q12297",
+          "score": "1–2"
         }
       ],
-      "outcomes": "dwlwlwlwdwwwldwdllwdllllwwwlwlldldlwlwld",
-      "p": 40,
+      "outcomes": "dwlwlwlwdwwwldwdllwdllllwwwlwlldldlwlwldl",
+      "p": 41,
       "w": 15
     },
     "Q216661": {
@@ -3614,9 +3619,9 @@
     },
     "Q8682": {
       "d": 6,
-      "ga": 124,
-      "gf": 62,
-      "l": 39,
+      "ga": 126,
+      "gf": 63,
+      "l": 40,
       "matches": [
         {
           "date": "1992-12-12",
@@ -3897,10 +3902,15 @@
           "date": "2026-03-06",
           "key": "es-2025-Q8749-Q8682",
           "score": "1–2"
+        },
+        {
+          "date": "2026-11-21",
+          "key": "es-2026-Q8682-Q8749",
+          "score": "2–1"
         }
       ],
-      "outcomes": "ldlwllldlwlwwwlwlwdldlllwlwllllwllllllldlldlllllllllllwl",
-      "p": 56,
+      "outcomes": "ldlwllldlwlwwwlwlwdldlllwlwllllwllllllldlldlllllllllllwll",
+      "p": 57,
       "w": 11
     },
     "Q8687": {
@@ -5572,7 +5582,7 @@
           "score": "1–2"
         },
         {
-          "date": null,
+          "date": "2026-11-08",
           "key": "es-2026-Q8749-Q8823",
           "score": "0–0"
         }
@@ -5952,9 +5962,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 11,
+      "position": 15,
       "season": "es-2026"
     },
     {
@@ -6083,7 +6093,7 @@
       "player": "Q3325005"
     },
     {
-      "goals": 45,
+      "goals": 46,
       "name": "Nolito",
       "player": "Q456617"
     },
@@ -6179,6 +6189,11 @@
     },
     {
       "goals": 10,
+      "name": "フェラン ジュグラ",
+      "player": "Q110070377"
+    },
+    {
+      "goals": 10,
       "name": "ヴァレリー カルピン",
       "player": "Q310571"
     },
@@ -6199,8 +6214,8 @@
     },
     {
       "goals": 9,
-      "name": "フェラン ジュグラ",
-      "player": "Q110070377"
+      "name": "パブロ デュラン",
+      "player": "Q114906705"
     },
     {
       "goals": 9,
@@ -6231,11 +6246,6 @@
       "goals": 8,
       "name": "ウーゴ アルバレス アントゥネス",
       "player": "Q109250855"
-    },
-    {
-      "goals": 8,
-      "name": "パブロ デュラン",
-      "player": "Q114906705"
     },
     {
       "goals": 8,

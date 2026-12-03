@@ -1106,9 +1106,9 @@
     },
     "Q2074": {
       "d": 5,
-      "ga": 31,
+      "ga": 33,
       "gf": 37,
-      "l": 9,
+      "l": 10,
       "matches": [
         {
           "date": null,
@@ -1219,10 +1219,15 @@
           "date": null,
           "key": "it-2025-Q8603-Q2074",
           "score": "1–2"
+        },
+        {
+          "date": null,
+          "key": "it-2026-Q8603-Q2074",
+          "score": "0–2"
         }
       ],
-      "outcomes": "lwdwllwwlddwlwwwddllll",
-      "p": 22,
+      "outcomes": "lwdwllwwlddwlwwwddlllll",
+      "p": 23,
       "w": 8
     },
     "Q2609": {
@@ -1362,7 +1367,7 @@
       "w": 6
     },
     "Q2641": {
-      "d": 7,
+      "d": 8,
       "ga": 52,
       "gf": 20,
       "l": 15,
@@ -1486,10 +1491,15 @@
           "date": "2025-08-23",
           "key": "it-2025-Q8603-Q2641",
           "score": "0–2"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "it-2026-Q8603-Q2641",
+          "score": "0–0"
         }
       ],
-      "outcomes": "dllllwddldldllwdldllllll",
-      "p": 24,
+      "outcomes": "dllllwddldldllwdldlllllld",
+      "p": 25,
       "w": 2
     },
     "Q2674": {
@@ -2757,9 +2767,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-08",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 17,
+      "position": 18,
       "season": "it-2026"
     },
     {

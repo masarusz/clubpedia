@@ -938,7 +938,7 @@
     "Q182876": {
       "d": 11,
       "ga": 35,
-      "gf": 54,
+      "gf": 56,
       "l": 11,
       "matches": [
         {
@@ -1150,11 +1150,16 @@
           "date": "2025-11-01",
           "key": "fr-2025-Q182876-Q132885",
           "score": "0–1"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "fr-2026-Q182876-Q132885",
+          "score": "0–2"
         }
       ],
-      "outcomes": "wwldwdwlwdldlwwlddwlldwwwwwlwwldddwdwwllww",
-      "p": 42,
-      "w": 20
+      "outcomes": "wwldwdwlwdldlwwlddwlldwwwwwlwwldddwdwwllwww",
+      "p": 43,
+      "w": 21
     },
     "Q185163": {
       "d": 9,
@@ -4072,9 +4077,9 @@
     },
     "Q210864": {
       "d": 5,
-      "ga": 9,
-      "gf": 14,
-      "l": 2,
+      "ga": 12,
+      "gf": 16,
+      "l": 3,
       "matches": [
         {
           "date": "2003-09-13",
@@ -4135,10 +4140,15 @@
           "date": "2009-09-12",
           "key": "fr-2009-Q210864-Q132885",
           "score": "1–2"
+        },
+        {
+          "date": "2026-11-22",
+          "key": "fr-2026-Q132885-Q210864",
+          "score": "2–3"
         }
       ],
-      "outcomes": "wddlwlwdddww",
-      "p": 12,
+      "outcomes": "wddlwlwdddwwl",
+      "p": 13,
       "w": 5
     },
     "Q212269": {
@@ -6472,9 +6482,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 4,
+      "position": 3,
       "season": "fr-2026"
     },
     {
@@ -6645,6 +6655,11 @@
     },
     {
       "goals": 27,
+      "name": "アミーヌ グイリ",
+      "player": "Q30045780"
+    },
+    {
+      "goals": 27,
       "name": "ピエール＝エメリク オーバメヤン",
       "player": "Q44977"
     },
@@ -6657,11 +6672,6 @@
       "goals": 26,
       "name": "ミシー バチュアイ",
       "player": "Q2301910"
-    },
-    {
-      "goals": 25,
-      "name": "アミーヌ グイリ",
-      "player": "Q30045780"
     },
     {
       "goals": 24,
@@ -6844,6 +6854,11 @@
       "player": "Q44309"
     },
     {
+      "goals": 10,
+      "name": "イゴール ギリェルメ バルボザ ダ パイション",
+      "player": "Q65548497"
+    },
+    {
       "goals": 9,
       "name": "アドリアン ラビオ",
       "player": "Q18962"
@@ -6877,11 +6892,6 @@
       "goals": 8,
       "name": "アビブ バモゴ",
       "player": "Q194224"
-    },
-    {
-      "goals": 8,
-      "name": "イゴール ギリェルメ バルボザ ダ パイション",
-      "player": "Q65548497"
     },
     {
       "goals": 8,

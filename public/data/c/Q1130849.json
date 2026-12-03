@@ -278,7 +278,7 @@
     "Q18656": {
       "d": 17,
       "ga": 90,
-      "gf": 94,
+      "gf": 98,
       "l": 31,
       "matches": [
         {
@@ -620,11 +620,16 @@
           "date": "2026-05-03",
           "key": "en-2025-Q18656-Q1130849",
           "score": "3–2"
+        },
+        {
+          "date": "2026-11-22",
+          "key": "en-2026-Q1130849-Q18656",
+          "score": "4–0"
         }
       ],
-      "outcomes": "lddlwlwdlllddlldwwwwlllwlldlllllwwwlwldlllwwlllldddlwdwddwwwwldddwll",
-      "p": 68,
-      "w": 20
+      "outcomes": "lddlwlwdlllddlldwwwwlllwlldlllllwwwlwldlllwwlllldddlwdwddwwwwldddwllw",
+      "p": 69,
+      "w": 21
     },
     "Q18659": {
       "d": 3,
@@ -6070,9 +6075,9 @@
       "w": 23
     },
     "Q5794": {
-      "d": 26,
-      "ga": 59,
-      "gf": 96,
+      "d": 27,
+      "ga": 60,
+      "gf": 97,
       "l": 11,
       "matches": [
         {
@@ -6414,10 +6419,15 @@
           "date": "2026-04-19",
           "key": "en-2025-Q5794-Q1130849",
           "score": "1–2"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "en-2026-Q5794-Q1130849",
+          "score": "1–1"
         }
       ],
-      "outcomes": "wlwldllddddlwdldwwdwdwdwwlwwdlwwdwwwdlwwddwdddwdwwddwdwdldwwwdwlwdww",
-      "p": 68,
+      "outcomes": "wlwldllddddlwdldwwdwdwdwwlwwdlwwdwwwdlwwddwdddwdwwddwdwdldwwwdwlwdwwd",
+      "p": 69,
       "w": 31
     },
     "Q9616": {
@@ -7216,7 +7226,7 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
       "position": 4,
       "season": "en-2026"
@@ -7496,9 +7506,19 @@
       "player": "Q192840"
     },
     {
+      "goals": 19,
+      "name": "イアン ラッシュ",
+      "player": "Q219354"
+    },
+    {
       "goals": 18,
       "name": "トレント アレクサンダー＝アーノルド",
       "player": "Q27569376"
+    },
+    {
+      "goals": 18,
+      "name": "ソボスライ ドミニク",
+      "player": "Q30134278"
     },
     {
       "goals": 18,
@@ -7511,11 +7531,6 @@
       "player": "Q59719"
     },
     {
-      "goals": 17,
-      "name": "イアン ラッシュ",
-      "player": "Q219354"
-    },
-    {
       "goals": 16,
       "name": "ヨン アルネ リーセ",
       "player": "Q189827"
@@ -7524,11 +7539,6 @@
       "goals": 16,
       "name": "マルティン シュクルテル",
       "player": "Q192913"
-    },
-    {
-      "goals": 16,
-      "name": "ソボスライ ドミニク",
-      "player": "Q30134278"
     },
     {
       "goals": 16,
@@ -7701,6 +7711,11 @@
       "player": "Q329901"
     },
     {
+      "goals": 7,
+      "name": "フロリアン ヴィルツ",
+      "player": "Q94699949"
+    },
+    {
       "goals": 6,
       "name": "ディートマー ハマン",
       "player": "Q155903"
@@ -7719,11 +7734,6 @@
       "goals": 6,
       "name": "ロニー ローゼンタール",
       "player": "Q728892"
-    },
-    {
-      "goals": 6,
-      "name": "フロリアン ヴィルツ",
-      "player": "Q94699949"
     },
     {
       "goals": 5,
@@ -7782,13 +7792,18 @@
     },
     {
       "goals": 4,
-      "name": "デヴィッド バロウズ",
-      "player": "Q542287"
-    },
-    {
-      "goals": 4,
       "name": "南野拓実",
       "player": "Q776878"
+    },
+    {
+      "goals": 3,
+      "name": "ビクトル ムニョス",
+      "player": "Q121422889"
+    },
+    {
+      "goals": 3,
+      "name": "リオ エングモア",
+      "player": "Q131466230"
     },
     {
       "goals": 3,
@@ -7867,16 +7882,6 @@
     },
     {
       "goals": 2,
-      "name": "ビクトル ムニョス",
-      "player": "Q121422889"
-    },
-    {
-      "goals": 2,
-      "name": "リオ エングモア",
-      "player": "Q131466230"
-    },
-    {
-      "goals": 2,
       "name": "ティアゴ アルカンタラ",
       "player": "Q17493"
     },
@@ -7949,6 +7954,11 @@
       "goals": 2,
       "name": "リッキー ランバート",
       "player": "Q511720"
+    },
+    {
+      "goals": 2,
+      "name": "デヴィッド バロウズ",
+      "player": "Q542287"
     },
     {
       "goals": 2,

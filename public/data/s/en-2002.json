@@ -2354,6 +2354,32 @@
       "homeGoals": 3,
       "key": "en-2002-Q18711-Q18708",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Boa Morte",
+            "minute": "51",
+            "player": "Q316512"
+          }
+        ],
+        "home": [
+          {
+            "display": "Ángel",
+            "minute": "20",
+            "player": "Q310620"
+          },
+          {
+            "display": "Allbäck",
+            "minute": "66",
+            "player": "Q313610"
+          },
+          {
+            "display": "Leonhardsen",
+            "minute": "83",
+            "player": "Q329901"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -2434,6 +2460,27 @@
       "homeGoals": 2,
       "key": "en-2002-Q18711-Q18744",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Koumas",
+            "minute": "29",
+            "player": "Q553549"
+          }
+        ],
+        "home": [
+          {
+            "display": "Vassell",
+            "minute": "16",
+            "player": "Q314865"
+          },
+          {
+            "display": "Hitzlsperger",
+            "minute": "90",
+            "player": "Q57152"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -2444,6 +2491,37 @@
       "homeGoals": 4,
       "key": "en-2002-Q18711-Q18747",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Di Canio",
+            "minute": "70",
+            "player": "Q44655"
+          }
+        ],
+        "home": [
+          {
+            "display": "Hendrie",
+            "minute": "29",
+            "player": "Q952994"
+          },
+          {
+            "display": "Leonhardsen",
+            "minute": "59",
+            "player": "Q329901"
+          },
+          {
+            "display": "Dublin",
+            "minute": "72",
+            "player": "Q531093"
+          },
+          {
+            "display": "Vassell",
+            "minute": "80",
+            "player": "Q314865"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -2464,6 +2542,26 @@
       "homeGoals": 3,
       "key": "en-2002-Q18711-Q19446",
       "note": null,
+      "scorers": {
+        "away": [],
+        "home": [
+          {
+            "display": "Dublin",
+            "minute": "2",
+            "player": "Q531093"
+          },
+          {
+            "display": "Dublin",
+            "minute": "40",
+            "player": "Q531093"
+          },
+          {
+            "display": "Barry",
+            "minute": "81",
+            "player": "Q191855"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -2483,9 +2581,9 @@
             "player": "Q531093"
           },
           {
-            "display": "Dublin",
+            "display": "Vassell",
             "minute": "80",
-            "player": "Q531093"
+            "player": "Q314865"
           }
         ]
       },
@@ -2508,9 +2606,9 @@
             "player": "Q353013"
           },
           {
-            "display": "de la Cruz",
+            "display": "S Moore",
             "minute": "83",
-            "player": "Q353013"
+            "player": "Q3972260"
           }
         ]
       },
@@ -2564,6 +2662,23 @@
       "homeGoals": 1,
       "key": "en-2002-Q18711-Q9617",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Ljungberg",
+            "minute": "56",
+            "player": "Q10560"
+          }
+        ],
+        "home": [
+          {
+            "display": "Touré",
+            "minute": "71",
+            "ownGoal": true,
+            "player": "Q147589"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -5068,6 +5183,33 @@
       "homeGoals": 2,
       "key": "en-2002-Q18747-Q18711",
       "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Vassell",
+            "minute": "36",
+            "penalty": true,
+            "player": "Q314865"
+          },
+          {
+            "display": "Leonhardsen",
+            "minute": "52",
+            "player": "Q329901"
+          }
+        ],
+        "home": [
+          {
+            "display": "Sinclair",
+            "minute": "15",
+            "player": "Q433702"
+          },
+          {
+            "display": "Kanouté",
+            "minute": "65",
+            "player": "Q218394"
+          }
+        ]
+      },
       "status": "played"
     },
     {
@@ -9094,32 +9236,56 @@
         "goals": 2,
         "id": "Q311191",
         "japan": true
+      },
+      {
+        "goals": 1,
+        "id": "Q316512"
       }
     ],
     "Q18711": [
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q57152"
       },
       {
-        "goals": 6,
+        "goals": 3,
+        "id": "Q329901"
+      },
+      {
+        "goals": 8,
         "id": "Q531093"
       },
       {
         "goals": 1,
+        "id": "Q952994"
+      },
+      {
+        "goals": 5,
         "id": "Q314865"
+      },
+      {
+        "goals": 1,
+        "id": "Q310620"
       },
       {
         "goals": 1,
         "id": "Q1102763"
       },
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q313610"
       },
       {
-        "goals": 2,
+        "goals": 1,
+        "id": "Q191855"
+      },
+      {
+        "goals": 1,
         "id": "Q353013"
+      },
+      {
+        "goals": 1,
+        "id": "Q3972260"
       }
     ],
     "Q18716": [
@@ -9311,6 +9477,10 @@
         "id": "Q1164562"
       },
       {
+        "goals": 4,
+        "id": "Q553549"
+      },
+      {
         "goals": 2,
         "id": "Q2482726"
       },
@@ -9325,10 +9495,6 @@
       {
         "goals": 1,
         "id": "Q1732454"
-      },
-      {
-        "goals": 3,
-        "id": "Q553549"
       },
       {
         "goals": 1,
@@ -9357,15 +9523,15 @@
         "id": "Q311709"
       },
       {
-        "goals": 7,
+        "goals": 8,
         "id": "Q433702"
       },
       {
-        "goals": 6,
+        "goals": 7,
         "id": "Q44655"
       },
       {
-        "goals": 4,
+        "goals": 5,
         "id": "Q218394"
       },
       {
@@ -9720,7 +9886,7 @@
         "id": "Q599675"
       },
       {
-        "goals": 5,
+        "goals": 6,
         "id": "Q10560"
       },
       {

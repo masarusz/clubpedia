@@ -3520,9 +3520,9 @@
     },
     "Q631": {
       "d": 9,
-      "ga": 80,
+      "ga": 84,
       "gf": 30,
-      "l": 25,
+      "l": 26,
       "matches": [
         {
           "date": "1993-05-16",
@@ -3715,12 +3715,12 @@
           "score": "2–1"
         },
         {
-          "date": null,
+          "date": "2024-08-17",
           "key": "it-2024-Q2074-Q631",
           "score": "2–2"
         },
         {
-          "date": null,
+          "date": "2025-02-22",
           "key": "it-2024-Q631-Q2074",
           "score": "1–0"
         },
@@ -3733,10 +3733,15 @@
           "date": null,
           "key": "it-2025-Q631-Q2074",
           "score": "2–0"
+        },
+        {
+          "date": null,
+          "key": "it-2026-Q631-Q2074",
+          "score": "4–0"
         }
       ],
-      "outcomes": "dlwwwldlldldllllddwlwlwlwlwllllllldldldlll",
-      "p": 42,
+      "outcomes": "dlwwwldlldldllllddwlwlwlwlwllllllldldldllll",
+      "p": 43,
       "w": 8
     },
     "Q652516": {
@@ -4270,7 +4275,7 @@
     "Q8603": {
       "d": 5,
       "ga": 37,
-      "gf": 31,
+      "gf": 33,
       "l": 8,
       "matches": [
         {
@@ -4382,11 +4387,16 @@
           "date": null,
           "key": "it-2025-Q8603-Q2074",
           "score": "1–2"
+        },
+        {
+          "date": null,
+          "key": "it-2026-Q8603-Q2074",
+          "score": "0–2"
         }
       ],
-      "outcomes": "wldlwwllwddlwlllddwwww",
-      "p": 22,
-      "w": 9
+      "outcomes": "wldlwwllwddlwlllddwwwww",
+      "p": 23,
+      "w": 10
     },
     "Q8615": {
       "d": 1,
@@ -4543,9 +4553,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-08",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 13,
+      "position": 11,
       "season": "it-2026"
     },
     {
@@ -4816,6 +4826,11 @@
       "player": "Q510039"
     },
     {
+      "goals": 6,
+      "name": "ミルティン オスマイッチ",
+      "player": "Q57315517"
+    },
+    {
       "goals": 5,
       "name": "ミケーレ パドヴァーノ",
       "player": "Q1931119"
@@ -4856,6 +4871,11 @@
       "player": "Q64896366"
     },
     {
+      "goals": 5,
+      "name": "ジュニオール ウォルター メシアス",
+      "player": "Q69691627"
+    },
+    {
       "goals": 4,
       "name": "ティアゴ モッタ",
       "player": "Q191885"
@@ -4894,11 +4914,6 @@
       "goals": 4,
       "name": "ヨン ファント シップ",
       "player": "Q529563"
-    },
-    {
-      "goals": 4,
-      "name": "ジュニオール ウォルター メシアス",
-      "player": "Q69691627"
     },
     {
       "goals": 4,
@@ -5107,8 +5122,8 @@
     },
     {
       "goals": 2,
-      "name": "ミルティン オスマイッチ",
-      "player": "Q57315517"
+      "name": "アレッサンドロ ヴォリャッコ",
+      "player": "Q59656067"
     },
     {
       "goals": 2,
@@ -5409,11 +5424,6 @@
       "goals": 1,
       "name": "レナート チボラ",
       "player": "Q56249859"
-    },
-    {
-      "goals": 1,
-      "name": "アレッサンドロ ヴォリャッコ",
-      "player": "Q59656067"
     },
     {
       "goals": 1,

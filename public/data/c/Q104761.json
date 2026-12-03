@@ -987,12 +987,12 @@
           "score": "0–3"
         },
         {
-          "date": null,
+          "date": "2008-10-24",
           "key": "de-2008-Q104761-Q104770",
           "score": "2–0"
         },
         {
-          "date": null,
+          "date": "2009-04-05",
           "key": "de-2008-Q104770-Q104761",
           "score": "0–2"
         },
@@ -3492,7 +3492,7 @@
     "Q160532": {
       "d": 1,
       "ga": 5,
-      "gf": 12,
+      "gf": 16,
       "l": 0,
       "matches": [
         {
@@ -3514,11 +3514,16 @@
           "date": "2020-01-19",
           "key": "de-2019-Q160532-Q104761",
           "score": "1–4"
+        },
+        {
+          "date": "2026-11-21",
+          "key": "de-2026-Q104761-Q160532",
+          "score": "4–0"
         }
       ],
-      "outcomes": "dwww",
-      "p": 4,
-      "w": 3
+      "outcomes": "dwwww",
+      "p": 5,
+      "w": 4
     },
     "Q162251": {
       "d": 1,
@@ -3876,7 +3881,7 @@
           "score": "2–1"
         },
         {
-          "date": null,
+          "date": "1999-03-19",
           "key": "de-1998-Q104761-Q32494",
           "score": "1–1"
         },
@@ -4584,8 +4589,8 @@
     },
     "Q41420": {
       "d": 17,
-      "ga": 111,
-      "gf": 102,
+      "ga": 112,
+      "gf": 104,
       "l": 27,
       "matches": [
         {
@@ -4927,11 +4932,16 @@
           "date": "2026-04-11",
           "key": "de-2025-Q41420-Q104761",
           "score": "0–1"
+        },
+        {
+          "date": "2026-11-29",
+          "key": "de-2026-Q41420-Q104761",
+          "score": "1–2"
         }
       ],
-      "outcomes": "dwwldwdlwldwwlwdwwwddlwdllwwwwdllddllwdllldwdwllwldlllwlwllwllddlwlw",
-      "p": 68,
-      "w": 24
+      "outcomes": "dwwldwdlwldwwlwdwwwddlwdllwwwwdllddllwdllldwdwllwldlllwlwllwllddlwlww",
+      "p": 69,
+      "w": 25
     },
     "Q4512": {
       "d": 14,
@@ -6340,7 +6350,7 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
       "position": 5,
       "season": "de-2026"
@@ -6485,7 +6495,7 @@
   "titleCount": 1,
   "topScorers": [
     {
-      "goals": 105,
+      "goals": 108,
       "name": "シュテファン キースリング",
       "player": "Q106387"
     },
@@ -6495,7 +6505,7 @@
       "player": "Q310519"
     },
     {
-      "goals": 88,
+      "goals": 90,
       "name": "パトリック シック",
       "player": "Q16910257"
     },
@@ -6666,6 +6676,11 @@
     },
     {
       "goals": 10,
+      "name": "トランクイロ バルネッタ",
+      "player": "Q207949"
+    },
+    {
+      "goals": 10,
       "name": "シュテファン ライナルツ",
       "player": "Q376386"
     },
@@ -6673,11 +6688,6 @@
       "goals": 10,
       "name": "ケレム デミルバイ",
       "player": "Q822762"
-    },
-    {
-      "goals": 9,
-      "name": "トランクイロ バルネッタ",
-      "player": "Q207949"
     },
     {
       "goals": 9,
@@ -6713,6 +6723,11 @@
       "goals": 8,
       "name": "ネイサン テラ",
       "player": "Q96464733"
+    },
+    {
+      "goals": 7,
+      "name": "マヌエル フリードリヒ",
+      "player": "Q110523"
     },
     {
       "goals": 7,
@@ -6781,11 +6796,6 @@
     },
     {
       "goals": 6,
-      "name": "カリム ハグイ",
-      "player": "Q362296"
-    },
-    {
-      "goals": 6,
       "name": "ベルント シュスター",
       "player": "Q44389"
     },
@@ -6803,11 +6813,6 @@
       "goals": 5,
       "name": "エルネスト ポク",
       "player": "Q106955899"
-    },
-    {
-      "goals": 5,
-      "name": "マヌエル フリードリヒ",
-      "player": "Q110523"
     },
     {
       "goals": 5,
@@ -6906,6 +6911,11 @@
     },
     {
       "goals": 3,
+      "name": "テオファニス ゲカス",
+      "player": "Q201885"
+    },
+    {
+      "goals": 3,
       "name": "Juan",
       "player": "Q202429"
     },
@@ -6955,6 +6965,16 @@
       "player": "Q7807765"
     },
     {
+      "goals": 3,
+      "name": "エセキエル フェルナンデス",
+      "player": "Q83750159"
+    },
+    {
+      "goals": 2,
+      "name": "Afonso Moreira",
+      "player": "Q121423143"
+    },
+    {
       "goals": 2,
       "name": "ニコ コヴァチ",
       "player": "Q154305"
@@ -6968,11 +6988,6 @@
       "goals": 2,
       "name": "エミリアーノ ブエンディア",
       "player": "Q18637343"
-    },
-    {
-      "goals": 2,
-      "name": "テオファニス ゲカス",
-      "player": "Q201885"
     },
     {
       "goals": 2,
@@ -6993,6 +7008,11 @@
       "goals": 2,
       "name": "レネ リドレヴィッツ",
       "player": "Q319462"
+    },
+    {
+      "goals": 2,
+      "name": "カリム ハグイ",
+      "player": "Q362296"
     },
     {
       "goals": 2,
@@ -7183,11 +7203,6 @@
       "goals": 1,
       "name": "エリク マイヤー",
       "player": "Q697779"
-    },
-    {
-      "goals": 1,
-      "name": "エセキエル フェルナンデス",
-      "player": "Q83750159"
     },
     {
       "goals": 1,

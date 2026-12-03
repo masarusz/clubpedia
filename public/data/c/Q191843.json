@@ -2603,9 +2603,9 @@
       "w": 9
     },
     "Q19518": {
-      "d": 9,
-      "ga": 25,
-      "gf": 46,
+      "d": 10,
+      "ga": 26,
+      "gf": 47,
       "l": 7,
       "matches": [
         {
@@ -2777,10 +2777,15 @@
           "date": "2026-01-02",
           "key": "fr-2025-Q19518-Q191843",
           "score": "0–3"
+        },
+        {
+          "date": null,
+          "key": "fr-2026-Q191843-Q19518",
+          "score": "1–1"
         }
       ],
-      "outcomes": "ldwdwwwlwldwwdwdwwddllldwwwwwwldww",
-      "p": 34,
+      "outcomes": "ldwdwwwlwldwwdwdwwddllldwwwwwwldwwd",
+      "p": 35,
       "w": 18
     },
     "Q19521": {
@@ -5021,8 +5026,8 @@
     },
     "Q845137": {
       "d": 2,
-      "ga": 13,
-      "gf": 23,
+      "ga": 15,
+      "gf": 28,
       "l": 2,
       "matches": [
         {
@@ -5084,11 +5089,16 @@
           "date": "2025-11-30",
           "key": "fr-2025-Q845137-Q191843",
           "score": "1–2"
+        },
+        {
+          "date": null,
+          "key": "fr-2026-Q845137-Q191843",
+          "score": "2–5"
         }
       ],
-      "outcomes": "lwlddwwwwwww",
-      "p": 12,
-      "w": 8
+      "outcomes": "lwlddwwwwwwww",
+      "p": 13,
+      "w": 9
     },
     "Q870182": {
       "d": 1,
@@ -5144,9 +5154,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 11,
+      "position": 9,
       "season": "fr-2026"
     },
     {
@@ -5379,6 +5389,11 @@
     },
     {
       "goals": 8,
+      "name": "アブダラ シマ",
+      "player": "Q100999415"
+    },
+    {
+      "goals": 8,
       "name": "ヨアン トゥズガル",
       "player": "Q3572373"
     },
@@ -5496,11 +5511,6 @@
       "goals": 3,
       "name": "ママドゥ サンガレ",
       "player": "Q99296828"
-    },
-    {
-      "goals": 2,
-      "name": "アブダラ シマ",
-      "player": "Q100999415"
     },
     {
       "goals": 2,

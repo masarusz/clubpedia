@@ -1457,9 +1457,9 @@
       "w": 10
     },
     "Q1886": {
-      "d": 17,
-      "ga": 56,
-      "gf": 100,
+      "d": 18,
+      "ga": 60,
+      "gf": 104,
       "l": 9,
       "matches": [
         {
@@ -1741,10 +1741,15 @@
           "date": "2026-03-14",
           "key": "it-2025-Q631-Q1886",
           "score": "1–1"
+        },
+        {
+          "date": "2026-11-22",
+          "key": "it-2026-Q1886-Q631",
+          "score": "4–4"
         }
       ],
-      "outcomes": "dwlldwdwwwwwwldwwwdwwwlwdwddlldlwwdwlwdwldwddwddwwwwwwwd",
-      "p": 56,
+      "outcomes": "dwlldwdwwwwwwldwwwdwwwlwdwddlldlwwdwlwdwldwddwddwwwwwwwdd",
+      "p": 57,
       "w": 30
     },
     "Q1893": {
@@ -2285,7 +2290,7 @@
           "score": "0–3"
         },
         {
-          "date": null,
+          "date": "2025-04-12",
           "key": "it-2024-Q631-Q1900",
           "score": "3–1"
         },
@@ -2931,7 +2936,7 @@
     "Q2074": {
       "d": 9,
       "ga": 30,
-      "gf": 80,
+      "gf": 84,
       "l": 8,
       "matches": [
         {
@@ -3125,12 +3130,12 @@
           "score": "2–1"
         },
         {
-          "date": null,
+          "date": "2024-08-17",
           "key": "it-2024-Q2074-Q631",
           "score": "2–2"
         },
         {
-          "date": null,
+          "date": "2025-02-22",
           "key": "it-2024-Q631-Q2074",
           "score": "1–0"
         },
@@ -3143,11 +3148,16 @@
           "date": null,
           "key": "it-2025-Q631-Q2074",
           "score": "2–0"
+        },
+        {
+          "date": null,
+          "key": "it-2026-Q631-Q2074",
+          "score": "4–0"
         }
       ],
-      "outcomes": "dwlllwdwwdwdwwwwddlwlwlwlwlwwwwwwwdwdwdwww",
-      "p": 42,
-      "w": 25
+      "outcomes": "dwlllwdwwdwdwwwwddlwlwlwlwlwwwwwwwdwdwdwwww",
+      "p": 43,
+      "w": 26
     },
     "Q2609": {
       "d": 21,
@@ -4169,7 +4179,7 @@
           "score": "2–2"
         },
         {
-          "date": null,
+          "date": "2024-12-06",
           "key": "it-2024-Q631-Q2693",
           "score": "3–1"
         },
@@ -6195,7 +6205,7 @@
           "score": "3–1"
         },
         {
-          "date": null,
+          "date": "2024-10-30",
           "key": "it-2024-Q6703-Q631",
           "score": "0–3"
         }
@@ -6958,9 +6968,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-08",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 2,
+      "position": 3,
       "season": "it-2026"
     },
     {
@@ -7148,7 +7158,7 @@
       "player": "Q297397"
     },
     {
-      "goals": 46,
+      "goals": 48,
       "name": "マルクス テュラム",
       "player": "Q19903718"
     },
@@ -7233,7 +7243,7 @@
       "player": "Q192035"
     },
     {
-      "goals": 20,
+      "goals": 21,
       "name": "ニコロ バレッラ",
       "player": "Q20090225"
     },
@@ -7253,7 +7263,7 @@
       "player": "Q19882816"
     },
     {
-      "goals": 17,
+      "goals": 18,
       "name": "フェデリコ ディマルコ",
       "player": "Q20204829"
     },
@@ -7296,6 +7306,11 @@
       "goals": 13,
       "name": "ワルテル サムエル",
       "player": "Q193702"
+    },
+    {
+      "goals": 12,
+      "name": "フランチェスコ ピーオ エスポージト",
+      "player": "Q119237165"
     },
     {
       "goals": 12,
@@ -7388,9 +7403,9 @@
       "player": "Q333793"
     },
     {
-      "goals": 8,
-      "name": "フランチェスコ ピーオ エスポージト",
-      "player": "Q119237165"
+      "goals": 9,
+      "name": "ダヴィデ フラッテージ",
+      "player": "Q55366763"
     },
     {
       "goals": 8,
@@ -7401,6 +7416,11 @@
       "goals": 8,
       "name": "ダビド スアソ",
       "player": "Q212756"
+    },
+    {
+      "goals": 8,
+      "name": "マルコ アルナウトヴィッチ",
+      "player": "Q313575"
     },
     {
       "goals": 8,
@@ -7459,11 +7479,6 @@
     },
     {
       "goals": 7,
-      "name": "マルコ アルナウトヴィッチ",
-      "player": "Q313575"
-    },
-    {
-      "goals": 7,
       "name": "ルイジ ディ ビアジョ",
       "player": "Q314053"
     },
@@ -7476,11 +7491,6 @@
       "goals": 7,
       "name": "クラレンス セードルフ",
       "player": "Q484909"
-    },
-    {
-      "goals": 7,
-      "name": "ダヴィデ フラッテージ",
-      "player": "Q55366763"
     },
     {
       "goals": 6,
@@ -7501,6 +7511,11 @@
       "goals": 6,
       "name": "ステヴァン ヨヴェティッチ",
       "player": "Q294541"
+    },
+    {
+      "goals": 6,
+      "name": "ヤン アウレル ビセック",
+      "player": "Q43769705"
     },
     {
       "goals": 6,
@@ -7541,11 +7556,6 @@
       "goals": 5,
       "name": "パブロ オスバルド",
       "player": "Q313927"
-    },
-    {
-      "goals": 5,
-      "name": "ヤン アウレル ビセック",
-      "player": "Q43769705"
     },
     {
       "goals": 5,
@@ -7629,6 +7639,11 @@
     },
     {
       "goals": 3,
+      "name": "ペタル スチッチ",
+      "player": "Q120907522"
+    },
+    {
+      "goals": 3,
       "name": "ロビン ゴセンス",
       "player": "Q15644548"
     },
@@ -7706,11 +7721,6 @@
       "goals": 2,
       "name": "ファビオ カンナヴァーロ",
       "player": "Q102027"
-    },
-    {
-      "goals": 2,
-      "name": "ペタル スチッチ",
-      "player": "Q120907522"
     },
     {
       "goals": 2,

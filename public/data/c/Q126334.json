@@ -3041,9 +3041,9 @@
     },
     "Q218372": {
       "d": 4,
-      "ga": 20,
+      "ga": 21,
       "gf": 15,
-      "l": 5,
+      "l": 6,
       "matches": [
         {
           "date": "2019-12-03",
@@ -3109,10 +3109,15 @@
           "date": "2026-05-13",
           "key": "fr-2025-Q218372-Q126334",
           "score": "1–2"
+        },
+        {
+          "date": null,
+          "key": "fr-2026-Q126334-Q218372",
+          "score": "0–1"
         }
       ],
-      "outcomes": "ldwwwldlddllw",
-      "p": 13,
+      "outcomes": "ldwwwldlddllwl",
+      "p": 14,
       "w": 4
     },
     "Q221525": {
@@ -3440,8 +3445,8 @@
     },
     "Q328658": {
       "d": 3,
-      "ga": 27,
-      "gf": 26,
+      "ga": 28,
+      "gf": 29,
       "l": 11,
       "matches": [
         {
@@ -3563,11 +3568,16 @@
           "date": "2026-02-08",
           "key": "fr-2025-Q328658-Q126334",
           "score": "2–1"
+        },
+        {
+          "date": null,
+          "key": "fr-2026-Q328658-Q126334",
+          "score": "1–3"
         }
       ],
-      "outcomes": "wllwwlwlwlldlwlwddwllwwl",
-      "p": 24,
-      "w": 10
+      "outcomes": "wllwwlwlwlldlwlwddwllwwlw",
+      "p": 25,
+      "w": 11
     },
     "Q459148": {
       "d": 4,
@@ -4696,9 +4706,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 13,
+      "position": 14,
       "season": "fr-2026"
     },
     {
@@ -4930,11 +4940,6 @@
       "goals": 4,
       "name": "Sam Amo-Ameyaw",
       "player": "Q118869958"
-    },
-    {
-      "goals": 4,
-      "name": "Gessime Yassine",
-      "player": "Q126436400"
     },
     {
       "goals": 4,

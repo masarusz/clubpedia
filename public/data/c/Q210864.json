@@ -45,8 +45,8 @@
     },
     "Q132885": {
       "d": 5,
-      "ga": 14,
-      "gf": 9,
+      "ga": 16,
+      "gf": 12,
       "l": 5,
       "matches": [
         {
@@ -108,11 +108,16 @@
           "date": "2009-09-12",
           "key": "fr-2009-Q210864-Q132885",
           "score": "1–2"
+        },
+        {
+          "date": "2026-11-22",
+          "key": "fr-2026-Q132885-Q210864",
+          "score": "2–3"
         }
       ],
-      "outcomes": "lddwlwldddll",
-      "p": 12,
-      "w": 2
+      "outcomes": "lddwlwldddllw",
+      "p": 13,
+      "w": 3
     },
     "Q172476": {
       "d": 3,
@@ -741,8 +746,8 @@
     },
     "Q19516": {
       "d": 6,
-      "ga": 18,
-      "gf": 12,
+      "ga": 19,
+      "gf": 14,
       "l": 4,
       "matches": [
         {
@@ -804,11 +809,16 @@
           "date": "2010-04-24",
           "key": "fr-2009-Q210864-Q19516",
           "score": "1–2"
+        },
+        {
+          "date": "2026-11-28",
+          "key": "fr-2026-Q210864-Q19516",
+          "score": "2–1"
         }
       ],
-      "outcomes": "ddldwdldwdll",
-      "p": 12,
-      "w": 2
+      "outcomes": "ddldwdldwdllw",
+      "p": 13,
+      "w": 3
     },
     "Q19518": {
       "d": 4,
@@ -1535,9 +1545,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 15,
+      "position": 13,
       "season": "fr-2026"
     },
     {
@@ -1588,14 +1598,14 @@
       "player": "Q331938"
     },
     {
+      "goals": 6,
+      "name": "Louis Mafouta",
+      "player": "Q50505421"
+    },
+    {
       "goals": 5,
       "name": "アントニー ル タレク",
       "player": "Q128895"
-    },
-    {
-      "goals": 4,
-      "name": "Louis Mafouta",
-      "player": "Q50505421"
     },
     {
       "goals": 3,
@@ -1614,6 +1624,11 @@
     },
     {
       "goals": 2,
+      "name": "Erwan Colas",
+      "player": "Q139778443"
+    },
+    {
+      "goals": 2,
       "name": "ステファン セセニョン",
       "player": "Q150207"
     },
@@ -1629,8 +1644,8 @@
     },
     {
       "goals": 1,
-      "name": "Erwan Colas",
-      "player": "Q139778443"
+      "name": "Jean Vercruysse",
+      "player": "Q140640161"
     },
     {
       "goals": 1,
@@ -1641,6 +1656,11 @@
       "goals": 1,
       "name": "Roland Lamah",
       "player": "Q2083351"
+    },
+    {
+      "goals": 1,
+      "name": "Antoine Rabillard",
+      "player": "Q22279825"
     },
     {
       "goals": 1,

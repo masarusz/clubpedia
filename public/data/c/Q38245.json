@@ -1088,12 +1088,12 @@
           "score": "6–3"
         },
         {
-          "date": null,
+          "date": "2008-08-24",
           "key": "de-2008-Q104770-Q38245",
           "score": "1–1"
         },
         {
-          "date": null,
+          "date": "2009-02-07",
           "key": "de-2008-Q38245-Q104770",
           "score": "2–2"
         },
@@ -3302,7 +3302,7 @@
     "Q22707": {
       "d": 9,
       "ga": 48,
-      "gf": 55,
+      "gf": 56,
       "l": 11,
       "matches": [
         {
@@ -3474,11 +3474,16 @@
           "date": "2026-01-24",
           "key": "de-2025-Q38245-Q22707",
           "score": "1–3"
+        },
+        {
+          "date": "2026-11-21",
+          "key": "de-2026-Q38245-Q22707",
+          "score": "1–0"
         }
       ],
-      "outcomes": "lddlllwwdllwdlldddwwwwwwldlwwwdwwl",
-      "p": 34,
-      "w": 14
+      "outcomes": "lddlllwwdllwdlldddwwwwwwldlwwwdwwlw",
+      "p": 35,
+      "w": 15
     },
     "Q32494": {
       "d": 14,
@@ -4169,9 +4174,9 @@
       "w": 12
     },
     "Q4512": {
-      "d": 14,
-      "ga": 94,
-      "gf": 77,
+      "d": 15,
+      "ga": 96,
+      "gf": 79,
       "l": 23,
       "matches": [
         {
@@ -4433,10 +4438,15 @@
           "date": "2026-01-13",
           "key": "de-2025-Q4512-Q38245",
           "score": "3–2"
+        },
+        {
+          "date": "2026-11-28",
+          "key": "de-2026-Q4512-Q38245",
+          "score": "2–2"
         }
       ],
-      "outcomes": "wddwdldldllwwllldwldlldllllwllwdlllwwlwwdddwdwllwwdl",
-      "p": 52,
+      "outcomes": "wddwdldldllwwllldwldlldllllwllwdlllwwlwwdddwdwllwwdld",
+      "p": 53,
       "w": 15
     },
     "Q479351": {
@@ -5309,9 +5319,9 @@
   },
   "positions": [
     {
-      "asOf": "2026-11-09",
+      "asOf": "2026-11-30",
       "inProgress": true,
-      "position": 10,
+      "position": 7,
       "season": "de-2026"
     },
     {
@@ -5445,7 +5455,7 @@
       "player": "Q379603"
     },
     {
-      "goals": 27,
+      "goals": 28,
       "name": "ヨアニス アマナティディス",
       "player": "Q318563"
     },
@@ -5475,14 +5485,19 @@
       "player": "Q100602910"
     },
     {
-      "goals": 18,
+      "goals": 19,
       "name": "ヨナタン ブルカルト",
       "player": "Q56635612"
     },
     {
-      "goals": 17,
+      "goals": 18,
       "name": "アンスガー クナウフ",
       "player": "Q104035264"
+    },
+    {
+      "goals": 17,
+      "name": "マルコ ルス",
+      "player": "Q708042"
     },
     {
       "goals": 16,
@@ -5503,11 +5518,6 @@
       "goals": 16,
       "name": "オーガスティン オコチャ",
       "player": "Q605817"
-    },
-    {
-      "goals": 16,
-      "name": "マルコ ルス",
-      "player": "Q708042"
     },
     {
       "goals": 15,
@@ -5566,11 +5576,6 @@
     },
     {
       "goals": 11,
-      "name": "Alexander Schur",
-      "player": "Q1750753"
-    },
-    {
-      "goals": 11,
       "name": "Ralf Weber",
       "player": "Q535489"
     },
@@ -5593,6 +5598,11 @@
       "goals": 10,
       "name": "ゴンサロ パシエンシア",
       "player": "Q16236424"
+    },
+    {
+      "goals": 10,
+      "name": "Alexander Schur",
+      "player": "Q1750753"
     },
     {
       "goals": 10,
@@ -5626,6 +5636,11 @@
     },
     {
       "goals": 9,
+      "name": "マルティン フェニン",
+      "player": "Q314238"
+    },
+    {
+      "goals": 9,
       "name": "ホルスト ヘルト",
       "player": "Q63088"
     },
@@ -5638,6 +5653,16 @@
       "goals": 9,
       "name": "Jan Furtok",
       "player": "Q991778"
+    },
+    {
+      "goals": 8,
+      "name": "Younes Ebnoutalib",
+      "player": "Q136388604"
+    },
+    {
+      "goals": 8,
+      "name": "Marco Gebhardt",
+      "player": "Q1893742"
     },
     {
       "goals": 8,
@@ -5676,16 +5701,6 @@
     },
     {
       "goals": 7,
-      "name": "Younes Ebnoutalib",
-      "player": "Q136388604"
-    },
-    {
-      "goals": 7,
-      "name": "Marco Gebhardt",
-      "player": "Q1893742"
-    },
-    {
-      "goals": 7,
       "name": "Mirko Dickhaut",
       "player": "Q1938276"
     },
@@ -5713,11 +5728,6 @@
       "goals": 7,
       "name": "ジブリル ソウ",
       "player": "Q27995699"
-    },
-    {
-      "goals": 7,
-      "name": "マルティン フェニン",
-      "player": "Q314238"
     },
     {
       "goals": 7,
@@ -6066,11 +6076,6 @@
     },
     {
       "goals": 2,
-      "name": "Ingo Hertzsch",
-      "player": "Q462258"
-    },
-    {
-      "goals": 2,
       "name": "バスティアン オツィプカ",
       "player": "Q524589"
     },
@@ -6268,6 +6273,11 @@
       "goals": 1,
       "name": "エルヴィン ホッファー",
       "player": "Q44983"
+    },
+    {
+      "goals": 1,
+      "name": "Ingo Hertzsch",
+      "player": "Q462258"
     },
     {
       "goals": 1,

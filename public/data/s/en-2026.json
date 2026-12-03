@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-09",
+  "asOf": "2026-11-30",
   "champion": null,
   "id": "en-2026",
   "inProgress": true,
@@ -128,6 +128,71 @@
             "display": "Calvert-Lewin",
             "minute": "79",
             "player": "Q19956709"
+          }
+        ]
+      },
+      "status": "played"
+    },
+    {
+      "away": "Q19580",
+      "awayGoals": 0,
+      "date": "2026-11-28",
+      "home": "Q1128631",
+      "homeGoals": 3,
+      "key": "en-2026-Q1128631-Q19580",
+      "note": null,
+      "scorers": {
+        "away": [],
+        "home": [
+          {
+            "display": "Calvert-Lewin",
+            "minute": "40",
+            "player": "Q19956709"
+          },
+          {
+            "display": "Longstaff",
+            "minute": "45",
+            "player": "Q28542599"
+          },
+          {
+            "display": "Longstaff",
+            "minute": "66",
+            "player": "Q28542599"
+          }
+        ]
+      },
+      "status": "played"
+    },
+    {
+      "away": "Q18656",
+      "awayGoals": 0,
+      "date": "2026-11-22",
+      "home": "Q1130849",
+      "homeGoals": 4,
+      "key": "en-2026-Q1130849-Q18656",
+      "note": null,
+      "scorers": {
+        "away": [],
+        "home": [
+          {
+            "display": "Szoboszlai",
+            "minute": "10",
+            "player": "Q30134278"
+          },
+          {
+            "display": "Wirtz",
+            "minute": "13",
+            "player": "Q94699949"
+          },
+          {
+            "display": "Ngumoha",
+            "minute": "66",
+            "player": "Q131466230"
+          },
+          {
+            "display": "Muñoz",
+            "minute": "82",
+            "player": "Q121422889"
           }
         ]
       },
@@ -375,6 +440,41 @@
       "status": "played"
     },
     {
+      "away": "Q19571",
+      "awayGoals": 4,
+      "date": "2026-11-28",
+      "home": "Q18656",
+      "homeGoals": 0,
+      "key": "en-2026-Q18656-Q19571",
+      "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Wilson",
+            "minute": "19",
+            "player": "Q5022998"
+          },
+          {
+            "display": "Wilson",
+            "minute": "32",
+            "player": "Q5022998"
+          },
+          {
+            "display": "Ajer",
+            "minute": "82",
+            "player": "Q18157457"
+          },
+          {
+            "display": "Schade",
+            "minute": "90+1",
+            "player": "Q103845834"
+          }
+        ],
+        "home": []
+      },
+      "status": "played"
+    },
+    {
       "away": "Q50602",
       "awayGoals": 1,
       "date": "2026-09-13",
@@ -562,6 +662,38 @@
       "status": "played"
     },
     {
+      "away": "Q19568",
+      "awayGoals": 2,
+      "date": "2026-11-29",
+      "home": "Q18708",
+      "homeGoals": 1,
+      "key": "en-2026-Q18708-Q19568",
+      "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Tavernier",
+            "minute": "21",
+            "player": "Q37996874"
+          },
+          {
+            "display": "Kluivert",
+            "minute": "62",
+            "player": "Q26934107"
+          }
+        ],
+        "home": [
+          {
+            "display": "Muniz",
+            "minute": "28",
+            "penalty": true,
+            "player": "Q97097982"
+          }
+        ]
+      },
+      "status": "played"
+    },
+    {
       "away": "Q9616",
       "awayGoals": 3,
       "date": "2026-08-24",
@@ -626,6 +758,20 @@
             "player": "Q100144350"
           }
         ]
+      },
+      "status": "played"
+    },
+    {
+      "away": "Q18739",
+      "awayGoals": 0,
+      "date": "2026-11-21",
+      "home": "Q18711",
+      "homeGoals": 0,
+      "key": "en-2026-Q18711-Q18739",
+      "note": null,
+      "scorers": {
+        "away": [],
+        "home": []
       },
       "status": "played"
     },
@@ -893,6 +1039,42 @@
       "status": "played"
     },
     {
+      "away": "Q9617",
+      "awayGoals": 2,
+      "date": "2026-11-21",
+      "home": "Q18716",
+      "homeGoals": 2,
+      "key": "en-2026-Q18716-Q9617",
+      "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Eze",
+            "minute": "33",
+            "player": "Q28445512"
+          },
+          {
+            "display": "Madueke",
+            "minute": "78",
+            "player": "Q66801705"
+          }
+        ],
+        "home": [
+          {
+            "display": "Barnes",
+            "minute": "49",
+            "player": "Q27974879"
+          },
+          {
+            "display": "Thiaw",
+            "minute": "62",
+            "player": "Q87268125"
+          }
+        ]
+      },
+      "status": "played"
+    },
+    {
       "away": "Q1128631",
       "awayGoals": 0,
       "date": "2026-10-25",
@@ -923,6 +1105,31 @@
             "player": "Q58484930"
           }
         ]
+      },
+      "status": "played"
+    },
+    {
+      "away": "Q18741",
+      "awayGoals": 2,
+      "date": "2026-11-29",
+      "home": "Q18739",
+      "homeGoals": 0,
+      "key": "en-2026-Q18739-Q18741",
+      "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Maddison",
+            "minute": "35",
+            "player": "Q17517177"
+          },
+          {
+            "display": "Maddison",
+            "minute": "70",
+            "player": "Q17517177"
+          }
+        ],
+        "home": []
       },
       "status": "played"
     },
@@ -1140,6 +1347,31 @@
       "status": "played"
     },
     {
+      "away": "Q9653",
+      "awayGoals": 0,
+      "date": "2026-11-21",
+      "home": "Q18741",
+      "homeGoals": 2,
+      "key": "en-2026-Q18741-Q9653",
+      "note": null,
+      "scorers": {
+        "away": [],
+        "home": [
+          {
+            "display": "Williams-Barnett",
+            "minute": "15",
+            "player": "Q133455007"
+          },
+          {
+            "display": "Solanke",
+            "minute": "51",
+            "player": "Q18336397"
+          }
+        ]
+      },
+      "status": "played"
+    },
+    {
       "away": "Q1128631",
       "awayGoals": 1,
       "date": "2026-09-05",
@@ -1198,6 +1430,27 @@
             "player": "Q118791841"
           }
         ]
+      },
+      "status": "played"
+    },
+    {
+      "away": "Q18716",
+      "awayGoals": 1,
+      "date": "2026-11-29",
+      "home": "Q19453",
+      "homeGoals": 0,
+      "key": "en-2026-Q19453-Q18716",
+      "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Barnes",
+            "minute": "8",
+            "penalty": true,
+            "player": "Q27974879"
+          }
+        ],
+        "home": []
       },
       "status": "played"
     },
@@ -1361,6 +1614,47 @@
       "status": "played"
     },
     {
+      "away": "Q19477",
+      "awayGoals": 3,
+      "date": "2026-11-29",
+      "home": "Q19467",
+      "homeGoals": 2,
+      "key": "en-2026-Q19467-Q19477",
+      "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "McBurnie",
+            "minute": "38",
+            "player": "Q16239659"
+          },
+          {
+            "display": "Thomas",
+            "minute": "48",
+            "player": "Q105482087"
+          },
+          {
+            "display": "Slater",
+            "minute": "80",
+            "player": "Q48545157"
+          }
+        ],
+        "home": [
+          {
+            "display": "Larsen",
+            "minute": "90",
+            "player": "Q28933132"
+          },
+          {
+            "display": "Wharton",
+            "minute": "90+5",
+            "player": "Q113488911"
+          }
+        ]
+      },
+      "status": "played"
+    },
+    {
       "away": "Q19490",
       "awayGoals": 1,
       "date": "2026-10-11",
@@ -1515,6 +1809,31 @@
       "scorers": {
         "away": [],
         "home": []
+      },
+      "status": "played"
+    },
+    {
+      "away": "Q19453",
+      "awayGoals": 0,
+      "date": "2026-11-22",
+      "home": "Q19477",
+      "homeGoals": 2,
+      "key": "en-2026-Q19477-Q19453",
+      "note": null,
+      "scorers": {
+        "away": [],
+        "home": [
+          {
+            "display": "McBurnie",
+            "minute": "90+2",
+            "player": "Q16239659"
+          },
+          {
+            "display": "McBurnie",
+            "minute": "90+5",
+            "player": "Q16239659"
+          }
+        ]
       },
       "status": "played"
     },
@@ -1689,7 +2008,7 @@
         ],
         "home": [
           {
-            "display": "Cunha",
+            "display": "Jair",
             "minute": "6",
             "player": "Q123383036"
           },
@@ -1702,6 +2021,48 @@
             "display": "Delap",
             "minute": "73",
             "player": "Q99584177"
+          }
+        ]
+      },
+      "status": "played"
+    },
+    {
+      "away": "Q9616",
+      "awayGoals": 2,
+      "date": "2026-11-27",
+      "home": "Q19490",
+      "homeGoals": 3,
+      "key": "en-2026-Q19490-Q9616",
+      "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Emegha",
+            "minute": "54",
+            "player": "Q99352518"
+          },
+          {
+            "display": "Emegha",
+            "minute": "89",
+            "player": "Q99352518"
+          }
+        ],
+        "home": [
+          {
+            "display": "Igor Jesus",
+            "minute": "5",
+            "player": "Q65030995"
+          },
+          {
+            "display": "Gibbs-White",
+            "minute": "51",
+            "penalty": true,
+            "player": "Q28147578"
+          },
+          {
+            "display": "Gibbs-White",
+            "minute": "72",
+            "player": "Q28147578"
           }
         ]
       },
@@ -1792,6 +2153,31 @@
             "display": "Evanilson",
             "minute": "48",
             "player": "Q69975567"
+          }
+        ]
+      },
+      "status": "played"
+    },
+    {
+      "away": "Q19490",
+      "awayGoals": 0,
+      "date": "2026-11-21",
+      "home": "Q19568",
+      "homeGoals": 2,
+      "key": "en-2026-Q19568-Q19490",
+      "note": null,
+      "scorers": {
+        "away": [],
+        "home": [
+          {
+            "display": "Evanilson",
+            "minute": "19",
+            "player": "Q69975567"
+          },
+          {
+            "display": "Kluivert",
+            "minute": "45+3",
+            "player": "Q26934107"
           }
         ]
       },
@@ -1974,6 +2360,41 @@
       "status": "played"
     },
     {
+      "away": "Q5794",
+      "awayGoals": 0,
+      "date": "2026-11-23",
+      "home": "Q19571",
+      "homeGoals": 4,
+      "key": "en-2026-Q19571-Q5794",
+      "note": null,
+      "scorers": {
+        "away": [],
+        "home": [
+          {
+            "display": "Lewis-Potter",
+            "minute": "23",
+            "player": "Q62269289"
+          },
+          {
+            "display": "Lewis-Potter",
+            "minute": "25",
+            "player": "Q62269289"
+          },
+          {
+            "display": "Janelt",
+            "minute": "67",
+            "player": "Q26212017"
+          },
+          {
+            "display": "Carvalho",
+            "minute": "90",
+            "player": "Q104784711"
+          }
+        ]
+      },
+      "status": "played"
+    },
+    {
       "away": "Q9616",
       "awayGoals": 0,
       "date": "2026-09-18",
@@ -2144,6 +2565,48 @@
       "status": "played"
     },
     {
+      "away": "Q19467",
+      "awayGoals": 2,
+      "date": "2026-11-21",
+      "home": "Q19580",
+      "homeGoals": 3,
+      "key": "en-2026-Q19580-Q19467",
+      "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Pino",
+            "minute": "13",
+            "player": "Q100735281"
+          },
+          {
+            "display": "Larsen",
+            "minute": "45+1",
+            "player": "Q28933132"
+          }
+        ],
+        "home": [
+          {
+            "display": "Awoniyi",
+            "minute": "5",
+            "player": "Q20932574"
+          },
+          {
+            "display": "Sakamoto",
+            "minute": "30",
+            "player": "Q62085112"
+          },
+          {
+            "display": "McNeil",
+            "minute": "85",
+            "ownGoal": true,
+            "player": "Q53652291"
+          }
+        ]
+      },
+      "status": "played"
+    },
+    {
       "away": "Q19477",
       "awayGoals": 1,
       "date": "2026-08-29",
@@ -2160,6 +2623,32 @@
           }
         ],
         "home": []
+      },
+      "status": "played"
+    },
+    {
+      "away": "Q18708",
+      "awayGoals": 1,
+      "date": "2026-11-21",
+      "home": "Q50602",
+      "homeGoals": 1,
+      "key": "en-2026-Q50602-Q18708",
+      "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Muniz",
+            "minute": "16",
+            "player": "Q97097982"
+          }
+        ],
+        "home": [
+          {
+            "display": "Anderson",
+            "minute": "57",
+            "player": "Q104762954"
+          }
+        ]
       },
       "status": "played"
     },
@@ -2333,6 +2822,33 @@
       "status": "played"
     },
     {
+      "away": "Q1130849",
+      "awayGoals": 1,
+      "date": "2026-11-29",
+      "home": "Q5794",
+      "homeGoals": 1,
+      "key": "en-2026-Q5794-Q1130849",
+      "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Szoboszlai",
+            "minute": "5",
+            "player": "Q30134278"
+          }
+        ],
+        "home": [
+          {
+            "display": "Frimpong",
+            "minute": "25",
+            "ownGoal": true,
+            "player": "Q67198835"
+          }
+        ]
+      },
+      "status": "played"
+    },
+    {
       "away": "Q18656",
       "awayGoals": 2,
       "date": "2026-09-06",
@@ -2469,6 +2985,48 @@
             "display": "Barry",
             "minute": "11",
             "player": "Q116860945"
+          }
+        ]
+      },
+      "status": "played"
+    },
+    {
+      "away": "Q1128631",
+      "awayGoals": 4,
+      "date": "2026-11-21",
+      "home": "Q9616",
+      "homeGoals": 1,
+      "key": "en-2026-Q9616-Q1128631",
+      "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Okafor",
+            "minute": "28",
+            "player": "Q55286732"
+          },
+          {
+            "display": "Calvert-Lewin",
+            "minute": "53",
+            "penalty": true,
+            "player": "Q19956709"
+          },
+          {
+            "display": "Okafor",
+            "minute": "59",
+            "player": "Q55286732"
+          },
+          {
+            "display": "Aaronson",
+            "minute": "90+1",
+            "player": "Q33129609"
+          }
+        ],
+        "home": [
+          {
+            "display": "Emegha",
+            "minute": "25",
+            "player": "Q99352518"
           }
         ]
       },
@@ -2742,6 +3300,42 @@
       "status": "played"
     },
     {
+      "away": "Q50602",
+      "awayGoals": 2,
+      "date": "2026-11-29",
+      "home": "Q9617",
+      "homeGoals": 2,
+      "key": "en-2026-Q9617-Q50602",
+      "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Haaland",
+            "minute": "34",
+            "player": "Q28967995"
+          },
+          {
+            "display": "Fernández",
+            "minute": "48",
+            "player": "Q96105248"
+          }
+        ],
+        "home": [
+          {
+            "display": "Havertz",
+            "minute": "40",
+            "player": "Q27310755"
+          },
+          {
+            "display": "Timber",
+            "minute": "83",
+            "player": "Q53952196"
+          }
+        ]
+      },
+      "status": "played"
+    },
+    {
       "away": "Q5794",
       "awayGoals": 0,
       "date": "2026-10-24",
@@ -2854,6 +3448,42 @@
       "status": "played"
     },
     {
+      "away": "Q18711",
+      "awayGoals": 2,
+      "date": "2026-11-28",
+      "home": "Q9653",
+      "homeGoals": 2,
+      "key": "en-2026-Q9653-Q18711",
+      "note": null,
+      "scorers": {
+        "away": [
+          {
+            "display": "Alysson",
+            "minute": "16",
+            "player": "Q127257240"
+          },
+          {
+            "display": "João Gomes",
+            "minute": "26",
+            "player": "Q103312425"
+          }
+        ],
+        "home": [
+          {
+            "display": "Emersonn",
+            "minute": "18",
+            "player": "Q117089936"
+          },
+          {
+            "display": "Davis",
+            "minute": "56",
+            "player": "Q60194671"
+          }
+        ]
+      },
+      "status": "played"
+    },
+    {
       "away": "Q18739",
       "awayGoals": 1,
       "date": "2026-08-22",
@@ -2951,9 +3581,17 @@
         "id": "Q66712655"
       },
       {
-        "goals": 4,
+        "goals": 1,
+        "id": "Q33129609"
+      },
+      {
+        "goals": 6,
         "id": "Q19956709",
-        "topScorerRank": 10
+        "topScorerRank": 3
+      },
+      {
+        "goals": 2,
+        "id": "Q28542599"
       },
       {
         "goals": 1,
@@ -2964,18 +3602,18 @@
         "id": "Q56223640"
       },
       {
-        "goals": 1,
+        "goals": 0,
         "id": "Q27920148",
         "japan": true
       },
       {
-        "goals": 2,
+        "goals": 4,
         "id": "Q55286732"
       }
     ],
     "Q1130849": [
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q94699949"
       },
       {
@@ -2984,7 +3622,7 @@
         "japan": true
       },
       {
-        "goals": 1,
+        "goals": 3,
         "id": "Q30134278"
       },
       {
@@ -3001,7 +3639,11 @@
         "topScorerRank": 2
       },
       {
-        "goals": 2,
+        "goals": 1,
+        "id": "Q131466230"
+      },
+      {
+        "goals": 3,
         "id": "Q121422889"
       }
     ],
@@ -3024,13 +3666,11 @@
       },
       {
         "goals": 4,
-        "id": "Q4979316",
-        "topScorerRank": 10
+        "id": "Q4979316"
       },
       {
         "goals": 4,
-        "id": "Q49561427",
-        "topScorerRank": 10
+        "id": "Q49561427"
       },
       {
         "goals": 1,
@@ -3047,7 +3687,7 @@
         "id": "Q21091691"
       },
       {
-        "goals": 1,
+        "goals": 3,
         "id": "Q97097982"
       },
       {
@@ -3090,7 +3730,11 @@
         "id": "Q10547335"
       },
       {
-        "goals": 2,
+        "goals": 1,
+        "id": "Q103312425"
+      },
+      {
+        "goals": 3,
         "id": "Q127257240"
       },
       {
@@ -3102,6 +3746,10 @@
     "Q18716": [
       {
         "goals": 1,
+        "id": "Q87268125"
+      },
+      {
+        "goals": 1,
         "id": "Q125805788"
       },
       {
@@ -3109,7 +3757,7 @@
         "id": "Q15622117"
       },
       {
-        "goals": 2,
+        "goals": 4,
         "id": "Q27974879"
       },
       {
@@ -3173,11 +3821,11 @@
         "id": "Q93555"
       },
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q18336397"
       },
       {
-        "goals": 1,
+        "goals": 3,
         "id": "Q17517177"
       },
       {
@@ -3191,13 +3839,16 @@
       {
         "goals": 1,
         "id": "Q114826394"
+      },
+      {
+        "goals": 1,
+        "id": "Q133455007"
       }
     ],
     "Q19453": [
       {
         "goals": 4,
-        "id": "Q509489",
-        "topScorerRank": 10
+        "id": "Q509489"
       },
       {
         "goals": 1,
@@ -3273,12 +3924,16 @@
         "japan": true
       },
       {
-        "goals": 1,
+        "goals": 3,
         "id": "Q28933132"
       },
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q100735281"
+      },
+      {
+        "goals": 1,
+        "id": "Q113488911"
       },
       {
         "goals": 1,
@@ -3287,8 +3942,9 @@
     ],
     "Q19477": [
       {
-        "goals": 2,
-        "id": "Q16239659"
+        "goals": 5,
+        "id": "Q16239659",
+        "topScorerRank": 8
       },
       {
         "goals": 1,
@@ -3301,6 +3957,14 @@
       {
         "goals": 1,
         "id": "Q98777530"
+      },
+      {
+        "goals": 1,
+        "id": "Q105482087"
+      },
+      {
+        "goals": 1,
+        "id": "Q48545157"
       },
       {
         "goals": 1,
@@ -3326,7 +3990,7 @@
     ],
     "Q19490": [
       {
-        "goals": 1,
+        "goals": 3,
         "id": "Q28147578"
       },
       {
@@ -3338,7 +4002,7 @@
         "id": "Q99584177"
       },
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q65030995"
       },
       {
@@ -3352,7 +4016,7 @@
     ],
     "Q19568": [
       {
-        "goals": 1,
+        "goals": 3,
         "id": "Q26934107"
       },
       {
@@ -3360,18 +4024,18 @@
         "id": "Q66586702"
       },
       {
-        "goals": 5,
+        "goals": 6,
         "id": "Q37996874",
-        "topScorerRank": 5
+        "topScorerRank": 3
       },
       {
         "goals": 1,
         "id": "Q106778648"
       },
       {
-        "goals": 5,
+        "goals": 6,
         "id": "Q69975567",
-        "topScorerRank": 5
+        "topScorerRank": 3
       },
       {
         "goals": 1,
@@ -3380,19 +4044,23 @@
     ],
     "Q19571": [
       {
-        "goals": 3,
+        "goals": 4,
         "id": "Q103845834"
       },
       {
-        "goals": 1,
-        "id": "Q104784711"
+        "goals": 2,
+        "id": "Q5022998"
       },
       {
         "goals": 2,
+        "id": "Q104784711"
+      },
+      {
+        "goals": 3,
         "id": "Q26212017"
       },
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q18157457"
       },
       {
@@ -3404,7 +4072,7 @@
         "id": "Q103417114"
       },
       {
-        "goals": 2,
+        "goals": 4,
         "id": "Q62269289"
       },
       {
@@ -3422,7 +4090,7 @@
     ],
     "Q19580": [
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q20932574"
       },
       {
@@ -3446,7 +4114,7 @@
         "id": "Q134547817"
       },
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q62085112",
         "japan": true
       },
@@ -3457,7 +4125,7 @@
     ],
     "Q50602": [
       {
-        "goals": 9,
+        "goals": 10,
         "id": "Q28967995",
         "topScorerRank": 1
       },
@@ -3482,13 +4150,17 @@
         "id": "Q59209505"
       },
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q96105248"
+      },
+      {
+        "goals": 1,
+        "id": "Q104762954"
       },
       {
         "goals": 5,
         "id": "Q64736321",
-        "topScorerRank": 5
+        "topScorerRank": 8
       }
     ],
     "Q5794": [
@@ -3526,7 +4198,7 @@
       {
         "goals": 5,
         "id": "Q64005114",
-        "topScorerRank": 5
+        "topScorerRank": 8
       },
       {
         "goals": 1,
@@ -3539,12 +4211,16 @@
       {
         "goals": 5,
         "id": "Q61598452",
-        "topScorerRank": 5
+        "topScorerRank": 8
+      },
+      {
+        "goals": 3,
+        "id": "Q99352518"
       }
     ],
     "Q9617": [
       {
-        "goals": 3,
+        "goals": 4,
         "id": "Q27310755"
       },
       {
@@ -3560,6 +4236,10 @@
         "id": "Q25175970"
       },
       {
+        "goals": 1,
+        "id": "Q28445512"
+      },
+      {
         "goals": 3,
         "id": "Q16902219"
       },
@@ -3568,12 +4248,16 @@
         "id": "Q58323172"
       },
       {
-        "goals": 1,
+        "goals": 2,
         "id": "Q66801705"
       },
       {
         "goals": 1,
         "id": "Q97999586"
+      },
+      {
+        "goals": 1,
+        "id": "Q53952196"
       }
     ],
     "Q9653": [
@@ -3586,7 +4270,7 @@
         "id": "Q56331751"
       },
       {
-        "goals": 2,
+        "goals": 3,
         "id": "Q60194671"
       },
       {
@@ -3598,7 +4282,7 @@
         "id": "Q13467456"
       },
       {
-        "goals": 2,
+        "goals": 3,
         "id": "Q117089936"
       },
       {
@@ -3630,11 +4314,11 @@
       "adjustment": 0,
       "adjustmentReason": null,
       "club": "Q9617",
-      "d": 0,
-      "ga": 5,
-      "gf": 15,
+      "d": 2,
+      "ga": 9,
+      "gf": 19,
       "l": 1,
-      "points": 27,
+      "points": 29,
       "position": 1,
       "result": "Qualification for the Champions League league phase",
       "sourceTitle": "Arsenal F.C.",
@@ -3644,28 +4328,13 @@
     {
       "adjustment": 0,
       "adjustmentReason": null,
-      "club": "Q19453",
-      "d": 1,
-      "ga": 7,
-      "gf": 26,
-      "l": 2,
-      "points": 22,
-      "position": 2,
-      "result": "Qualification for the Champions League league phase",
-      "sourceTitle": "Brighton & Hove Albion F.C.",
-      "status": null,
-      "w": 7
-    },
-    {
-      "adjustment": 0,
-      "adjustmentReason": null,
       "club": "Q50602",
-      "d": 0,
-      "ga": 13,
-      "gf": 21,
+      "d": 2,
+      "ga": 16,
+      "gf": 24,
       "l": 3,
-      "points": 21,
-      "position": 3,
+      "points": 23,
+      "position": 2,
       "result": "Qualification for the Champions League league phase",
       "sourceTitle": "Manchester City F.C.",
       "status": null,
@@ -3674,43 +4343,118 @@
     {
       "adjustment": 0,
       "adjustmentReason": null,
-      "club": "Q1130849",
-      "d": 3,
+      "club": "Q19453",
+      "d": 1,
       "ga": 10,
-      "gf": 14,
+      "gf": 26,
+      "l": 4,
+      "points": 22,
+      "position": 3,
+      "result": "Qualification for the Champions League league phase",
+      "sourceTitle": "Brighton & Hove Albion F.C.",
+      "status": null,
+      "w": 7
+    },
+    {
+      "adjustment": 0,
+      "adjustmentReason": null,
+      "club": "Q1130849",
+      "d": 4,
+      "ga": 11,
+      "gf": 19,
       "l": 2,
-      "points": 18,
+      "points": 22,
       "position": 4,
       "result": "Qualification for the Champions League league phase",
       "sourceTitle": "Liverpool F.C.",
+      "status": null,
+      "w": 6
+    },
+    {
+      "adjustment": 0,
+      "adjustmentReason": null,
+      "club": "Q19568",
+      "d": 3,
+      "ga": 15,
+      "gf": 20,
+      "l": 3,
+      "points": 21,
+      "position": 5,
+      "result": "Qualification for the Europa League league phase",
+      "sourceTitle": "AFC Bournemouth",
+      "status": null,
+      "w": 6
+    },
+    {
+      "adjustment": 0,
+      "adjustmentReason": null,
+      "club": "Q19571",
+      "d": 5,
+      "ga": 11,
+      "gf": 24,
+      "l": 2,
+      "points": 20,
+      "position": 6,
+      "result": null,
+      "sourceTitle": "Brentford F.C.",
       "status": null,
       "w": 5
     },
     {
       "adjustment": 0,
       "adjustmentReason": null,
-      "club": "Q9616",
-      "d": 1,
-      "ga": 16,
-      "gf": 19,
-      "l": 4,
-      "points": 16,
-      "position": 5,
-      "result": "Qualification for the Europa League league phase",
-      "sourceTitle": "Chelsea F.C.",
+      "club": "Q1128631",
+      "d": 5,
+      "ga": 9,
+      "gf": 17,
+      "l": 2,
+      "points": 20,
+      "position": 7,
+      "result": null,
+      "sourceTitle": "Leeds United F.C.",
       "status": null,
       "w": 5
+    },
+    {
+      "adjustment": 0,
+      "adjustmentReason": null,
+      "club": "Q18741",
+      "d": 3,
+      "ga": 11,
+      "gf": 14,
+      "l": 4,
+      "points": 18,
+      "position": 8,
+      "result": null,
+      "sourceTitle": "Tottenham Hotspur F.C.",
+      "status": null,
+      "w": 5
+    },
+    {
+      "adjustment": 0,
+      "adjustmentReason": null,
+      "club": "Q19477",
+      "d": 5,
+      "ga": 13,
+      "gf": 16,
+      "l": 3,
+      "points": 17,
+      "position": 9,
+      "result": null,
+      "sourceTitle": "Hull City A.F.C.",
+      "status": null,
+      "w": 4
     },
     {
       "adjustment": 0,
       "adjustmentReason": null,
       "club": "Q5794",
-      "d": 4,
-      "ga": 10,
-      "gf": 12,
-      "l": 2,
-      "points": 16,
-      "position": 6,
+      "d": 5,
+      "ga": 15,
+      "gf": 13,
+      "l": 3,
+      "points": 17,
+      "position": 10,
       "result": null,
       "sourceTitle": "Everton F.C.",
       "status": null,
@@ -3719,58 +4463,43 @@
     {
       "adjustment": 0,
       "adjustmentReason": null,
-      "club": "Q19568",
-      "d": 3,
-      "ga": 14,
-      "gf": 16,
-      "l": 3,
-      "points": 15,
-      "position": 7,
+      "club": "Q9616",
+      "d": 1,
+      "ga": 23,
+      "gf": 22,
+      "l": 6,
+      "points": 16,
+      "position": 11,
       "result": null,
-      "sourceTitle": "AFC Bournemouth",
+      "sourceTitle": "Chelsea F.C.",
+      "status": null,
+      "w": 5
+    },
+    {
+      "adjustment": 0,
+      "adjustmentReason": null,
+      "club": "Q18716",
+      "d": 4,
+      "ga": 18,
+      "gf": 16,
+      "l": 4,
+      "points": 16,
+      "position": 12,
+      "result": null,
+      "sourceTitle": "Newcastle United F.C.",
       "status": null,
       "w": 4
     },
     {
       "adjustment": 0,
       "adjustmentReason": null,
-      "club": "Q19571",
-      "d": 5,
-      "ga": 11,
-      "gf": 16,
-      "l": 2,
-      "points": 14,
-      "position": 8,
-      "result": null,
-      "sourceTitle": "Brentford F.C.",
-      "status": null,
-      "w": 3
-    },
-    {
-      "adjustment": 0,
-      "adjustmentReason": null,
-      "club": "Q1128631",
-      "d": 5,
-      "ga": 8,
-      "gf": 10,
-      "l": 2,
-      "points": 14,
-      "position": 9,
-      "result": null,
-      "sourceTitle": "Leeds United F.C.",
-      "status": null,
-      "w": 3
-    },
-    {
-      "adjustment": 0,
-      "adjustmentReason": null,
       "club": "Q18711",
-      "d": 4,
-      "ga": 17,
-      "gf": 14,
+      "d": 6,
+      "ga": 19,
+      "gf": 16,
       "l": 3,
-      "points": 13,
-      "position": 10,
+      "points": 15,
+      "position": 13,
       "result": null,
       "sourceTitle": "Aston Villa F.C.",
       "status": null,
@@ -3779,58 +4508,28 @@
     {
       "adjustment": 0,
       "adjustmentReason": null,
-      "club": "Q18741",
+      "club": "Q19490",
       "d": 3,
-      "ga": 11,
-      "gf": 10,
-      "l": 4,
+      "ga": 17,
+      "gf": 12,
+      "l": 6,
       "points": 12,
-      "position": 11,
+      "position": 14,
       "result": null,
-      "sourceTitle": "Tottenham Hotspur F.C.",
+      "sourceTitle": "Nottingham Forest F.C.",
       "status": null,
       "w": 3
-    },
-    {
-      "adjustment": 0,
-      "adjustmentReason": null,
-      "club": "Q18716",
-      "d": 3,
-      "ga": 16,
-      "gf": 13,
-      "l": 4,
-      "points": 12,
-      "position": 12,
-      "result": null,
-      "sourceTitle": "Newcastle United F.C.",
-      "status": null,
-      "w": 3
-    },
-    {
-      "adjustment": 0,
-      "adjustmentReason": null,
-      "club": "Q19477",
-      "d": 5,
-      "ga": 11,
-      "gf": 11,
-      "l": 3,
-      "points": 11,
-      "position": 13,
-      "result": null,
-      "sourceTitle": "Hull City A.F.C.",
-      "status": null,
-      "w": 2
     },
     {
       "adjustment": 0,
       "adjustmentReason": null,
       "club": "Q9653",
-      "d": 2,
-      "ga": 20,
-      "gf": 15,
-      "l": 5,
-      "points": 11,
-      "position": 14,
+      "d": 3,
+      "ga": 24,
+      "gf": 17,
+      "l": 6,
+      "points": 12,
+      "position": 15,
       "result": null,
       "sourceTitle": "Ipswich Town F.C.",
       "status": null,
@@ -3839,13 +4538,28 @@
     {
       "adjustment": 0,
       "adjustmentReason": null,
+      "club": "Q19580",
+      "d": 0,
+      "ga": 24,
+      "gf": 13,
+      "l": 8,
+      "points": 12,
+      "position": 16,
+      "result": null,
+      "sourceTitle": "Coventry City F.C.",
+      "status": null,
+      "w": 4
+    },
+    {
+      "adjustment": 0,
+      "adjustmentReason": null,
       "club": "Q18708",
-      "d": 4,
-      "ga": 12,
-      "gf": 10,
-      "l": 4,
-      "points": 10,
-      "position": 15,
+      "d": 5,
+      "ga": 15,
+      "gf": 12,
+      "l": 5,
+      "points": 11,
+      "position": 17,
       "result": null,
       "sourceTitle": "Fulham F.C.",
       "status": null,
@@ -3854,58 +4568,13 @@
     {
       "adjustment": 0,
       "adjustmentReason": null,
-      "club": "Q19490",
+      "club": "Q18739",
       "d": 3,
-      "ga": 13,
-      "gf": 9,
-      "l": 5,
-      "points": 9,
-      "position": 16,
-      "result": null,
-      "sourceTitle": "Nottingham Forest F.C.",
-      "status": null,
-      "w": 2
-    },
-    {
-      "adjustment": 0,
-      "adjustmentReason": null,
-      "club": "Q19580",
-      "d": 0,
       "ga": 19,
-      "gf": 10,
+      "gf": 8,
       "l": 7,
       "points": 9,
-      "position": 17,
-      "result": null,
-      "sourceTitle": "Coventry City F.C.",
-      "status": null,
-      "w": 3
-    },
-    {
-      "adjustment": 0,
-      "adjustmentReason": null,
-      "club": "Q18656",
-      "d": 5,
-      "ga": 19,
-      "gf": 14,
-      "l": 4,
-      "points": 8,
       "position": 18,
-      "result": "Relegation to EFL Championship",
-      "sourceTitle": "Manchester United F.C.",
-      "status": null,
-      "w": 1
-    },
-    {
-      "adjustment": 0,
-      "adjustmentReason": null,
-      "club": "Q18739",
-      "d": 2,
-      "ga": 17,
-      "gf": 8,
-      "l": 6,
-      "points": 8,
-      "position": 19,
       "result": "Relegation to EFL Championship",
       "sourceTitle": "Sunderland A.F.C.",
       "status": null,
@@ -3914,11 +4583,26 @@
     {
       "adjustment": 0,
       "adjustmentReason": null,
+      "club": "Q18656",
+      "d": 5,
+      "ga": 27,
+      "gf": 14,
+      "l": 6,
+      "points": 8,
+      "position": 19,
+      "result": "Relegation to EFL Championship",
+      "sourceTitle": "Manchester United F.C.",
+      "status": null,
+      "w": 1
+    },
+    {
+      "adjustment": 0,
+      "adjustmentReason": null,
       "club": "Q19467",
       "d": 1,
-      "ga": 24,
-      "gf": 10,
-      "l": 7,
+      "ga": 30,
+      "gf": 14,
+      "l": 9,
       "points": 7,
       "position": 20,
       "result": "Relegation to EFL Championship",
@@ -3930,7 +4614,7 @@
   "topScorers": [
     {
       "club": "Q50602",
-      "goals": 9,
+      "goals": 10,
       "player": "Erling Haaland",
       "playerId": "Q28967995",
       "rank": 1
@@ -3950,6 +4634,20 @@
       "rank": 3
     },
     {
+      "club": "Q1128631",
+      "goals": 6,
+      "player": "Dominic Calvert-Lewin",
+      "playerId": "Q19956709",
+      "rank": 3
+    },
+    {
+      "club": "Q19568",
+      "goals": 6,
+      "player": "Evanilson (footballer, born 1999)",
+      "playerId": "Q69975567",
+      "rank": 3
+    },
+    {
       "club": "Q18711",
       "goals": 6,
       "player": "Nicolas Jackson",
@@ -3957,67 +4655,39 @@
       "rank": 3
     },
     {
+      "club": "Q19568",
+      "goals": 6,
+      "player": "Marcus Tavernier",
+      "playerId": "Q37996874",
+      "rank": 3
+    },
+    {
       "club": "Q50602",
       "goals": 5,
       "player": "Rayan Cherki",
       "playerId": "Q64736321",
-      "rank": 5
+      "rank": 8
     },
     {
-      "club": "Q19568",
+      "club": "Q19477",
       "goals": 5,
-      "player": "Evanilson (footballer, born 1999)",
-      "playerId": "Q69975567",
-      "rank": 5
+      "player": "Oli McBurnie",
+      "playerId": "Q16239659",
+      "rank": 8
     },
     {
       "club": "Q9616",
       "goals": 5,
       "player": "João Pedro (footballer, born 2001)",
       "playerId": "Q64005114",
-      "rank": 5
+      "rank": 8
     },
     {
       "club": "Q9616",
       "goals": 5,
       "player": "Morgan Rogers",
       "playerId": "Q61598452",
-      "rank": 5
-    },
-    {
-      "club": "Q19568",
-      "goals": 5,
-      "player": "Marcus Tavernier",
-      "playerId": "Q37996874",
-      "rank": 5
-    },
-    {
-      "club": "Q1128631",
-      "goals": 4,
-      "player": "Dominic Calvert-Lewin",
-      "playerId": "Q19956709",
-      "rank": 10
-    },
-    {
-      "club": "Q18656",
-      "goals": 4,
-      "player": "Bruno Fernandes",
-      "playerId": "Q4979316",
-      "rank": 10
-    },
-    {
-      "club": "Q19453",
-      "goals": 4,
-      "player": "Pascal Groß",
-      "playerId": "Q509489",
-      "rank": 10
-    },
-    {
-      "club": "Q18656",
-      "goals": 4,
-      "player": "Bryan Mbeumo",
-      "playerId": "Q49561427",
-      "rank": 10
+      "rank": 8
     }
   ],
   "year": 2026

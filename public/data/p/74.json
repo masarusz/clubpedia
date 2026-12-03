@@ -201,7 +201,7 @@
         "topScorerRank": null
       },
       {
-        "asOf": "2026-11-09",
+        "asOf": "2026-11-30",
         "club": "Q22707",
         "goalMatches": [
           "de-2026-Q104770-Q22707",
@@ -712,6 +712,7 @@
         "club": "Q2798",
         "goalMatches": [
           "it-2008-Q2052-Q2798",
+          "it-2008-Q2641-Q2798",
           "it-2008-Q2674-Q2798",
           "it-2008-Q2756-Q2798",
           "it-2008-Q2798-Q1422",
@@ -722,9 +723,9 @@
           "it-2008-Q2798-Q2739",
           "it-2008-Q2798-Q2739"
         ],
-        "goals": 10,
+        "goals": 11,
         "league": "it",
-        "recordedGoals": 10,
+        "recordedGoals": 11,
         "season": "it-2008",
         "topScorerRank": null
       },
@@ -2987,7 +2988,7 @@
         "topScorerRank": null
       },
       {
-        "asOf": "2026-11-09",
+        "asOf": "2026-11-30",
         "club": "Q18656",
         "goalMatches": [
           "en-2026-Q18708-Q18656"
@@ -3268,11 +3269,12 @@
         "club": "Q104770",
         "goalMatches": [
           "de-2008-Q101959-Q104770",
-          "de-2008-Q15789-Q104770"
+          "de-2008-Q15789-Q104770",
+          "de-2008-Q51974-Q104770"
         ],
-        "goals": 2,
+        "goals": 3,
         "league": "de",
-        "recordedGoals": 2,
+        "recordedGoals": 3,
         "season": "de-2008",
         "topScorerRank": null
       },
@@ -4476,7 +4478,7 @@
         "topScorerRank": null
       },
       {
-        "asOf": "2026-11-08",
+        "asOf": "2026-11-30",
         "club": "Q501245",
         "goalMatches": [
           "it-2026-Q501245-Q2052",
@@ -5273,6 +5275,30 @@
       }
     ]
   },
+  "Q958335": {
+    "birthDate": "1979-08-11",
+    "en": "Nemanja Vučićević",
+    "id": "Q958335",
+    "ja": {
+      "display": "ネマニャ ヴチチェヴィッチ",
+      "mode": "katakana",
+      "source": "ja-title-katakana"
+    },
+    "japan": null,
+    "seasons": [
+      {
+        "club": "Q104770",
+        "goalMatches": [
+          "de-2008-Q41420-Q104770"
+        ],
+        "goals": 1,
+        "league": "de",
+        "recordedGoals": 1,
+        "season": "de-2008",
+        "topScorerRank": null
+      }
+    ]
+  },
   "Q969544": {
     "birthDate": "1984-05-01",
     "en": "Víctor Montaño",
@@ -5444,7 +5470,7 @@
         "topScorerRank": null
       },
       {
-        "asOf": "2026-11-08",
+        "asOf": "2026-11-30",
         "club": "Q1893",
         "goalMatches": [
           "it-2026-Q2693-Q1893"
