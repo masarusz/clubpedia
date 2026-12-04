@@ -73,5 +73,115 @@
     "sourceScorers": null,
     "source": "BDFutbol match page id 21094 (Eggen 53, Juan Sanchez 56)",
     "reviewedBy": "owner decision 2026-12-03"
+  },
+  {
+    "season": "de-2006",
+    "match": "de-2006-Q4512-Q51976",
+    "scorers": {
+      "away": [
+        { "display": "Diego", "minute": "21", "player": "Q109428" }
+      ],
+      "home": [
+        { "display": "Hilbert", "minute": "3", "player": "Q60191" },
+        { "display": "Gómez", "minute": "15", "player": "Q45766" },
+        { "display": "Magnin", "minute": "33", "player": "Q122350" },
+        { "display": "Streller", "minute": "86", "player": "Q122341" }
+      ]
+    },
+    "sourceScorers": {
+      "away": [
+        { "display": "Diego", "minute": "21", "player": "Q109428" }
+      ],
+      "home": [
+        { "display": "Hilbert", "minute": "3", "player": "Q60191" },
+        { "display": "Gómez", "minute": "15", "player": "Q45766" },
+        { "display": null, "minute": "33", "player": null },
+        { "display": "Streller", "minute": "86", "player": "Q122341" }
+      ]
+    },
+    "source": "ESPN match page gameId 199946 (Magnin 33)",
+    "reviewedBy": "owner decision 2026-12-04"
+  },
+  {
+    "season": "de-2009",
+    "match": "de-2009-Q38245-Q104761",
+    "scorers": {
+      "away": [
+        { "display": "Kießling", "minute": "33", "player": "Q106387" },
+        { "display": "Kießling", "minute": "46", "player": "Q106387" }
+      ],
+      "home": [
+        { "display": "Teber", "minute": "28", "penalty": true, "player": "Q690129" },
+        { "display": "Caio", "minute": "62", "player": "Q719780" },
+        { "display": "Franz", "minute": "89", "player": "Q704919" }
+      ]
+    },
+    "sourceScorers": {
+      "away": [
+        { "display": "Kießling", "minute": "33", "player": "Q106387" },
+        { "display": "Kießling", "minute": "46", "player": "Q106387" }
+      ],
+      "home": [
+        { "display": "Teber", "minute": "28", "penalty": true, "player": "Q690129" },
+        { "display": null, "minute": "62", "player": null },
+        { "display": "Franz", "minute": "89", "player": "Q704919" }
+      ]
+    },
+    "source": "Eintracht Frankfurt match report, 3 April 2010 (2-2 Caio 62')",
+    "reviewedBy": "owner decision 2026-12-04"
+  },
+  {
+    "season": "es-2014",
+    "match": "es-2014-Q10300-Q10315",
+    "scorers": {
+      "away": [
+        { "display": "Vela", "minute": "19", "player": "Q47950" },
+        { "display": "Castro", "minute": "21", "player": "Q459713" },
+        { "display": "Agirretxe", "minute": "73", "player": "Q941863" },
+        { "display": "G. Elustondo", "minute": "75", "player": "Q562129" }
+      ],
+      "home": [
+        { "display": "Bueno", "minute": "42", "player": "Q27691" },
+        { "display": "Morcillo", "minute": "64", "player": "Q6278374" }
+      ]
+    },
+    "sourceScorers": {
+      "away": [
+        { "display": "Vela", "minute": "19", "player": "Q47950" },
+        { "display": "Castro", "minute": "21", "player": "Q459713" },
+        { "display": null, "minute": "73", "player": null },
+        { "display": "G. Elustondo", "minute": "75", "player": "Q562129" }
+      ],
+      "home": [
+        { "display": "Bueno", "minute": "42", "player": "Q27691" },
+        { "display": "Morcillo", "minute": "64", "player": "Q6278374" }
+      ]
+    },
+    "source": "ESPN match report gameId 402255 (Agirretxe 73)",
+    "reviewedBy": "owner decision 2026-12-04"
+  },
+  {
+    "season": "en-2018",
+    "match": "en-2018-Q19458-Q18716",
+    "scorers": {
+      "away": [
+        { "display": "Mee", "minute": "4", "ownGoal": true, "player": "Q3637942" },
+        { "display": "Clark", "minute": "23", "player": "Q350976" }
+      ],
+      "home": [
+        { "display": "Vokes", "minute": "40", "player": "Q930371" }
+      ]
+    },
+    "sourceScorers": {
+      "away": [
+        { "display": "Mee", "minute": "4", "ownGoal": true, "player": "Q3637942" },
+        { "display": "Clark", "minute": "23", "player": "Q350976" }
+      ],
+      "home": [
+        { "display": null, "minute": "40", "player": null }
+      ]
+    },
+    "source": "ESPN match report gameId 513718 (Vokes 40)",
+    "reviewedBy": "owner decision 2026-12-04"
   }
 ]

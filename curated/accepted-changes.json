@@ -1426,5 +1426,305 @@
     "reviewedBy": "owner decision 2026-12-03",
     "reviewedAt": "2026-12-03",
     "source": "Owner decision on the Rule 7 decision page, 2026-12-03"
+  },
+  {
+    "season": "de-2006",
+    "kind": "match-scorers",
+    "match": "de-2006-Q4512-Q51976",
+    "from": {
+      "away": [
+        {
+          "display": "Diego",
+          "minute": "21",
+          "player": "Q109428"
+        }
+      ],
+      "home": [
+        {
+          "display": "Hilbert",
+          "minute": "3",
+          "player": "Q60191"
+        },
+        {
+          "display": "Gómez",
+          "minute": "15",
+          "player": "Q45766"
+        },
+        {
+          "display": null,
+          "minute": "33",
+          "player": null
+        },
+        {
+          "display": "Streller",
+          "minute": "86",
+          "player": "Q122341"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Diego",
+          "minute": "21",
+          "player": "Q109428"
+        }
+      ],
+      "home": [
+        {
+          "display": "Hilbert",
+          "minute": "3",
+          "player": "Q60191"
+        },
+        {
+          "display": "Gómez",
+          "minute": "15",
+          "player": "Q45766"
+        },
+        {
+          "display": "Magnin",
+          "minute": "33",
+          "player": "Q122350"
+        },
+        {
+          "display": "Streller",
+          "minute": "86",
+          "player": "Q122341"
+        }
+      ]
+    },
+    "reason": "v1.2.1 sourced correction. Nameless 33' goal is Magnin (ESPN gameId 199946).",
+    "reviewedBy": "owner decision 2026-12-04",
+    "reviewedAt": "2026-12-04",
+    "source": "Owner request to fix the known live errors, 2026-12-04"
+  },
+  {
+    "season": "de-2009",
+    "kind": "match-scorers",
+    "match": "de-2009-Q38245-Q104761",
+    "from": {
+      "away": [
+        {
+          "display": "Kießling",
+          "minute": "33",
+          "player": "Q106387"
+        },
+        {
+          "display": "Kießling",
+          "minute": "46",
+          "player": "Q106387"
+        }
+      ],
+      "home": [
+        {
+          "display": "Teber",
+          "minute": "28",
+          "penalty": true,
+          "player": "Q690129"
+        },
+        {
+          "display": null,
+          "minute": "62",
+          "player": null
+        },
+        {
+          "display": "Franz",
+          "minute": "89",
+          "player": "Q704919"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Kießling",
+          "minute": "33",
+          "player": "Q106387"
+        },
+        {
+          "display": "Kießling",
+          "minute": "46",
+          "player": "Q106387"
+        }
+      ],
+      "home": [
+        {
+          "display": "Teber",
+          "minute": "28",
+          "penalty": true,
+          "player": "Q690129"
+        },
+        {
+          "display": "Caio",
+          "minute": "62",
+          "player": "Q719780"
+        },
+        {
+          "display": "Franz",
+          "minute": "89",
+          "player": "Q704919"
+        }
+      ]
+    },
+    "reason": "v1.2.1 sourced correction. Nameless 62' goal is Caio (Eintracht Frankfurt match report, 3 April 2010).",
+    "reviewedBy": "owner decision 2026-12-04",
+    "reviewedAt": "2026-12-04",
+    "source": "Owner request to fix the known live errors, 2026-12-04"
+  },
+  {
+    "season": "es-2014",
+    "kind": "match-scorers",
+    "match": "es-2014-Q10300-Q10315",
+    "from": {
+      "away": [
+        {
+          "display": "Vela",
+          "minute": "19",
+          "player": "Q47950"
+        },
+        {
+          "display": "Castro",
+          "minute": "21",
+          "player": "Q459713"
+        },
+        {
+          "display": null,
+          "minute": "73",
+          "player": null
+        },
+        {
+          "display": "G. Elustondo",
+          "minute": "75",
+          "player": "Q562129"
+        }
+      ],
+      "home": [
+        {
+          "display": "Bueno",
+          "minute": "42",
+          "player": "Q27691"
+        },
+        {
+          "display": "Morcillo",
+          "minute": "64",
+          "player": "Q6278374"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Vela",
+          "minute": "19",
+          "player": "Q47950"
+        },
+        {
+          "display": "Castro",
+          "minute": "21",
+          "player": "Q459713"
+        },
+        {
+          "display": "Agirretxe",
+          "minute": "73",
+          "player": "Q941863"
+        },
+        {
+          "display": "G. Elustondo",
+          "minute": "75",
+          "player": "Q562129"
+        }
+      ],
+      "home": [
+        {
+          "display": "Bueno",
+          "minute": "42",
+          "player": "Q27691"
+        },
+        {
+          "display": "Morcillo",
+          "minute": "64",
+          "player": "Q6278374"
+        }
+      ]
+    },
+    "reason": "v1.2.1 sourced correction. Nameless 73' goal is Agirretxe (ESPN gameId 402255).",
+    "reviewedBy": "owner decision 2026-12-04",
+    "reviewedAt": "2026-12-04",
+    "source": "Owner request to fix the known live errors, 2026-12-04"
+  },
+  {
+    "season": "en-2018",
+    "kind": "match-scorers",
+    "match": "en-2018-Q19458-Q18716",
+    "from": {
+      "away": [
+        {
+          "display": "Mee",
+          "minute": "4",
+          "ownGoal": true,
+          "player": "Q3637942"
+        },
+        {
+          "display": "Clark",
+          "minute": "23",
+          "player": "Q350976"
+        }
+      ],
+      "home": [
+        {
+          "display": null,
+          "minute": "40",
+          "player": null
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Mee",
+          "minute": "4",
+          "ownGoal": true,
+          "player": "Q3637942"
+        },
+        {
+          "display": "Clark",
+          "minute": "23",
+          "player": "Q350976"
+        }
+      ],
+      "home": [
+        {
+          "display": "Vokes",
+          "minute": "40",
+          "player": "Q930371"
+        }
+      ]
+    },
+    "reason": "v1.2.1 sourced correction. Nameless 40' goal is Vokes (ESPN gameId 513718).",
+    "reviewedBy": "owner decision 2026-12-04",
+    "reviewedAt": "2026-12-04",
+    "source": "Owner request to fix the known live errors, 2026-12-04"
+  },
+  {
+    "season": "de-2014",
+    "kind": "match-date",
+    "match": "de-2014-Q33748-Q51974",
+    "from": "2014-08-14",
+    "to": "2014-09-14",
+    "reason": "v1.2.1 sourced correction. Hannover 96 2-0 Hamburger SV was played on 14 September 2014 (ESPN gameId 396975).",
+    "reviewedBy": "owner decision 2026-12-04",
+    "reviewedAt": "2026-12-04",
+    "source": "Owner request to fix the known live errors, 2026-12-04"
+  },
+  {
+    "season": "de-2014",
+    "kind": "match-date",
+    "match": "de-2014-Q4512-Q22707",
+    "from": "2014-08-20",
+    "to": "2014-09-20",
+    "reason": "v1.2.1 sourced correction. VfB Stuttgart 0-2 Hoffenheim was played on 20 September 2014 (ESPN gameId 396962).",
+    "reviewedBy": "owner decision 2026-12-04",
+    "reviewedAt": "2026-12-04",
+    "source": "Owner request to fix the known live errors, 2026-12-04"
   }
 ]

@@ -3,14 +3,14 @@ import { isDeepStrictEqual } from 'node:util';
 const FIELDS = ['match', 'reviewedBy', 'scorers', 'season', 'source', 'sourceScorers'];
 const SCORER_FIELDS = new Set(['display', 'minute', 'ownGoal', 'penalty', 'player']);
 
-function validScorers(value) {
+function validScorers(value, allowNameless = false) {
   if (!value || typeof value !== 'object' || Array.isArray(value)
     || Object.keys(value).sort().join(',') !== 'away,home') return false;
   return ['home', 'away'].every((side) => Array.isArray(value[side]) && value[side].every((event) => {
     if (!event || typeof event !== 'object' || Array.isArray(event)) return false;
     const keys = Object.keys(event);
     if (keys.some((key) => !SCORER_FIELDS.has(key))
-      || typeof event.display !== 'string' || !event.display.trim()
+      || (!(typeof event.display === 'string' && event.display.trim()) && !(allowNameless && event.display === null))
       || typeof event.minute !== 'string' || !/^\d+(?:\+\d+)?$/.test(event.minute)
       || ('player' in event && event.player !== null && (typeof event.player !== 'string' || !/^Q\d+$/.test(event.player)))
       || ('penalty' in event && event.penalty !== true)
@@ -33,7 +33,7 @@ export function applyMatchScorerCorrections(seasons, corrections) {
       || typeof correction.source !== 'string' || !correction.source.trim()
       || typeof correction.reviewedBy !== 'string' || !correction.reviewedBy.trim()
       || !validScorers(correction.scorers)
-      || (correction.sourceScorers !== null && !validScorers(correction.sourceScorers))) {
+      || (correction.sourceScorers !== null && !validScorers(correction.sourceScorers, true))) {
       throw new Error('Invalid match-scorer correction shape');
     }
     if (seen.has(correction.match)) throw new Error(`Duplicate match-scorer correction: ${correction.match}`);

@@ -169,7 +169,7 @@ export function register(test, equal, deepEqual) {
       total += season.topScorers.length;
       missing += season.topScorers.filter((entry) => entry.club == null).length;
     }
-    equal(total, 1700);
+    equal(total, 1690);
     equal(missing, 0);
 
     let currentMissing = 0;

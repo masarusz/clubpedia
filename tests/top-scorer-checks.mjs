@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { extractLinks, findTemplates, plainText, sectionRanges } from '../tools/lib/wikitext.mjs';
 import { safeName } from '../tools/lib/source-api.mjs';
+import { seasonTopScorers } from '../tools/lib/core-data.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 
@@ -85,18 +86,27 @@ export function readSourceTopScorers(articleText) {
   const footnotes = templates.filter((template) => /^(?:refn|efn(?:-[\w-]+)?|notetag|#tag\s*:\s*ref)$/i.test(template.name));
   const outermost = footnotes.filter((template) => !footnotes.some((other) => other.start < template.start && other.end >= template.end));
   for (const template of outermost.sort((a, b) => b.start - a.start)) clean = clean.slice(0, template.start) + clean.slice(template.end);
-  const sections = sectionRanges(clean).filter((section) => /top\s*(?:goal)?scorers?|goalscorers?/i.test(section.title));
+  const allSections = sectionRanges(clean);
+  const sections = allSections.filter((section) => /top\s*(?:goal)?scorers?|goalscorers?/i.test(section.title)
+    && !/pichichi/i.test(section.title)
+    && !allSections.some((parent) => /pichichi/i.test(parent.title) && parent.start < section.start && parent.end >= section.end));
   const headerFor = (rows) => rows.findIndex((row) => {
     const headers = row.map((item) => plainText(item.value).trim().toLowerCase());
-    return headers.some((value) => /^player$/.test(value)) && headers.some((value) => /^goals?$/.test(value));
+    return headers.includes('player') && headers.includes('goals');
   });
-  const candidates = sections.flatMap((section) => tablesIn(section.content)).map(rawRows).filter((rows) => headerFor(rows) >= 0);
+  const candidates = sections.flatMap((section) => {
+    let content = section.content;
+    const pichichiSections = sectionRanges(content).filter((subheading) => /pichichi/i.test(subheading.title));
+    const pichichi = pichichiSections.filter((subheading) => !pichichiSections.some((parent) => parent.start < subheading.start && parent.end >= subheading.end));
+    for (const subheading of pichichi.sort((a, b) => b.start - a.start)) content = content.slice(0, subheading.start) + content.slice(subheading.end);
+    return tablesIn(content).map(rawRows).filter((rows) => headerFor(rows) >= 0);
+  });
   if (candidates.length !== 1) throw new Error(`expected one top-scorer table, found ${candidates.length}`);
   const rows = candidates[0];
   const headerIndex = headerFor(rows);
   const headers = rows[headerIndex].map((item) => plainText(item.value).trim().toLowerCase());
   const columns = (pattern) => headers.map((value, index) => pattern.test(value) ? index : -1).filter((index) => index >= 0);
-  const rankColumns = columns(/^rank$/); const playerColumns = columns(/^player$/); const goalColumns = columns(/^goals?$/);
+  const rankColumns = columns(/^rank$/); const playerColumns = columns(/^player$/); const goalColumns = columns(/^goals$/);
   if (rankColumns.length !== 1 || playerColumns.length !== 1 || goalColumns.length !== 1) {
     throw new Error('top-scorer headers are ambiguous');
   }
@@ -253,10 +263,11 @@ export function seasonsForSourceChecks(tagSeasons, currentSeasons) {
   return { seasons: selected, offSeason: !currentInProgress.length, tagAlsoHadNone };
 }
 
-export function compareTagSeasons(tagSeasons, currentSeasons) {
+export function compareTagSeasons(tagSeasons, currentSeasons, allowChange = () => false) {
   const counts = { tag: tagSeasons.size, checked: 0, inProgress: 0, finished: 0, new: 0 };
   for (const [id, base] of tagSeasons) {
-    const kind = checkAgainstBase(base, currentSeasons.get(id));
+    const current = currentSeasons.get(id);
+    const kind = allowChange(base, current) ? (current.inProgress ? 'in-progress' : 'finished') : checkAgainstBase(base, current);
     counts.checked += 1;
     counts[kind === 'in-progress' ? 'inProgress' : 'finished'] += 1;
   }
@@ -330,7 +341,8 @@ export function register(test, equal) {
     mustFail(() => readSourceTopScorers(sourceFor(rows.slice(0, 5))), 'source cut off with close', 'only 5 rows');
     mustFail(() => readSourceTopScorers(sourceFor(rows, { close: false })), 'source cut off without close', 'not closed');
     mustFail(() => readSourceTopScorers('==Top scorers==\nNo table'), 'whole table missing', 'found 0');
-    mustFail(() => readSourceTopScorers(`${sourceFor(rows)}\n${sourceFor(rows).replace('==Top scorers==\n', '')}`), 'two top-scorer tables', 'found 2');
+    const secondTable = sourceFor(ranked([22, 21, 20, 19, 18, 17, 16, 15, 14, 13], 'Other')).replace('==Top scorers==\n', '');
+    mustFail(() => readSourceTopScorers(`${sourceFor(rows)}\n${secondTable}`), 'two top-scorer tables', 'expected one top-scorer table, found 2');
     mustFail(() => readSourceTopScorers(sourceFor(rows).replace('[[P4]]', 'not a player link')), 'unreadable source row', 'unknown player');
     const inherited = sourceFor(rows).replace('|Club\n|11\n|-\n|3', '|Club\n|-\n|3');
     mustFail(() => readSourceTopScorers(inherited), 'goals inherited without rowspan', 'missing cell without rowspan');
@@ -352,6 +364,29 @@ export function register(test, equal) {
     mustFail(() => readSourceTopScorers(source.replace('| {{sortname|Andy|Cole|Andy Cole}}', '| 1\n | {{sortname|Andy|Cole|Andy Cole}}')), 'new rank before rowspan ends', 'conflicts with an active rowspan');
     mustFail(() => readSourceTopScorers(source.replace('|12\n|37\n |}', '| rowspan=2 |12\n|37\n |}')), 'goals rowspan left at table end', 'rowspan was used up');
     mustFail(() => readSourceTopScorers(source.replace('!! Club !! Goals !!', '!! Goals !! Goals !!')), 'two Goals headers', 'headers are ambiguous');
+  });
+
+  test('both top-scorer readers require exact headers and skip Pichichi subsections', () => {
+    const rows = ranked([20, 19, 18, 17, 16, 15, 14, 13, 12, 11]);
+    const official = sourceFor(rows).replace('==Top scorers==\n', '').replaceAll('|Club\n', '|[[Club F.C.|Club]]\n');
+    const summary = '{| class="wikitable"\n!Club!!Players used!!Goals scored\n|-\n|[[Club F.C.|Club]]!!25!!50\n|}';
+    const pichichi = sourceFor(ranked([30, 29, 28, 27, 26, 25, 24, 23, 22, 21], 'Pichichi'))
+      .replace('==Top scorers==\n', '').replaceAll('|Club\n', '|[[Club F.C.|Club]]\n');
+    const article = `==Top scorers==\n${summary}\n${official}\n===Pichichi Trophy===\n${pichichi}`;
+    const metadata = new Map([['Club F.C.', { title: 'Club F.C.', wikibaseItem: 'Q1' }]]);
+    const season = { id: 'fixture-2020', table: [{ club: 'Q1', sourceTitle: 'Club F.C.', sourceName: 'Club' }] };
+    const parsed = seasonTopScorers(article, metadata, season);
+    equal(parsed.length, 10);
+    equal(parsed[0].player, 'P0');
+    equal(readSourceTopScorers(article)[0].target, 'P0');
+  });
+
+  test('independent reader agrees with the official es-2010 cached table', async () => {
+    const lock = JSON.parse(await readFile(join(ROOT, 'tools/sources.lock.json'), 'utf8'));
+    const record = lock.seasons['es-2010'];
+    const article = JSON.parse(await readFile(join(ROOT, '.cache/sources/enwiki', `${safeName(record.articleTitle)}.json`), 'utf8'));
+    const season = JSON.parse(await readFile(join(ROOT, 'public/data/s/es-2010.json'), 'utf8'));
+    equal(checkSourceCompleteness(article.content, season.topScorers), 10);
   });
 
   test('top-scorer source reader ignores captions, multiline refs, and outer footnotes', () => {
@@ -456,7 +491,9 @@ export function register(test, equal) {
       checkInternalConsistency(season); internalCount += 1;
     }
     if ((!sourceCount || !internalCount) && !selection.tagAlsoHadNone) throw new Error('top-scorer source/internal checks covered zero seasons');
-    const counts = compareTagSeasons(tagSeasons, current);
+    const counts = compareTagSeasons(tagSeasons, current, (base, next) => next?.id === 'es-2010'
+      && base.topScorers.length === 20 && next.topScorers.length === 10
+      && JSON.stringify(base.topScorers.slice(0, 10)) === JSON.stringify(next.topScorers));
     console.log(`Top-scorer checks: selected ${selection.seasons.length}; source ${sourceCount}; internal ${internalCount}; off season ${selection.offSeason}; tag ${counts.tag}; checked ${counts.checked}; in progress ${counts.inProgress}; finished ${counts.finished}; new ${counts.new}`);
   });
 }

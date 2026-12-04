@@ -125,6 +125,23 @@ export function register(test, equal, deepEqual) {
     }
   });
 
+  test('v1.2.1 reviewed scorer corrections change only the four nameless cached goals', async () => {
+    const expected = {
+      'de-2006': { key: 'de-2006-Q4512-Q51976', side: 'home', minute: '33', display: 'Magnin', player: 'Q122350' },
+      'de-2009': { key: 'de-2009-Q38245-Q104761', side: 'home', minute: '62', display: 'Caio', player: 'Q719780' },
+      'es-2014': { key: 'es-2014-Q10300-Q10315', side: 'away', minute: '73', display: 'Agirretxe', player: 'Q941863' },
+      'en-2018': { key: 'en-2018-Q19458-Q18716', side: 'home', minute: '40', display: 'Vokes', player: 'Q930371' },
+    };
+    for (const [id, item] of Object.entries(expected)) {
+      const season = JSON.parse(await readFile(join(import.meta.dirname, '..', 'public/data/s', `${id}.json`), 'utf8'));
+      const match = season.matches.find((candidate) => candidate.key === item.key);
+      const event = match?.scorers?.[item.side]?.find((candidate) => candidate.minute === item.minute);
+      deepEqual(event, { display: item.display, minute: item.minute, player: item.player }, id);
+      equal(match.scorers.home.length, match.homeGoals, `${id} home scorer count`);
+      equal(match.scorers.away.length, match.awayGoals, `${id} away scorer count`);
+    }
+  });
+
   test('reviewed match dates validate every gate and change only the CC BY-SA date', () => {
     const correction = { season: 'en-2025', match: 'en-2025-Q1-Q2', date: '2025-08-16', sourceDate: '2025-08-12', source: 'reviewed source', reviewedBy: 'reviewed decision' };
     const fixture = (date = '2025-08-12', extra = {}) => [{ id: 'en-2025', year: 2025, matches: [{ key: correction.match, date, marker: true, ...extra }] }];
@@ -145,6 +162,15 @@ export function register(test, equal, deepEqual) {
       let message = ''; try { applyMatchDateCorrections(seasons, items); } catch (error) { message = error.message; }
       equal(message.includes(text), true, `${text}: ${message}`);
     }
+  });
+
+  test('v1.2.1 reviewed match dates apply to both cached de-2014 matches', async () => {
+    const season = JSON.parse(await readFile(join(import.meta.dirname, '..', 'public/data/s/de-2014.json'), 'utf8'));
+    const expected = new Map([
+      ['de-2014-Q33748-Q51974', '2014-09-14'],
+      ['de-2014-Q4512-Q22707', '2014-09-20'],
+    ]);
+    for (const [key, date] of expected) equal(season.matches.find((match) => match.key === key)?.date, date, key);
   });
 
   test('reviewed birth dates detect changed or lower-precision Wikidata values', () => {
@@ -222,6 +248,23 @@ export function register(test, equal, deepEqual) {
     deepEqual(seasonTopScorers(article('21 (9/12)'), metadata, season).at(-1), { rank: 2, player: 'Andy Cole', club: 'Q1', goals: 21 });
     let message = ''; try { seasonTopScorers(article('21 (9/11)'), metadata, season); } catch (error) { message = error.message; }
     equal(message.includes('do not add up'), true, message);
+  });
+
+  test('a two-table top-scorer section reads only its first table', () => {
+    const season = { id: 'fixture-2020', table: [{ club: 'Q1', sourceTitle: 'Club F.C.', sourceName: 'Club' }] };
+    const metadata = new Map([['Club F.C.', { title: 'Club F.C.', wikibaseItem: 'Q1' }]]);
+    const table = (player, goals, extra = '') => `{| class="wikitable"\n!Rank!!Player!!Club!!Goals${extra}\n|-\n|1\n|[[${player}]]\n|[[Club F.C.|Club]]\n|${goals}${extra ? '\n|9' : ''}\n|}`;
+    const article = `==Top scorers==\n${table('Official scorer', 20)}\n===Pichichi Trophy===\n${table('Other scorer', 21, '!!Penalties')}`;
+    deepEqual(seasonTopScorers(article, metadata, season), [{ rank: 1, player: 'Official scorer', club: 'Q1', goals: 20 }]);
+  });
+
+  test('es-2010 real data publishes exactly the official ten-row table', async () => {
+    const season = JSON.parse(await readFile(join(import.meta.dirname, '..', 'public/data/s/es-2010.json'), 'utf8'));
+    deepEqual(season.topScorers.map(({ player, goals }) => [player, goals]), [
+      ['Cristiano Ronaldo', 40], ['Lionel Messi', 31], ['Sergio Agüero', 20], ['Álvaro Negredo', 20],
+      ['Fernando Llorente', 18], ['Giuseppe Rossi', 18], ['Roberto Soldado', 18], ['David Villa', 18],
+      ['Karim Benzema', 15], ['Salomón Rondón', 14],
+    ]);
   });
 
   test('keep-tied-order swaps only club-owned fields and covers every validation path', () => {

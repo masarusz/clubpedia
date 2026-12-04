@@ -10,7 +10,7 @@ iPad. A sibling of [Wcupedia](https://github.com/masarusz/wcupedia).
 
 A static site: no accounts, no tracking, no server.
 
-> Status: v1.2.0: leagues, seasons, matches, clubs, players, Japanese
+> Status: v1.2.1: leagues, seasons, matches, clubs, players, Japanese
 > players, a player guide with photos, search, rankings and today's history.
 
 ## Data
@@ -42,6 +42,8 @@ node scripts/serve.mjs 4183 public   # serve locally
 explicit allowlist and verifies every published file on the live site.
 
 ## Changelog
+
+- **v1.2.1** — Data fixes (2026-12-04): La Liga 2010-11 top scorers show only the official list (Cristiano Ronaldo 40, not 41), two Bundesliga 2014-15 match dates are corrected, and four goals that had no scorer now show the player.
 
 - **v1.2.0** — Data refresh (2026-12-03) from the 1 December 2026 sources, with corrected goal scorers: own goals and scorers that were credited to the wrong player are fixed, several match dates and goal minutes are corrected against match reports, and the refresh check now compares every match.
 

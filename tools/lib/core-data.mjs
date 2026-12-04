@@ -443,14 +443,26 @@ function sortNameTarget(cell) {
 }
 
 export function seasonTopScorers(articleText, metadata, season, unresolved = []) {
-  const sections = sectionRanges(articleText).filter((section) => /top\s*(?:goal)?scorers?|goalscorers?/i.test(section.title));
+  const allSections = sectionRanges(articleText);
+  const sections = allSections.filter((section) => /top\s*(?:goal)?scorers?|goalscorers?/i.test(section.title)
+    && !/pichichi/i.test(section.title)
+    && !allSections.some((parent) => /pichichi/i.test(parent.title) && parent.start < section.start && parent.end >= section.end));
   const output = [];
   const seasonClubIds = new Set(season.table.map((row) => row.club));
   const clubByName = new Map();
   for (const row of season.table) for (const name of [row.sourceTitle, row.sourceName]) if (foldedClubName(name)) clubByName.set(foldedClubName(name), row.club);
-  for (const section of sections) for (const table of parseWikitables(section.content)) {
-    const headerIndex = table.findIndex((row) => row.some((cell) => /player/i.test(plainText(cell))) && row.some((cell) => /goals?/i.test(plainText(cell))));
-    if (headerIndex < 0) continue;
+  for (const section of sections) {
+    let content = section.content;
+    const pichichiSections = sectionRanges(content).filter((subheading) => /pichichi/i.test(subheading.title));
+    const pichichi = pichichiSections.filter((subheading) => !pichichiSections.some((parent) => parent.start < subheading.start && parent.end >= subheading.end));
+    for (const subheading of pichichi.sort((a, b) => b.start - a.start)) content = content.slice(0, subheading.start) + content.slice(subheading.end);
+    const headerIndexFor = (candidate) => candidate.findIndex((row) => {
+      const headers = row.map((cell) => plainText(cell).trim().toLowerCase());
+      return headers.includes('player') && headers.includes('goals');
+    });
+    const table = parseWikitables(content).find((candidate) => headerIndexFor(candidate) >= 0);
+    if (!table) continue;
+    const headerIndex = headerIndexFor(table);
     const headers = table[headerIndex].map((cell) => plainText(cell).toLowerCase());
     let lastRank = null; let lastGoals = null; let lastClub = null;
     for (const row of table.slice(headerIndex + 1)) {
