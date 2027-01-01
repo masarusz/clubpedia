@@ -37,7 +37,84 @@ function correctRows(season, ...actions) {
   applyReviewedCorrection(season, { status: 'reviewed', actions }, { strictExact: false });
 }
 
+const reference = (label) => `<sup class="reference"><a href="#cite_note-${label}">[ <span>${label}</span> ]</a></sup>`;
+
+function pointsFixture(points, note, column = 'Pts') {
+  const html = standings([1], [{ w: 9, l: 5 }]).replace('<td>27</td>', `<td>${points}</td>`);
+  if (!note) return html;
+  const cellEnd = column === 'Team' ? '</a></td>' : `${points}</td>`;
+  return html.replace(cellEnd, cellEnd.replace('</td>', `${reference('a')}</td>`))
+    + `<ol><li id="cite_note-a"><a href="#cite_ref-a">^</a> <span class="reference-text">${note}</span></li></ol>`;
+}
+
 export function register(test, equal, deepEqual) {
+  for (const [column, points, note] of [
+    ['Pts', 26, 'Fixture Club 1 were deducted one point.'],
+    ['Team', 25, 'Fixture Club 1 received a 2-point deduction.'],
+    ['Team', 17, 'Fixture Club 1 were docked 10 points.'],
+    ['Pts', 6, 'Twenty-one points were deducted from Fixture Club 1.'],
+    ['Pts', 28, 'Fixture Club 1 were awarded one point.'],
+    ['Pts', 29, 'Two points were restored to Fixture Club 1.'],
+    ['Pts', 26, 'Points were deducted from Fixture Club 1.'],
+    ['Pts', 26, 'Fixture Club 1 were deducted one point for not paying wages.'],
+  ]) {
+    test(`rendered standings accept a ${column} note for ${points - 27} points (${note})`, () => {
+      const [row] = parseRenderedStandings(pointsFixture(points, note + reference('2'), column), { context });
+      deepEqual([row.points, row.adjustment, row.adjustmentReason], [points, points - 27, note]);
+    });
+  }
+
+  for (const [name, note, message] of [
+    ['an unexplained difference', null, 'has no qualifying note'],
+    ['a head-to-head note', 'Fixture Club 1 had two head-to-head points and scored one goal.', 'has no qualifying note'],
+    ['a deduction of goals', 'The referee deducted two goals from the score.', 'has no qualifying note'],
+    ['a hypothetical deduction', 'Fixture Club 1 would be deducted one point.', 'has no qualifying note'],
+    ['negated points', 'No points were deducted from Fixture Club 1.', 'has no qualifying note'],
+    ['a negated deduction', "Fixture Club 1 weren't deducted 1 point.", 'has no qualifying note'],
+    ['a negated docking', "Fixture Club 1 wasn't docked 1 point.", 'has no qualifying note'],
+    ['a curly negated docking', 'Fixture Club 1 wasn’t docked 1 point.', 'has no qualifying note'],
+    ['a deduction of no points', 'Fixture Club 1 was deducted no points.', 'has no qualifying note'],
+    ['a deduction without points', 'Fixture Club 1 was penalised without points being deducted.', 'has no qualifying note'],
+    ['an amount mismatch', 'Fixture Club 1 were docked two points.', 'does not match note amount 2'],
+    ['the wrong sign', 'Fixture Club 1 were awarded one point.', 'has a note with the wrong sign'],
+    ['ambiguous amounts', 'Fixture Club 1 were deducted two or five points.', 'has ambiguous notes or amounts'],
+    ['conflicting amounts', 'Fixture Club 1 were deducted two points, or five points.', 'has ambiguous notes or amounts'],
+  ]) {
+    for (const column of note ? ['Team', 'Pts'] : ['Pts']) {
+      test(`rendered standings reject ${name} in ${column}`, () => {
+        throws(() => parseRenderedStandings(pointsFixture(26, note, column), { context }), {
+          message: `${context} Fixture Club 1: points adjustment -1 ${message}`,
+        });
+      });
+    }
+  }
+
+  test('rendered standings accept a Pts footnote without an adjustment', () => {
+    const [row] = parseRenderedStandings(pointsFixture(27, 'Fixture Club 1 won on head-to-head results.'), { context });
+    deepEqual([row.points, row.adjustment, row.adjustmentReason], [27, 0, null]);
+  });
+
+  test('an unrelated Team note does not hide a qualifying Pts note', () => {
+    const note = 'Fixture Club 1 were deducted one point.';
+    const html = pointsFixture(26, note).replace('</a></td>', `</a>${reference('b')}</td>`)
+      .replace('</ol>', '<li id="cite_note-b">Fixture Club 1 led on goals scored.</li></ol>');
+    const [row] = parseRenderedStandings(html, { context });
+    equal(row.adjustmentReason, note);
+  });
+
+  for (const [header, name, html] of [
+    ['Pts', 'a plain letter marker', pointsFixture('27 [a]')],
+    ['Pts', 'an ordinary superscript', pointsFixture('27<sup data-class="reference">[ a ]</sup>')],
+    ['Pts', 'text alongside a reference', pointsFixture('27 bonus', 'Fixture Club 1 won on head-to-head results.')],
+    ['W', 'a reference', pointsFixture(27).replace('<td>9</td>', `<td>9${reference('a')}</td>`)],
+  ]) {
+    test(`rendered standings reject ${name} in ${header}`, () => {
+      throws(() => parseRenderedStandings(html, { context }), {
+        message: new RegExp(`^${context} row 1 ${header}: expected integer`),
+      });
+    });
+  }
+
   for (const [name, positions, stats] of [
     ['two-way tie', [1, 2, 2, 4], [{}, {}, { w: 0, d: 3, l: 0 }]],
     ['three-way tie', [1, 2, 2, 2, 5]],

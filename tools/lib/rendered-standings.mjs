@@ -12,14 +12,19 @@ function decodeHtml(value) {
   });
 }
 
-function text(html) {
-  return decodeHtml(String(html).replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' '))
-    .replace(/\[[a-z]\]/gi, '').replace(/\s+/g, ' ').trim();
+function text(html, stripLetterMarkers = true) {
+  const decoded = decodeHtml(String(html).replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' '));
+  return (stripLetterMarkers ? decoded.replace(/\[[a-z]\]/gi, '') : decoded).replace(/\s+/g, ' ').trim();
 }
 
 function attribute(markup, name) {
-  const match = markup.match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i'));
+  const match = markup.match(new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i'));
   return match ? decodeHtml(match[1] ?? match[2] ?? match[3]) : null;
+}
+
+function stripReferences(html) {
+  return html.replace(/<sup\b((?:"[^"]*"|'[^']*'|[^'">])*)>[\s\S]*?<\/sup>/gi, (sup, attributes) =>
+    /(?:^|\s)reference(?:\s|$)/i.test(attribute(attributes, 'class') ?? '') ? '' : sup);
 }
 
 function cells(row) {
@@ -38,7 +43,7 @@ function referenceNotes(html) {
   const notes = new Map();
   for (const match of html.matchAll(/<li\b([^>]*)>([\s\S]*?)<\/li>/gi)) {
     const id = attribute(match[1], 'id');
-    if (id?.startsWith('cite_note-')) notes.set(`#${id}`, text(match[2]).replace(/^\^\s*/, '').trim());
+    if (id?.startsWith('cite_note-')) notes.set(`#${id}`, text(stripReferences(match[2])).replace(/^\^\s*/, '').trim());
   }
   return notes;
 }
@@ -52,12 +57,72 @@ function teamLink(cell, context) {
   throw new Error(`${context}: Team cell has no article link`);
 }
 
-function deductionReason(cell, notes) {
+function* linkedNotes(cell, notes) {
   for (const match of cell.html.matchAll(/<a\b([^>]*)>/gi)) {
     const href = attribute(match[1], 'href');
-    if (href && notes.has(href)) return notes.get(href);
+    if (notes.has(href)) yield notes.get(href);
   }
-  return null;
+}
+
+const SMALL_NUMBERS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+const TENS = 'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+const UNIT = SMALL_NUMBERS.slice(1, 10).join('|');
+const UNDER_HUNDRED = `(?:${TENS.join('|')})(?:[- ](?:${UNIT}))?|${SMALL_NUMBERS.join('|')}`;
+const AMOUNT = `(?:\\d+|(?:${UNIT}) hundred(?: (?:and )?(?:${UNDER_HUNDRED}))?|${UNDER_HUNDRED}|an?)`;
+const AMOUNTS = `${AMOUNT}(?:(?: (?:or|and|to) |[-–])${AMOUNT})*`;
+const POINTS = `(?:${AMOUNTS}[- ]+)?points?\\b`;
+
+function pointAmount(amount) {
+  if (/^\d+$/.test(amount)) return Number(amount);
+  if (amount === 'a' || amount === 'an') return 1;
+  const words = amount.split(/[- ]+/);
+  const hundreds = words[1] === 'hundred' ? SMALL_NUMBERS.indexOf(words.shift()) * 100 : 0;
+  return words.reduce((total, word) => {
+    if (TENS.includes(word)) return total + (TENS.indexOf(word) + 2) * 10;
+    return total + Math.max(0, SMALL_NUMBERS.indexOf(word));
+  }, hundreds);
+}
+
+function adjustmentPattern(verb, noun) {
+  const action = `(?:${verb})`;
+  const change = `(?:${noun})`;
+  return new RegExp(
+    `\\b(?:${action} ${POINTS}|${POINTS} (?:(?:was|were|have been|has been|had been) )?${action}\\b|${POINTS}[- ]${change}\\b|${change} of ${POINTS})`,
+    'gi',
+  );
+}
+
+const ADJUSTMENT_PATTERNS = [
+  [-1, adjustmentPattern('deducted|docked', 'deduction|docking')],
+  [1, adjustmentPattern('awarded|restored', 'award|restoration')],
+];
+const POINT_AMOUNTS = new RegExp(`\\b(${AMOUNTS})[- ]+points?\\b`, 'gi');
+const AMOUNT_TOKEN = new RegExp(`\\b${AMOUNT}\\b`, 'g');
+
+function adjustmentReason(reasons, adjustment, context) {
+  let candidate = null;
+  const signs = new Set();
+  const amounts = new Set();
+  for (const reason of reasons) {
+    const matches = ADJUSTMENT_PATTERNS.filter(([, pattern]) => [...reason.matchAll(pattern)].some((match) => {
+      const prefix = reason.slice(0, match.index).split(/[.!?;,]/).at(-1);
+      return !/\b(?:not|never|no|without|if|could|would|may|might|will)\b|\b\w+n['’]t\b/i.test(prefix);
+    }));
+    if (!matches.length) continue;
+    candidate ??= reason;
+    for (const [sign] of matches) signs.add(sign);
+    for (const [, quantity] of reason.toLowerCase().matchAll(POINT_AMOUNTS)) {
+      for (const [amount] of quantity.matchAll(AMOUNT_TOKEN)) amounts.add(pointAmount(amount));
+    }
+  }
+  const error = `${context}: points adjustment ${adjustment}`;
+  if (!candidate) throw new Error(`${error} has no qualifying note`);
+  if (signs.size > 1 || amounts.size > 1) throw new Error(`${error} has ambiguous notes or amounts`);
+  if (!signs.has(Math.sign(adjustment))) throw new Error(`${error} has a note with the wrong sign`);
+  if (amounts.size && !amounts.has(Math.abs(adjustment))) {
+    throw new Error(`${error} does not match note amount ${[...amounts][0]}`);
+  }
+  return candidate;
 }
 
 export function haveEqualRankingStats(a, b) {
@@ -100,15 +165,19 @@ export function parseRenderedStandings(html, {
     }
     const values = Object.fromEntries(REQUIRED_HEADERS.filter((header) => header !== 'Team').map((header) => {
       const index = REQUIRED_HEADERS.indexOf(header);
-      return [header, integer(row[index].value, `${context} row ${rowIndex + 1} ${header}`)];
+      const cell = row[index];
+      const value = header === 'Pts' ? text(stripReferences(cell.html), false) : cell.value;
+      return [header, integer(value, `${context} row ${rowIndex + 1} ${header}`)];
     }));
     const team = teamLink(row[1], `${context} row ${rowIndex + 1}`);
     if (values.Pld !== values.W + values.D + values.L) throw new Error(`${context} ${team.title}: Pld does not equal W+D+L`);
     if (values.GD !== values.GF - values.GA) throw new Error(`${context} ${team.title}: GD does not equal GF-GA`);
     const expectedPoints = values.W * pointSystem.win + values.D * pointSystem.draw + values.L * pointSystem.loss;
     const adjustment = values.Pts - expectedPoints;
-    const reason = deductionReason(row[1], notes);
-    if (adjustment && !reason) throw new Error(`${context} ${team.title}: points adjustment ${adjustment} has no note`);
+    const teamNotes = linkedNotes(row[1], notes);
+    const reason = adjustment
+      ? adjustmentReason([...teamNotes, ...linkedNotes(row[9], notes)], adjustment, `${context} ${team.title}`)
+      : teamNotes.next().value ?? null;
     const entry = {
       position: values.Pos, teamTitle: team.title, teamName: team.name, pld: values.Pld,
       w: values.W, d: values.D, l: values.L, gf: values.GF, ga: values.GA, gd: values.GD,
