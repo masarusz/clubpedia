@@ -2,7 +2,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { extractLinks, findTemplates, parseWikitables, plainText, plausiblePersonTarget, sectionRanges } from './wikitext.mjs';
 import { safeName } from './source-api.mjs';
-import { parseRenderedStandings } from './rendered-standings.mjs';
+import { haveEqualRankingStats, parseRenderedStandings } from './rendered-standings.mjs';
 
 export const LEAGUE_INFO = Object.freeze({
   en: { name: 'プレミアリーグ', championList: 'List of English football champions', championColumn: 2, first: 1888, scorerList: 'List of English football first tier top scorers' },
@@ -132,8 +132,8 @@ export function parseSeason({ league, year, sources, metadata, renderedStandings
     return { code, rawName, link, meta };
   });
   const rows = renderedStandings ? parseRenderedStandings(renderedStandings, {
-    context: seasonId, expectedClubs: codes.length, pointSystem,
-  }).map((rendered) => {
+    context: seasonId, expectedClubs: codes.length, pointSystem, allowTies: year === IN_PROGRESS_START_YEAR,
+  }).map((rendered, index) => {
     const meta = resolveClub(metadata, rendered.teamTitle, `${seasonId} rendered table`);
     const source = sourceClubs.find((item) => item.meta.wikibaseItem === meta.wikibaseItem);
     if (!source) throw new Error(`${seasonId}: rendered club ${rendered.teamTitle} is absent from wikitext table`);
@@ -144,7 +144,8 @@ export function parseSeason({ league, year, sources, metadata, renderedStandings
       sourceName: rendered.teamName, w: rendered.w, d: rendered.d, l: rendered.l, gf: rendered.gf, ga: rendered.ga,
       points: rendered.points, adjustment: rendered.adjustment, adjustmentReason: rendered.adjustmentReason,
       status: param(table.params, `status_${source.code}`) ?? null,
-      result: resultLabel(table.params, rendered.position, source.code), code: source.code,
+      // Numbered Sports table results follow the rendered team order.
+      result: resultLabel(table.params, index + 1, source.code), code: source.code,
     };
   }) : sourceClubs.map(({ code, rawName, link, meta }, index) => {
     if (seenIds.has(meta.wikibaseItem)) throw new Error(`${seasonId}: duplicate club id ${meta.wikibaseItem}`);
@@ -297,8 +298,12 @@ function correctionMatch(season, action, { checkGrid = true } = {}) {
 }
 
 function assertCorrectedPosition(season, row) {
-  const previous = season.table[row.position - 2];
-  const next = season.table[row.position];
+  const index = season.table.indexOf(row);
+  const previous = season.table[index - 1];
+  const next = season.table[index + 1];
+  if ([previous, next].some((neighbor) => neighbor?.position === row.position && !haveEqualRankingStats(neighbor, row))) {
+    throw new Error(`${season.id} ${row.club}: corrected statistics contradict shared position ${row.position}`);
+  }
   if ((previous && previous.points < row.points) || (next && next.points > row.points)) {
     throw new Error(`${season.id} ${row.club}: corrected points ${row.points} contradict position ${row.position}`);
   }
@@ -355,6 +360,10 @@ export function applyReviewedCorrection(season, correction, { strictExact = true
         throw new Error(`${season.id}: keep-tied-order source order changed; review again`);
       }
       const slots = [season.table[first], season.table[second]].map((row) => ({ position: row.position, result: row.result }));
+      if (slots[0].position !== slots[1].position
+        && (season.table[first - 1]?.position === slots[0].position || season.table[second + 1]?.position === slots[1].position)) {
+        throw new Error(`${season.id}: keep-tied-order would split a shared position`);
+      }
       [season.table[first], season.table[second]] = [season.table[second], season.table[first]];
       for (let index = 0; index < 2; index += 1) Object.assign(season.table[first + index], slots[index]);
     } else if (action.type === 'unreconciled') {

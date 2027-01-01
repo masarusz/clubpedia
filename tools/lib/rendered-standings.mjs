@@ -60,8 +60,14 @@ function deductionReason(cell, notes) {
   return null;
 }
 
+export function haveEqualRankingStats(a, b) {
+  return a.points === b.points && a.gf - a.ga === b.gf - b.ga && a.gf === b.gf;
+}
+
 /** Parse one MediaWiki-rendered Sports table without trusting browser HTML recovery. */
-export function parseRenderedStandings(html, { context = 'rendered standings', expectedClubs, pointSystem = { win: 3, draw: 1, loss: 0 } } = {}) {
+export function parseRenderedStandings(html, {
+  context = 'rendered standings', expectedClubs, pointSystem = { win: 3, draw: 1, loss: 0 }, allowTies = false,
+} = {}) {
   if (typeof html !== 'string') throw new Error(`${context}: rendered HTML is missing`);
   const candidates = [...html.matchAll(/<table\b([^>]*)>([\s\S]*?)<\/table>/gi)]
     .filter((match) => /(?:^|\s)wikitable(?:\s|$)/i.test(attribute(match[1], 'class') ?? ''));
@@ -85,7 +91,8 @@ export function parseRenderedStandings(html, { context = 'rendered standings', e
     throw new Error(`${context}: row count ${dataRows.length} does not match clubs ${expectedClubs}`);
   }
   const seenPositions = new Set();
-  return dataRows.map((row, rowIndex) => {
+  const standings = [];
+  for (const [rowIndex, row] of dataRows.entries()) {
     // The optional qualification column uses rowspan, so subsequent rows can
     // legitimately omit that final cell. Required statistical cells never do.
     if (row.length < REQUIRED_HEADERS.length || row.length > headers.length) {
@@ -96,18 +103,28 @@ export function parseRenderedStandings(html, { context = 'rendered standings', e
       return [header, integer(row[index].value, `${context} row ${rowIndex + 1} ${header}`)];
     }));
     const team = teamLink(row[1], `${context} row ${rowIndex + 1}`);
-    if (seenPositions.has(values.Pos)) throw new Error(`${context}: duplicate position ${values.Pos}`);
-    seenPositions.add(values.Pos);
     if (values.Pld !== values.W + values.D + values.L) throw new Error(`${context} ${team.title}: Pld does not equal W+D+L`);
     if (values.GD !== values.GF - values.GA) throw new Error(`${context} ${team.title}: GD does not equal GF-GA`);
     const expectedPoints = values.W * pointSystem.win + values.D * pointSystem.draw + values.L * pointSystem.loss;
     const adjustment = values.Pts - expectedPoints;
     const reason = deductionReason(row[1], notes);
     if (adjustment && !reason) throw new Error(`${context} ${team.title}: points adjustment ${adjustment} has no note`);
-    return {
+    const entry = {
       position: values.Pos, teamTitle: team.title, teamName: team.name, pld: values.Pld,
       w: values.W, d: values.D, l: values.L, gf: values.GF, ga: values.GA, gd: values.GD,
       points: values.Pts, adjustment, adjustmentReason: reason,
     };
-  });
+    const rankContext = `${context} ${team.title}: position ${entry.position}`;
+    const previous = standings.at(-1);
+    if (seenPositions.has(entry.position)) {
+      if (!allowTies) throw new Error(`${rankContext} is repeated; shared positions are disabled`);
+      if (previous.position !== entry.position) throw new Error(`${rankContext} repeats a non-adjacent position`);
+      if (!haveEqualRankingStats(previous, entry)) throw new Error(`${rankContext} is repeated with different points, goal difference, or goals scored`);
+    } else if (entry.position !== rowIndex + 1) {
+      throw new Error(`${rankContext} is out of order; expected position ${rowIndex + 1}`);
+    }
+    seenPositions.add(entry.position);
+    standings.push(entry);
+  }
+  return standings;
 }
