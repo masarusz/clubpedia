@@ -8,6 +8,7 @@ import { register as dataTests } from './data.test.mjs';
 import { register as uiTests } from './ui.test.mjs';
 import { register as serveTests } from './serve.test.mjs';
 import { register as lazykidTests } from './lazykid.test.mjs';
+import { register as refreshCleanupTests } from './refresh-cleanup.test.mjs';
 import { register as guardTests } from './guard.test.mjs';
 import { register as phase2eTests } from './phase2e.test.mjs';
 import { register as fixTests } from './fixes.test.mjs';
@@ -41,6 +42,7 @@ uiTests(test, equal, deepEqual);
 serveTests(test, equal, deepEqual);
 lazykidTests(test, equal);
 guardTests(test, equal, deepEqual);
+refreshCleanupTests(test);
 mutationTests(test, equal);
 
 let passed = 0;

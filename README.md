@@ -43,7 +43,7 @@ explicit allowlist and verifies every published file on the live site.
 
 ## Changelog
 
-- **Unreleased** (merged 2027-01-01 after v1.2.1; goes live with the next release) — The monthly refresh now accepts shared league places and a points deduction footnoted on the points column, reads the 1992-93 Inter Milan season page again, and applies reviewed decisions on two Liverpool 2016-17 dates, one scorer identity (Niels Nkounkou), two Chelsea 2025-26 dates and the Paris FC v Rennes scorers.
+- **Unreleased** (merged 2027-01-01 after v1.2.1; goes live with the next release) — The monthly refresh now accepts shared league places and a points deduction footnoted on the points column, reads the 1992-93 Inter Milan season page again, and applies reviewed decisions on two Liverpool 2016-17 dates, one scorer identity (Niels Nkounkou), two Chelsea 2025-26 dates and the Paris FC v Rennes scorers. A failed monthly refresh now saves a copy of what it changed and restores the project folder.
 
 - **v1.2.1** — Data fixes (2026-12-04): La Liga 2010-11 top scorers show only the official list (Cristiano Ronaldo 40, not 41), two Bundesliga 2014-15 match dates are corrected, and four goals that had no scorer now show the player.
 
