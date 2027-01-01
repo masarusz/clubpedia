@@ -105,8 +105,9 @@ function adjustmentReason(reasons, adjustment, context) {
   const amounts = new Set();
   for (const reason of reasons) {
     const matches = ADJUSTMENT_PATTERNS.filter(([, pattern]) => [...reason.matchAll(pattern)].some((match) => {
-      const prefix = reason.slice(0, match.index).split(/[.!?;,]/).at(-1);
-      return !/\b(?:not|never|no|without|if|could|would|may|might|will)\b|\b\w+n['’]t\b/i.test(prefix);
+      const prefix = reason.slice(0, match.index).split(/[.!?]/).at(-1);
+      return !/\b(?:not|never|no|without|if|could|would|may|might|will|cannot|neither|nor|none)\b|\b\w+n['’]t\b/i.test(prefix)
+        && !/^\s+(?:was|were|is|has been)\s+(?:(?:\w+)\s+)*(?:not|never)\b/i.test(reason.slice(match.index + match[0].length));
     }));
     if (!matches.length) continue;
     candidate ??= reason;

@@ -11,6 +11,7 @@ import { register as lazykidTests } from './lazykid.test.mjs';
 import { register as guardTests } from './guard.test.mjs';
 import { register as phase2eTests } from './phase2e.test.mjs';
 import { register as fixTests } from './fixes.test.mjs';
+import { register as matchSourceTests } from './match-sources.test.mjs';
 import { register as topScorerTests } from './top-scorer-checks.mjs';
 import { register as renderedStandingsTests } from './rendered-standings.test.mjs';
 
@@ -34,6 +35,7 @@ renderedStandingsTests(test, equal, deepEqual);
 dataTests(test, equal, deepEqual);
 phase2eTests(test, equal, deepEqual);
 fixTests(test, equal, deepEqual);
+matchSourceTests(test, equal, deepEqual);
 topScorerTests(test, equal, deepEqual);
 uiTests(test, equal, deepEqual);
 serveTests(test, equal, deepEqual);

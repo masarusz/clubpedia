@@ -57,6 +57,7 @@ export function register(test, equal, deepEqual) {
     ['Pts', 29, 'Two points were restored to Fixture Club 1.'],
     ['Pts', 26, 'Points were deducted from Fixture Club 1.'],
     ['Pts', 26, 'Fixture Club 1 were deducted one point for not paying wages.'],
+    ['Pts', 26, 'Marseille were deducted one point after failing to meet financial and wage-bill targets the club previously committed to in the summer.'],
   ]) {
     test(`rendered standings accept a ${column} note for ${points - 27} points (${note})`, () => {
       const [row] = parseRenderedStandings(pointsFixture(points, note + reference('2'), column), { context });
@@ -75,6 +76,13 @@ export function register(test, equal, deepEqual) {
     ['a curly negated docking', 'Fixture Club 1 wasn’t docked 1 point.', 'has no qualifying note'],
     ['a deduction of no points', 'Fixture Club 1 was deducted no points.', 'has no qualifying note'],
     ['a deduction without points', 'Fixture Club 1 was penalised without points being deducted.', 'has no qualifying note'],
+    ['negation before commas', 'The club was not, however, deducted 3 points.', 'has no qualifying note'],
+    ['negation after deduction', 'A 3-point deduction was not imposed.', 'has no qualifying note'],
+    ['never after deduction', 'A 3-point deduction was never applied.', 'has no qualifying note'],
+    ['cannot enforce', 'The league cannot enforce a 3-point deduction.', 'has no qualifying note'],
+    ['neither club', 'Neither club received a 3-point deduction.', 'has no qualifying note'],
+    ['nor club', 'Nor did the club receive a 3-point deduction.', 'has no qualifying note'],
+    ['none received', 'None received a 3-point deduction.', 'has no qualifying note'],
     ['an amount mismatch', 'Fixture Club 1 were docked two points.', 'does not match note amount 2'],
     ['the wrong sign', 'Fixture Club 1 were awarded one point.', 'has a note with the wrong sign'],
     ['ambiguous amounts', 'Fixture Club 1 were deducted two or five points.', 'has ambiguous notes or amounts'],

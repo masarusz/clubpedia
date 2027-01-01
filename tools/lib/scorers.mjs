@@ -99,7 +99,7 @@ function foldName(value) {
  * unlinked ("team1 = Arsenal"); fall back to folded-name matching against the
  * season's clubs (never guessing across clubs the season does not contain).
  */
-export function resolveBoxClub(rawValue, { metadata, season, resolveClub, normalizeTitle }) {
+export function resolveBoxClub(rawValue, { metadata, season, resolveClub, sourceClub }) {
   const link = extractLinks(rawValue)[0];
   if (link) {
     try {
@@ -107,6 +107,8 @@ export function resolveBoxClub(rawValue, { metadata, season, resolveClub, normal
       if (season.table.some((row) => row.club === meta.wikibaseItem)) return meta.wikibaseItem;
       return null;
     } catch { /* fall through to name folding below */ }
+  } else if (rawValue.trim() === 'Inter') {
+    return season.id === 'it-1992' && sourceClub === 'Q631' && season.table.some((row) => row.club === 'Q631') ? 'Q631' : null;
   }
   const wanted = foldName(rawValue);
   if (!wanted) return null;

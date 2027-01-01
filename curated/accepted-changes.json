@@ -1726,5 +1726,184 @@
     "reviewedBy": "owner decision 2026-12-04",
     "reviewedAt": "2026-12-04",
     "source": "Owner request to fix the known live errors, 2026-12-04"
+  },
+  {
+    "season": "en-2016",
+    "kind": "match-date",
+    "match": "en-2016-Q1130849-Q18661",
+    "from": "2017-05-14",
+    "to": "2017-05-21",
+    "reason": "openfootball records the match on 21 May 2017.",
+    "reviewedBy": "owner decision 2027-01-01",
+    "reviewedAt": "2027-01-01",
+    "source": "https://github.com/openfootball/football.json/blob/master/2016-17/en.1.json"
+  },
+  {
+    "season": "en-2016",
+    "kind": "match-date",
+    "match": "en-2016-Q1130849-Q18732",
+    "from": "2017-04-30",
+    "to": "2017-05-07",
+    "reason": "openfootball records the match on 7 May 2017.",
+    "reviewedBy": "owner decision 2027-01-01",
+    "reviewedAt": "2027-01-01",
+    "source": "https://github.com/openfootball/football.json/blob/master/2016-17/en.1.json"
+  },
+  {
+    "season": "de-2023",
+    "kind": "match-scorers",
+    "match": "de-2023-Q162251-Q38245",
+    "from": {
+      "away": [
+        {
+          "display": "Gimber",
+          "minute": "39",
+          "ownGoal": true,
+          "player": "Q23908359"
+        },
+        {
+          "display": "Nkounkou",
+          "minute": "49",
+          "player": "Q98937031"
+        }
+      ],
+      "home": [
+        {
+          "display": "Pieringer",
+          "minute": "59",
+          "player": "Q104696207"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Gimber",
+          "minute": "39",
+          "ownGoal": true,
+          "player": "Q23908359"
+        },
+        {
+          "display": "Nkounkou",
+          "minute": "49",
+          "player": "Q97059618"
+        }
+      ],
+      "home": [
+        {
+          "display": "Pieringer",
+          "minute": "59",
+          "player": "Q104696207"
+        }
+      ]
+    },
+    "reason": "Wikidata merged Q98937031 into Q97059618 on 2026-12-19.",
+    "reviewedBy": "owner decision 2027-01-01",
+    "reviewedAt": "2027-01-01",
+    "source": "https://www.wikidata.org/wiki/Q98937031"
+  },
+  {
+    "season": "de-2023",
+    "kind": "match-scorers",
+    "match": "de-2023-Q38245-Q104770",
+    "from": {
+      "away": [
+        {
+          "display": "Kainz",
+          "minute": "43",
+          "penalty": true,
+          "player": "Q1429746"
+        }
+      ],
+      "home": [
+        {
+          "display": "Nkounkou",
+          "minute": "87",
+          "player": "Q98937031"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Kainz",
+          "minute": "43",
+          "penalty": true,
+          "player": "Q1429746"
+        }
+      ],
+      "home": [
+        {
+          "display": "Nkounkou",
+          "minute": "87",
+          "player": "Q97059618"
+        }
+      ]
+    },
+    "reason": "Wikidata merged Q98937031 into Q97059618 on 2026-12-19.",
+    "reviewedBy": "owner decision 2027-01-01",
+    "reviewedAt": "2027-01-01",
+    "source": "https://www.wikidata.org/wiki/Q98937031"
+  },
+  {
+    "season": "de-2023",
+    "kind": "match-scorers",
+    "match": "de-2023-Q479351-Q38245",
+    "from": {
+      "away": [
+        {
+          "display": "Nkounkou",
+          "minute": "33",
+          "player": "Q98937031"
+        },
+        {
+          "display": "Knauff",
+          "minute": "51",
+          "player": "Q104035264"
+        }
+      ],
+      "home": [
+        {
+          "display": "Justvan",
+          "minute": "61",
+          "player": "Q66712680"
+        },
+        {
+          "display": "Vilhelmsson",
+          "minute": "90+5",
+          "player": "Q74225954"
+        }
+      ]
+    },
+    "to": {
+      "away": [
+        {
+          "display": "Nkounkou",
+          "minute": "33",
+          "player": "Q97059618"
+        },
+        {
+          "display": "Knauff",
+          "minute": "51",
+          "player": "Q104035264"
+        }
+      ],
+      "home": [
+        {
+          "display": "Justvan",
+          "minute": "61",
+          "player": "Q66712680"
+        },
+        {
+          "display": "Vilhelmsson",
+          "minute": "90+5",
+          "player": "Q74225954"
+        }
+      ]
+    },
+    "reason": "Wikidata merged Q98937031 into Q97059618 on 2026-12-19.",
+    "reviewedBy": "owner decision 2027-01-01",
+    "reviewedAt": "2027-01-01",
+    "source": "https://www.wikidata.org/wiki/Q98937031"
   }
 ]

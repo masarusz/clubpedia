@@ -100,7 +100,7 @@ export function villaTableDates(articleText, { season, metadata }) {
     if ([dateIndex, opponentIndex, venueIndex, resultIndex].some((index) => index < 0)) throw new Error('match table is missing a required column');
     for (const row of table.slice(1).filter((cells) => cells.some((cell) => plainText(cell).trim()))) {
       if (Math.max(dateIndex, opponentIndex, venueIndex, resultIndex) >= row.length) throw new Error('match row has missing cells');
-      const opponent = resolveBoxClub(row[opponentIndex], { metadata, season, resolveClub, normalizeTitle });
+      const opponent = resolveBoxClub(row[opponentIndex], { metadata, season, resolveClub });
       if (!opponent || opponent === villa) throw new Error(`unresolved opponent ${JSON.stringify(plainText(row[opponentIndex]).trim())}`);
       const venue = plainText(row[venueIndex]).trim().toUpperCase();
       if (venue !== 'H' && venue !== 'A') throw new Error(`invalid venue ${JSON.stringify(venue)}`);
@@ -203,9 +203,10 @@ export async function attachScorers({ season, lock, metadata, readCached, cacheR
       villaDateFallback = villaTableDates(article.content, { season, metadata });
     }
     const boxes = leagueFootballBoxes(article.content, season.league);
+    const clubContext = { metadata, season, resolveClub, sourceClub: row.club };
     for (const box of boxes) {
-      const home = resolveBoxClub(box.params.team1 ?? '', { metadata, season, resolveClub, normalizeTitle });
-      const away = resolveBoxClub(box.params.team2 ?? '', { metadata, season, resolveClub, normalizeTitle });
+      const home = resolveBoxClub(box.params.team1 ?? '', clubContext);
+      const away = resolveBoxClub(box.params.team2 ?? '', clubContext);
       if (!home || !away || home === away) { ambiguousBoxes += 1; continue; }
       const match = matchByKey.get(`${season.id}-${home}-${away}`);
       if (!match) { ambiguousBoxes += 1; continue; }
